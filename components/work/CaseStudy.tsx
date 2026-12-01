@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SkillChip } from "@/components/SkillChip";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
 import type { CaseStudy as CaseStudyData } from "@/content/site";
 
@@ -60,11 +61,8 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
       ) : null}
       <ul className="mt-5 flex flex-wrap gap-2">
         {study.tech.map((tag) => (
-          <li
-            key={tag}
-            className="border border-hairline px-2.5 py-1 text-[0.7rem] tracking-wide text-muted"
-          >
-            {tag}
+          <li key={tag}>
+            <SkillChip name={tag} small />
           </li>
         ))}
       </ul>
