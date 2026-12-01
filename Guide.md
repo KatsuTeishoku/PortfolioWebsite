@@ -191,7 +191,8 @@ flowchart LR
 | `components/sections/NumberedLines.tsx` | Shared 01/02/03-style numbered line layout | Hero + positioning lines |
 | `components/sections/HomeSection.tsx` | Hero (vertically centered); lines 01–03 + 04–06 | Hero layout |
 | `components/sections/WorkSection.tsx` | Work section: centered header, Projects, then Work Experience | Work layout |
-| `components/sections/AboutSection.tsx` | Photo, name, title, bio, education, scholarships, skills, contact | About layout |
+| `components/SkillChip.tsx` | Skill chip used in About skills and project tech tags (`small` variant); maps skill names to brand logos from the `simple-icons` package (unmapped skills are text-only) | Add or change a skill logo |
+| `components/sections/AboutSection.tsx` | Photo, name, title, bio, education, research presentations, scholarships, skills, contact | About layout |
 | `components/work/CaseStudy.tsx` | Project card; mouse hover expands Details | Project card UI |
 | `components/work/DetailsDisclosure.tsx` | Animated Details +/− panel (hover + click/tap) | Open/close transition |
 | `components/work/ExperienceList.tsx` | Timeline list; dates/org/detail `text-lg`, titles `text-xl` / `sm:text-2xl` | Experience UI |
@@ -285,9 +286,9 @@ Single source of truth:
 
 - `sectionIds` / `nav` — must stay in sync with section `id`s in the section components.
 - `site` — name, title, email, lastUpdated, location, portrait path.
-- `home`, `caseStudies`, `experience`, `about`.
+- `home`, `caseStudies`, `experience`, `about` (`about` includes `education`, `scholarships`, `presentations`, and `skills` groups that mirror the resume).
 
-`CaseStudy` type: `id`, `title`, `summary`, `roles` (`title` + `dates` per line), optional `demos` (`label` + `href`, optional `preview` GIF with the button centered under it), `bullets`, `tech`, optional `recognition`. `caseStudies` is newest-first (same as Work Experience): Lab in a Box (Aug 2024–present), Machine-status Perceptron (Oct 2024–May 2025), Invoice and sales automation (Jan–May 2024), Automated laundry (2022), Water-refilling POS (2022). Lab in a Box uses two role lines (thesis and advising) and links to `/demo/Oscilloscope.html` and `/demo/Function Generator.html`.
+`CaseStudy` type: `id`, `title`, `summary`, `roles` (`title` + `dates` per line), optional `demos` (`label` + `href`, optional `preview` GIF with the button centered under it), `bullets`, `tech`, optional `recognition`. `caseStudies` is newest-first (same as Work Experience): Lab in a Box (Aug 2024–present), Machine-status Perceptron (Oct 2024–Jun 2025), PrintWorks 3D (Nov 2024–present), Invoice and sales automation (Jan–May 2024), Automated laundry (2022), Water-refilling POS (2022). Lab in a Box uses two role lines (thesis and advising) and links to `/demo/Oscilloscope.html` and `/demo/Function Generator.html`.
 
 ### Client chrome (`SiteChrome` and children)
 
@@ -572,6 +573,7 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 | Change hero sentences | `content/site.ts` → `home.numbered` |
 | Change hero positioning paragraph | `content/site.ts` → `home.positioning` |
 | Add a project | `content/site.ts` → `caseStudies` (newest-first by role dates) |
+| Update from a new resume | `content/site.ts` → `experience`, `caseStudies`, `about` (`education`, `scholarships`, `presentations`, `skills`), `home.highlights`; bump `site.lastUpdated` |
 | Change Lab in a Box demo links | `content/site.ts` → `caseStudies[0].demos` (`preview` GIF above each button); HTML/CSS/JS/GIFs in `public/demo/` (source copies in `Demo/`: `Osciolloscope_Demo.gif`, `Function_Generator_Demo.gif`) |
 | Edit Oscilloscope / Function Generator demos | Edit `Demo/`, then copy into `public/demo/` |
 | Demo viewport scale (both pages) | `public/demo/labsoft-viewport-scale.js`; `--labsoft-ui-scale` in `ui-theme.css` |

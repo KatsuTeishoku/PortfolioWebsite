@@ -1,5 +1,6 @@
 import { ContactEmailLink, ContactMessageButton } from "@/components/ContactChat";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
+import { SkillChip } from "@/components/SkillChip";
 import { SectionHeader, SubsectionHeading } from "@/components/sections/SectionHeader";
 import { about, site } from "@/content/site";
 
@@ -47,6 +48,25 @@ export function AboutSection() {
         </ul>
       </div>
 
+      <div className="mx-auto mt-16 max-w-3xl">
+        <SubsectionHeading>Research Presentations</SubsectionHeading>
+        <ul className="mt-8 space-y-6">
+          {about.presentations.map((item) => (
+            <li key={`${item.dates}-${item.event}`}>
+              <p className="text-base tracking-wide text-muted tabular-nums">
+                {item.dates} · {item.role}
+              </p>
+              <p className="mt-1 text-lg leading-relaxed text-foreground">{item.event}</p>
+              {"title" in item && item.title ? (
+                <p className="mt-1 text-base leading-relaxed text-muted">
+                  &ldquo;{item.title}&rdquo;
+                </p>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div className="mx-auto mt-16 grid max-w-3xl gap-16 lg:grid-cols-2 lg:gap-12">
         <div>
           <SubsectionHeading>Scholarships</SubsectionHeading>
@@ -72,12 +92,7 @@ export function AboutSection() {
                 </dt>
                 <dd className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="border border-hairline px-3 py-1.5 text-sm tracking-wide text-muted"
-                    >
-                      {item}
-                    </span>
+                    <SkillChip key={item} name={item} />
                   ))}
                 </dd>
               </div>
