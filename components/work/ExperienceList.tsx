@@ -1,35 +1,41 @@
+import { Reveal } from "@/components/Reveal";
 import { experience } from "@/content/site";
 
 export function ExperienceList() {
   return (
-    <ol className="relative border-l border-hairline">
-      {experience.map((item) => (
-        <li
-          key={`${item.dates}-${item.title}`}
-          className="relative grid gap-1 py-5 pl-8 sm:grid-cols-[15rem_1fr] sm:gap-8"
-        >
-          <span
-            aria-hidden
-            className="absolute top-7 left-[-3.5px] h-2 w-2 rounded-full bg-accent"
-          />
-          <p className="text-lg tracking-wide text-muted tabular-nums">
-            {item.dates}
-          </p>
-          <div>
-            <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
-              {item.title}
-            </p>
-            {item.org ? (
-              <p className="mt-1 text-lg text-muted">{item.org}</p>
-            ) : null}
-            {item.detail ? (
-              <p className="mt-1 text-lg leading-relaxed text-muted">
-                {item.detail}
+    <ol className="relative ml-1 border-l-2 border-hairline">
+      {experience.map((item) => {
+        const current = item.dates.endsWith("present");
+        return (
+          <li key={`${item.dates}-${item.title}`} className="relative pb-10 pl-8 last:pb-0 sm:pl-10">
+            <span
+              aria-hidden
+              className={`absolute top-1.5 left-[-7px] size-3 rounded-full border-2 border-background ${
+                current ? "bg-accent ring-4 ring-accent/20" : "bg-muted"
+              }`}
+            />
+            <Reveal>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p className="text-sm font-medium tracking-wide text-muted tabular-nums">
+                  {item.dates}
+                </p>
+                {current ? (
+                  <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[0.7rem] font-semibold tracking-wide text-accent uppercase">
+                    Current
+                  </span>
+                ) : null}
+              </div>
+              <p className="mt-1.5 font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                {item.title}
               </p>
-            ) : null}
-          </div>
-        </li>
-      ))}
+              {item.org ? <p className="mt-0.5 text-base text-accent">{item.org}</p> : null}
+              {item.detail ? (
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.detail}</p>
+              ) : null}
+            </Reveal>
+          </li>
+        );
+      })}
     </ol>
   );
 }

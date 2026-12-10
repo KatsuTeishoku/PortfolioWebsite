@@ -59,7 +59,7 @@ flowchart TD
   K --> M[WorkSection #work]
   K --> N[AboutSection #about]
   L & M & N --> O[content/site.ts]
-  M --> P[CaseStudy + ExperienceList]
+  M --> P[FeaturedProject + CaseStudy grid + ExperienceList]
 ```
 
 ### Component tree
@@ -79,37 +79,47 @@ flowchart TB
   Sidebar --> Photo1[ProfilePhoto rail]
   Sidebar --> Wordmark
   Sidebar --> NavLinks
+  Sidebar --> Resume1[ResumeLink]
   MobileNav --> Photo2[ProfilePhoto header]
   MobileNav --> NavLinks
   MobileNav --> ThemeToggle
+  MobileNav --> Resume2[ResumeLink]
   Page --> HomeSection
   Page --> WorkSection
   Page --> AboutSection
+  HomeSection --> Resume3[ResumeLink]
+  HomeSection --> Reveal
   WorkSection --> SectionHeader
+  WorkSection --> FeaturedProject
   WorkSection --> CaseStudy
+  FeaturedProject --> DetailsDisclosure
   CaseStudy --> DetailsDisclosure
   WorkSection --> ExperienceList
   AboutSection --> SectionHeader
   AboutSection --> Photo3[ProfilePhoto about]
+  AboutSection --> Resume4[ResumeLink]
 ```
 
-`"use client"` means that file (and anything it imports that needs the browser) runs in the browser. Sections like `HomeSection` stay **Server Components**: they only display data, no hooks.
+`"use client"` means that file (and anything it imports that needs the browser) runs in the browser. Sections like `HomeSection`, `WorkSection`, `CaseStudy`, and `FeaturedProject` stay **Server Components**: they only display data. Client pieces are small leaves: `Reveal` (scroll fade-in), `DetailsDisclosure` (open/close state), and the chrome.
 
 ### Content to UI
 
 ```mermaid
 flowchart LR
   S[content/site.ts]
-  S --> site[site name, email, lastUpdated, portrait]
+  S --> site[site name, role, email, lastUpdated, url, resume, portrait]
   S --> nav[nav labels + section ids]
-  S --> home[home numbered lines + highlights]
+  S --> home[home availability, headline, metrics, highlights]
+  S --> featured[featuredStudy]
   S --> cases[caseStudies]
   S --> exp[experience]
-  S --> about[bio, education, scholarships, skills]
+  S --> about[bio, facts, education, awards, scholarships, presentations, skills]
   site --> Sidebar
   site --> AboutSection
+  site --> Layout[app/layout.tsx metadata]
   nav --> NavLinks
   home --> HomeSection
+  featured --> FeaturedProject
   cases --> CaseStudy
   exp --> ExperienceList
   about --> AboutSection
@@ -173,29 +183,35 @@ flowchart LR
 
 | Path | What it is | When to edit |
 | --- | --- | --- |
-| `content/site.ts` | **All portfolio text and data** | Name, email, last-updated date, bio, jobs, projects, skills, nav labels |
+| `content/site.ts` | **All portfolio text and data** | Name, role, email, last-updated date, hero metrics, featured project, jobs, projects, awards, skills, nav labels |
 | `app/page.tsx` | Page composition | Add/remove/reorder sections |
-| `app/layout.tsx` | Root HTML, metadata, fonts, theme script, Vanta background | Title/description in Google, fonts |
-| `app/globals.css` | Colors, fonts in Tailwind theme, skip-link, motion | Colors, accent, reduced-motion |
+| `app/layout.tsx` | Root HTML, metadata (title, description, Open Graph + Twitter card using the LAB image, `metadataBase` from `site.url`), fonts, theme script, Vanta background | Title/description in Google, link previews, fonts |
+| `app/globals.css` | Colors, fonts in Tailwind theme, skip-link, motion, `.reveal` scroll fade-in, `.accent-gradient-text` (hero headline) | Colors, accent, reduced-motion |
+| `lib/ui.ts` | Shared button class strings (`buttonPrimary`, `buttonSecondary`, `buttonGhost`) and `focusRing` | Button look across the site |
+| `components/Reveal.tsx` | Client wrapper that fades/slides content in once it scrolls into view (`IntersectionObserver`; optional `delay`) | Scroll animation timing |
+| `components/ResumeLink.tsx` | “View résumé” link (icon + label) to `site.resume.href`, opens the PDF in a new tab | Résumé link label/icon |
+| `public/Acain_Resume.pdf` | Résumé served at `/Acain_Resume.pdf` (copy of the root `Acain_Resume.pdf`) | Replace when the résumé changes |
+| `public/projects/lab-in-a-box.png` | LAB 3D render with the LABSoft v2 laptop (featured card + Open Graph image) | Replace the project preview |
+| `public/projects/retinoscopy-eye-assembly.gif` | Animated assembly of the Retinoscopy Training Eye v5.2 (640×465, wide project card) | Replace the Retinoscopy preview |
 | `components/VantaBackground.tsx` | [Vanta.js NET](https://www.vantajs.com/?effect=net) full-page WebGL background | Effect settings, theme colors |
 | `app/icon.svg` | Favicon (“JA”) | Branding |
-| `components/SiteChrome.tsx` | Shell: sidebar + mobile nav + contact chat + main offset | Overall layout |
+| `components/SiteChrome.tsx` | Shell: sidebar + mobile nav + contact chat + main offset; desktop theme toggle sits in a `hidden lg:block` wrapper so it never doubles up with the mobile header toggle | Overall layout |
 | `components/ContactChat.tsx` | Bottom-right chat icon (accent outline by default, white on hover in dark mode) + dialog; browser POST to Web3Forms | Contact UI |
 | `.env.example` | Template for `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Copy to `.env.local` |
-| `components/Sidebar.tsx` | Desktop left rail (photo, nav, email, last updated) | Desktop chrome |
-| `components/MobileNav.tsx` | Top bar + overlay menu | Mobile chrome |
+| `components/Sidebar.tsx` | Desktop left rail (photo, name, `site.role`, nav, résumé button, email, last updated) | Desktop chrome |
+| `components/MobileNav.tsx` | Top bar + overlay menu (nav, résumé button, email) | Mobile chrome |
 | `components/NavLinks.tsx` | Wordmark + section links; desktop rail links are left-aligned with equal horizontal padding | Nav look/behavior |
 | `components/ThemeToggle.tsx` | Sun/moon button | Theme UI |
-| `components/ProfilePhoto.tsx` | Next.js `<Image>` sizes/crop | Portrait crop (`object-[center_18%]`) |
-| `components/sections/SectionHeader.tsx` | Shared section title (`mx-auto text-center`); `id` is the scroll target (`work`, `about`) | Section headings |
-| `components/sections/NumberedLines.tsx` | Shared 01/02/03-style numbered line layout | Hero + positioning lines |
-| `components/sections/HomeSection.tsx` | Hero (vertically centered); lines 01–03 + 04–06 | Hero layout |
-| `components/sections/WorkSection.tsx` | Work section: centered header, Projects, then Work Experience | Work layout |
-| `components/SkillChip.tsx` | Skill chip used in About skills and project tech tags (`small` variant); maps skill names to brand logos from the `simple-icons` package (unmapped skills are text-only) | Add or change a skill logo |
-| `components/sections/AboutSection.tsx` | Photo, name, title, bio, education, research presentations, scholarships, skills, contact | About layout |
-| `components/work/CaseStudy.tsx` | Project card; mouse hover expands Details | Project card UI |
-| `components/work/DetailsDisclosure.tsx` | Animated Details +/− panel (hover + click/tap) | Open/close transition |
-| `components/work/ExperienceList.tsx` | Timeline list; dates/org/detail `text-lg`, titles `text-xl` / `sm:text-2xl` | Experience UI |
+| `components/ProfilePhoto.tsx` | Next.js `<Image>` sizes/crop; uses `preload` (Next 16 replacement for the deprecated `priority`) on the rail photo | Portrait crop (`object-[center_18%]`) |
+| `components/sections/SectionHeader.tsx` | Shared section title (accent eyebrow such as `02 · Work`, centered); `id` is the scroll target (`work`, `about`). `SubsectionHeading` accepts extra `className` (e.g. `text-center`) | Section headings |
+| `components/sections/HomeSection.tsx` | Hero: availability pill, greeting + gradient headline, role line, positioning, CTAs (View my work, View résumé, Get in touch), impact metric tiles, highlight chips | Hero layout |
+| `components/sections/WorkSection.tsx` | Work section: header, featured Lab in A Box card, “More projects” two-column grid, Experience timeline | Work layout |
+| `components/SkillChip.tsx` | Rounded skill chip used in About skills and project tech tags (`small` variant); maps skill names to brand logos from the `simple-icons` package (unmapped skills are text-only) | Add or change a skill logo |
+| `components/sections/AboutSection.tsx` | Photo + bio paragraphs + quick facts, education cards, awards, scholarships, conferences and events, skill cards, contact CTA band | About layout |
+| `components/work/FeaturedProject.tsx` | Large featured card: framed project image, eyebrow, summary, result metrics, roles, live demo GIF links, tech chips, source link, “How I built it” disclosure | Featured project UI |
+| `components/work/CaseStudy.tsx` | Grid project card plus shared `RoleList`, `TechList`, `BulletList`; a study with `image` renders as a wide media card (image beside eyebrow, summary, metrics, roles; "How I built it" below). Details opens on click/tap only | Project card UI |
+| `components/work/DetailsDisclosure.tsx` | Animated disclosure that owns its open state; `label` / `openLabel` props; closed panel is `inert` so hidden links are not tabbable | Open/close transition |
+| `components/work/ExperienceList.tsx` | Timeline: date + “Current” badge for roles ending in “present”, title, org (accent), detail | Experience UI |
 | `lib/theme.ts` | Theme helpers + `localStorage` key | Theme logic |
 | `lib/scrollToSection.ts` | Scrolls the target heading to the top of the main page (clears the 56px mobile header) | Scroll behavior |
 | `lib/cssColorToInt.ts` | Converts CSS `--background` / `--foreground` to Vanta hex ints | Theme-aware Vanta colors |
@@ -209,7 +225,7 @@ flowchart LR
 | `public/demo/labsoft-demo-preview.js` | Emits ADCS packets into Oscilloscope.js at the capture period (`N / Fs`); stopped FG channels output 0 V | Scope traces in the demo |
 | `public/demo/Oscilloscope.html` (+ `.css` / `.js`) | Oscilloscope frontend demo | Scope UI |
 | `public/demo/Function Generator.html` (+ `.css` / `FunctionGenerator.js`) | Two-channel FG demo: stacked Ch1/Ch2 previews, then channel controls | FG UI |
-| `public/projects/` | Placeholder folder (only `.gitkeep`) | Future project screenshots |
+| `public/projects/` | Project images (`lab-in-a-box.png`, `retinoscopy-eye-assembly.gif`) | Add project screenshots (set `image` on a case study) |
 | `package.json` | Scripts and dependencies | Adding packages |
 | `next.config.ts` | Next.js config (currently empty) | Images, redirects, etc. |
 | `tsconfig.json` | TypeScript; `@/*` → repo root | Path aliases |
@@ -251,7 +267,7 @@ If you “broke” the site after a bad cache: stop the server, delete `.next`, 
 | Path | Issue |
 | --- | --- |
 | `public/file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg` | Leftover create-next-app assets. Not imported. |
-| `Acain_CV.pdf` (repo root) | **Not in `public/`**, not linked. Visitors cannot download it. |
+| `Acain_Resume.pdf` (repo root) | Source copy of the résumé. The site serves `public/Acain_Resume.pdf`; copy the root file there after updating it. |
 | `Demo/` (repo root) | Working copy of LABSoft HTML/CSS/JS. The live site serves `public/demo/`. |
 
 ---
@@ -260,20 +276,20 @@ If you “broke” the site after a bad cache: stop the server, delete `.next`, 
 
 ### `app/layout.tsx`
 
-- Sets `<html lang="en">` and metadata (browser tab title + description).
+- Sets `<html lang="en">` and metadata: tab title `{site.name} — {site.role}`, description, Open Graph and Twitter card (image `/projects/lab-in-a-box.png`), `metadataBase` from `site.url`.
 - Loads Syne and Outfit as CSS variables `--font-syne` / `--font-outfit`.
 - Injects a tiny **beforeInteractive** script so the saved theme applies before first paint.
 - Renders skip link + `SiteChrome`.
 
 ### `app/page.tsx`
 
-Renders three sections in order: Home → Work → About. Home is vertically centered in the first viewport (`min-h-screen` + `justify-center`, mobile `pt-32`, desktop `lg:py-24`). Work and About use `px-8 py-24` and `lg:px-16`.
+Renders three sections in order: Home → Work → About. Home is vertically centered in the first viewport (`min-h-svh` + `justify-center`, mobile `pt-28`, desktop `lg:py-20`). All sections use `px-6 sm:px-10 lg:px-16`; content columns are `max-w-5xl` (Experience stays `max-w-3xl` for readable line length).
 
 ### `app/globals.css`
 
 - Tailwind 4: `@import "tailwindcss"` and `@theme inline` mapping CSS variables to utility classes (`bg-background`, `text-accent`, `font-display`, …).
-- Dark/light palettes on `html.dark` / `html.light`. Light mode uses grayer `--rail`, `--card`, and `--card-hover` so content cards stand out over the Vanta background.
-- Smooth scroll, skip-link, `section-enter` fade, `prefers-reduced-motion`.
+- Dark/light palettes on `html.dark` / `html.light`. Light mode uses grayer `--rail`, `--card`, and `--card-hover` so content cards stand out over the Vanta background. Light `--accent` is `#8f5e2e` so accent text and buttons pass WCAG AA contrast on the cream background (Vanta lines keep `#b07a45` via `--vanta-net`).
+- Smooth scroll, skip-link, `section-enter` fade (hero), `.reveal` scroll fade-in (driven by `Reveal`; visible without JS via `@media (scripting: none)`), `prefers-reduced-motion`.
 - `body` keeps `--background` as fallback when Vanta is disabled (reduced motion).
 
 ### `VantaBackground`
@@ -285,24 +301,26 @@ Full-viewport [Vanta.js NET](https://www.vantajs.com/?effect=net) effect from `c
 Single source of truth:
 
 - `sectionIds` / `nav` — must stay in sync with section `id`s in the section components.
-- `site` — name, title, email, lastUpdated, location, portrait path.
-- `home`, `caseStudies`, `experience`, `about` (`about` includes `education`, `scholarships`, `presentations`, and `skills` groups that mirror the resume).
+- `site` — name, `role` (résumé headline), title, email, lastUpdated, location, `url` (live Vercel URL, used for metadata), `resume` (PDF path), portrait path.
+- `home` — `availability` pill text, `greeting`, `headline`, `positioning`, `metrics` (impact tiles: value, label, detail), `highlights` chips.
+- `featuredStudy` — Lab in A Box / LABSoft v2, shown as the large featured card.
+- `caseStudies`, `experience`, `about` (`about` has `bio` paragraphs, `facts`, `education`, `awards`, `scholarships`, `presentations`, and `skills` groups that mirror the résumé).
 
-`CaseStudy` type: `id`, `title`, `summary`, `roles` (`title` + `dates` per line), optional `demos` (`label` + `href`, optional `preview` GIF with the button centered under it), `bullets`, `tech`, optional `recognition`. `caseStudies` is newest-first (same as Work Experience): Lab in a Box (Aug 2024–present), Machine-status Perceptron (Oct 2024–Jun 2025), PrintWorks 3D (Nov 2024–present), Invoice and sales automation (Jan–May 2024), Automated laundry (2022), Water-refilling POS (2022). Lab in a Box uses two role lines (thesis and advising) and links to `/demo/Oscilloscope.html` and `/demo/Function Generator.html`.
+`CaseStudy` type: `id`, `title`, optional `eyebrow`, `summary`, `roles` (`title` + `dates` per line), optional `image` (`src`, `alt`, `width`, `height`), optional `metrics`, optional `demos` (`label` + `href`, optional `preview` GIF), optional `links` (e.g. source code), `bullets`, `tech`, optional `recognition`. `featuredStudy` uses all of them; plain grid cards use `title`, `summary`, `roles`, `tech`, `bullets`, `recognition`; a grid card with `image` also shows `eyebrow` and `metrics` and spans both columns. LAB numbers (CPU 98.6% → ~25% of one core, 3.7 → 96.7 FPS at 200 kHz, 6× steadier trigger, 4.3× faster generator updates, ±0.06% rate agreement with an Analog Discovery 2) come from the thesis manuscript in `LABSoft-v2/Docs/Latex Manuscript` (Section 6, Table “LABSoft v1 Against v2”). `caseStudies` order: Retinoscopy Training Eye (facts from the client build guides in `USC BS CPE-A3/3D Print/[Client]/9. Retinoscopy`, v1 through v5.5), Machine-status Perceptron, PrintWorks 3D, Invoice and Sales Automation, Automated Laundry Service, Water-refilling POS. `experience` lists current roles first, then past roles newest-first.
 
 ### Client chrome (`SiteChrome` and children)
 
-`SiteChrome` calls `useActiveSection()` once and passes `activeId` plus `navigateTo` to sidebar and mobile nav. Main content has `lg:ml-[260px]` so it clears the 260px rail on large screens. The desktop sidebar footer shows the email and `Last updated: {site.lastUpdated}`. That line is desktop-only. Store the date in `content/site.ts` as Month Day, Year (for example `October 5, 2026`). Bump `lastUpdated` whenever a user-visible change ships.
+`SiteChrome` calls `useActiveSection()` once and passes `activeId` plus `navigateTo` to sidebar and mobile nav. Main content has `lg:ml-[260px]` so it clears the 260px rail on large screens. The desktop sidebar shows `site.role` under the name, and its footer shows a **View résumé** button, the email, and `Last updated: {site.lastUpdated}`. That line is desktop-only. Store the date in `content/site.ts` as Month Day, Year (for example `October 5, 2026`). Bump `lastUpdated` whenever a user-visible change ships.
 
 `MobileNav` locks body scroll when open, focuses Close, and closes on Escape or overlay click.
 
 ### `ProfilePhoto`
 
-Three variants: `rail` (112px circle, priority), `header` (36px circle, priority), `about` (14–16rem display width, `sizes` 1024–1536px for retina sharpness, lazy). Uses `next/image` with `fill`.
+Three variants: `rail` (112px circle, `preload`), `header` (36px circle), `about` (up to 18rem wide, 4:5 rounded card, lazy). Uses `next/image` with `fill`.
 
 ### Work UI
 
-Work and About share `SectionHeader` (index, title, short intro; `mx-auto text-center`) and `SubsectionHeading`. The `work` and `about` ids live on those headers so nav clicks pin **Work** / **About Me** to the top of the main column. Work lists **Projects** then **Work Experience** (same `SubsectionHeading` — accent, `text-[1.65rem]` / `sm:text-[1.85rem]` like case-study titles; both subsection titles are centered; project cards and timeline columns are `mx-auto max-w-3xl`; dates/org/detail are `text-lg`, titles `text-xl` / `sm:text-2xl`). **About Me** uses the same centered `SectionHeader`; photo + bio, education, and scholarships/skills stay `mx-auto max-w-3xl`. Education / Scholarships / Skills / **Contact** use that larger subsection size. Contact is a centered closing band: full-bleed gradient hairline (`from-transparent via-hairline to-transparent`, `-mx-8` / `lg:-mx-16`), location, email (opens chat), and a **Send a message** accent outline button (same chat dialog). About body text is larger (`text-base`–`text-xl`) than Home. Clicking the email (sidebar, mobile menu, or About contact) or the floating chat icon button opens a bottom-right dialog. The visitor enters their email and a message; the browser posts to **Web3Forms** with `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (inbox is the address used when creating the key: `site.email`). Success copy in the dialog is **Email sent successfully.** Failed sends show **Email sent failed.** `CaseStudy` shows summary, then role and dates on one row (stacked on small screens). Optional `demos` render as accent outline buttons (Lab in a Box: Oscilloscope Demo, Function Generator Demo) that open `/demo/` HTML pages in a new tab. Extra bullets live in `DetailsDisclosure` (300ms height-and-fade; mouse hover on the card expands Details, click/tap still toggles). `ExperienceList` is a left-rail timeline with accent dots.
+Work and About share `SectionHeader` (accent eyebrow `02 · Work` / `03 · About`, title, short intro; centered) and `SubsectionHeading` (`text-2xl` / `sm:text-[1.75rem]`, foreground). The `work` and `about` ids live on those headers so nav clicks pin **Work** / **About Me** to the top of the main column. Work shows the **featured Lab in A Box card** (`FeaturedProject`, `max-w-5xl`): on `xl` screens the framed image sits left of the eyebrow, title, summary, 2×2 result metrics, and roles; below are the live demo GIF links, tech chips, a GitHub source button, and a **How I built it** disclosure with the detailed bullets and recognition. Then **More projects** opens with the full-width Retinoscopy Training Eye media card (animated GIF beside specs) and continues as a two-column grid of equal-height `CaseStudy` cards, followed by the **Experience** timeline (`max-w-3xl`). **About Me** has the photo beside the name, role, bio, and three quick-fact tiles; then two education cards; Awards and Scholarships side by side; Conferences and events as role-tagged cards; Skills as grouped cards; and a **Contact** CTA band (gradient card, headline, **Send a message** primary button, **View résumé**, and the email link). Sections fade in on scroll through `Reveal` (disabled under `prefers-reduced-motion`). Clicking the email (sidebar, mobile menu, or About contact) or the floating chat icon button opens a bottom-right dialog. The visitor enters their email and a message; the browser posts to **Web3Forms** with `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (inbox is the address used when creating the key: `site.email`). Success copy in the dialog is **Email sent successfully.** Failed sends show **Email sent failed.** `CaseStudy` shows title, summary, then role and dates on one row (stacked on small screens) and tech chips. Lab in A Box `demos` render as GIF previews with labels that open `/demo/` HTML pages in a new tab. Extra bullets live in `DetailsDisclosure` (300ms height-and-fade, click/tap only so cards never jump on hover). `ExperienceList` is a left-rail timeline: current roles get an accent dot and a **Current** badge, past roles a muted dot.
 
 LABSoft demos are static files in `public/demo/` (keep in sync with the repo-root `Demo/` folder). Next.js serves them at `/demo/Oscilloscope.html` and `/demo/Function Generator.html`. Each demo top bar starts with a **Home** button (`href="/"`) back to the portfolio. Shared `ui-theme.js` / `ui-theme.css` sync light/dark mode and the sun/moon icon across both pages (`localStorage` key `LABSOFT_UI_THEME`, plus `BroadcastChannel`). The Function Generator keeps the three-column layout (70% / 15% / 15% via `14fr 3fr 3fr` on `.fg_main`): stacked Channel 1 / Channel 2 previews on the left, then Channel 1 controls, then Channel 2 controls. Both demo pages fill the browser viewport (`height: 100vh`) and scale with monitor resolution via `labsoft-viewport-scale.js` (`--labsoft-ui-scale`, reference 1920×1080 @ 1.1, clamped 0.72–1.35). The Function Generator applies that scale through `--fg-scale`, with extra multipliers `--fg-font-scale` (text) and `--fg-wave-scale` (waveform SVG icons) on `.fg_parent`; the Oscilloscope scales control chrome and axis labels with `--scope-scale` while the plot grows to fill leftover height. `labsoft-demo-bus.js` links Function Generator Channel 1 → Oscilloscope Channel 1 and Channel 2 → Channel 2. Each FG channel has Frequency, Period, and Amplitude (peak volts, default 1 V, 0 V to 5 V in 100 mV steps, 0 V offset). The Oscilloscope demo feeds those waves through the same `ingestWebSocketFrame` path as LABSoft. `labsoft-demo-preview.js` emits ADCS packets on a capture-period timer (`N / Fs`, at most 20 Hz), not on every display frame. Stopped Function Generator channels output 0 V; press Run to drive live waveforms. Trigger Mode defaults to Auto. Dragging Trigger Level re-locks the last capture immediately. Vertical Offset redraws the traces as you step or commit the field. The scope redraws WebGL when a new packet, a resize, a zoom animation, or a live trigger-level or offset change happens. Open both pages (same browser, same origin) and press Run on a Function Generator channel to drive waveforms onto the scope. There is no hardware WebSocket or WASM in this preview.
 
@@ -407,7 +425,7 @@ This folder **is already a Git repository**. You do not need `git init` again. T
 | `package-lock.json`, config files | `.env*` secrets |
 | `.cursor/rules/` (optional project rules) | `.vercel/` |
 
-Large files at the repo root (`Grad Pic*.jpg/png`, `Acain_CV.pdf`) are **not** ignored — Git will include them if you run `git add .`. Remove them from the commit with `git restore --staged <file>` if you only want the live site files.
+Large files at the repo root (`Grad Pic*.jpg/png`, `Acain_Resume.pdf`) are **not** ignored — Git will include them if you run `git add .`. Remove them from the commit with `git restore --staged <file>` if you only want the live site files.
 
 ### Daily workflow
 
@@ -522,16 +540,17 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 
 ### Content and assets
 
-- **CV is not on the site.** `Acain_CV.pdf` sits at the repo root. To make it downloadable, put it in `public/` (e.g. `public/Acain_CV.pdf`) and add a link (`href="/Acain_CV.pdf"`) in About or the sidebar. Files outside `public/` are not served.
+- **Résumé PDF** is served from `public/Acain_Resume.pdf` and linked from the hero, sidebar, mobile menu, and Contact band. When you update the root `Acain_Resume.pdf`, copy it into `public/` too. The PDF includes your phone number, so it is public once deployed.
 - **LABSoft demos** are served from `public/demo/`. Keep that folder in sync with edits in the root `Demo/` folder. Theme is shared via `LABSOFT_UI_THEME`. Function Generator has two channels with stacked left-column previews and per-channel Amplitude; they drive Oscilloscope CH1/CH2 through `labsoft-demo-bus.js`. Both demo pages fill the browser viewport and have a **Home** link back to `/`. The Oscilloscope software trigger (Auto by default) keeps those traces stable; dragging Trigger Level re-locks the last capture immediately, and Vertical Offset redraws the traces as you adjust it. The preview stream keeps the Oscilloscope display alive at all times; stopped FG channels show 0 V until you press Run.
-- **`public/projects/` is empty.** Case studies are text-only except Lab in a Box demo links. Screenshots would go here and need new fields/UI in `CaseStudy`.
-- **No GitHub, LinkedIn, or other social links** in `content/site.ts`.
+- **Only Lab in A Box and the Retinoscopy eye have images.** Other projects are text cards. To add one, put the image in `public/projects/` and set `image` (with matching `width`/`height`) on the case study; it becomes a wide media card automatically.
+- **No GitHub profile, LinkedIn, or other social links** in `content/site.ts`. The only external link is the LABSoft v2 ADC module repo on the featured card.
+- **Availability pill** (“Open to engineering roles · Cebu or remote”) is `home.availability`; change or empty it when your job search status changes.
 - **Leftover starter SVGs** in `public/` can be deleted once you confirm nothing references them.
 
 ### SEO and sharing
 
-- Metadata is only `title` and `description`. There is no Open Graph image, Twitter card, `sitemap.ts`, or `robots.ts`. LinkedIn/iMessage previews will be plain.
-- `app/icon.svg` is the tab icon; a dedicated `opengraph-image` would improve sharing.
+- Metadata has title, description, Open Graph, and Twitter card (LAB image). There is no `sitemap.ts` or `robots.ts`.
+- `metadataBase` uses `site.url` (`portfolio-website-zeta-six-27.vercel.app`). Update it if you add a custom domain.
 
 ### Git / deploy readiness
 
@@ -564,17 +583,24 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 
 | Goal | Where |
 | --- | --- |
-| Change name, email, location, tagline, last-updated date | `content/site.ts` → `site` (bump `lastUpdated` on user-visible edits) |
-| Work Experience heading | `components/sections/SectionHeader.tsx` `SubsectionHeading` (accent, case-study title size); Projects and Work Experience centered; columns `mx-auto max-w-3xl` |
-| Work Experience column text | `components/work/ExperienceList.tsx` dates/org/detail `text-lg`; titles `text-xl` / `sm:text-2xl`; date column `15rem` |
-| Work / About Me section headers | `components/sections/SectionHeader.tsx` (`mx-auto text-center`) |
-| About Contact block | `components/sections/AboutSection.tsx` centered band; gradient hairline; `ContactMessageButton` in `ContactChat.tsx` |
+| Change name, role, email, location, last-updated date | `content/site.ts` → `site` (bump `lastUpdated` on user-visible edits) |
+| Replace the résumé PDF | Overwrite `public/Acain_Resume.pdf` (keep the name or update `site.resume`) |
+| Button styles | `lib/ui.ts` (`buttonPrimary`, `buttonSecondary`, `buttonGhost`) |
+| Scroll fade-in animation | `components/Reveal.tsx` (trigger margin) and `.reveal` in `app/globals.css` (distance, duration) |
+| Subsection headings (More projects, Experience, Education, …) | `components/sections/SectionHeader.tsx` `SubsectionHeading` |
+| Experience timeline look | `components/work/ExperienceList.tsx` (dot, Current badge, text sizes) |
+| Work / About Me section headers | `components/sections/SectionHeader.tsx` (eyebrow, title, description) |
+| About Contact block | `components/sections/AboutSection.tsx` CTA band; `ContactMessageButton` (accepts custom label) in `ContactChat.tsx` |
 | Contact chat / email dialog | `components/ContactChat.tsx` → Web3Forms (browser). Key: `.env.local` / Vercel `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (see `.env.example`) |
-| Change hero sentences | `content/site.ts` → `home.numbered` |
+| Change hero greeting / headline | `content/site.ts` → `home.greeting`, `home.headline` |
 | Change hero positioning paragraph | `content/site.ts` → `home.positioning` |
-| Add a project | `content/site.ts` → `caseStudies` (newest-first by role dates) |
-| Update from a new resume | `content/site.ts` → `experience`, `caseStudies`, `about` (`education`, `scholarships`, `presentations`, `skills`), `home.highlights`; bump `site.lastUpdated` |
-| Change Lab in a Box demo links | `content/site.ts` → `caseStudies[0].demos` (`preview` GIF above each button); HTML/CSS/JS/GIFs in `public/demo/` (source copies in `Demo/`: `Osciolloscope_Demo.gif`, `Function_Generator_Demo.gif`) |
+| Change hero impact numbers | `content/site.ts` → `home.metrics` |
+| Change availability pill | `content/site.ts` → `home.availability` |
+| Add a project | `content/site.ts` → `caseStudies` (grid card) |
+| Change the featured project | `content/site.ts` → `featuredStudy` (image, metrics, demos, links, bullets); layout in `components/work/FeaturedProject.tsx` |
+| Update from a new resume | `content/site.ts` → `site.role`, `experience`, `featuredStudy`, `caseStudies`, `about` (`bio`, `education`, `awards`, `scholarships`, `presentations`, `skills`), `home`; copy the PDF to `public/`; bump `site.lastUpdated` |
+| Change Lab in a Box demo links | `content/site.ts` → `featuredStudy.demos` (`preview` GIF above each label); HTML/CSS/JS/GIFs in `public/demo/` (source copies in `Demo/`: `Osciolloscope_Demo.gif`, `Function_Generator_Demo.gif`) |
+| Change the Lab in A Box image | `public/projects/lab-in-a-box.png` + `featuredStudy.image` (`width`/`height` must match the file) |
 | Edit Oscilloscope / Function Generator demos | Edit `Demo/`, then copy into `public/demo/` |
 | Demo viewport scale (both pages) | `public/demo/labsoft-viewport-scale.js`; `--labsoft-ui-scale` in `ui-theme.css` |
 | Function Generator layout scale | `public/demo/Function Generator.css` → `--fg-scale: var(--labsoft-ui-scale)` |
@@ -592,7 +618,7 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 | Oscilloscope demo sampling rate | `Demo/Oscilloscope.js` `applyStreamAcquisition` skips `location.reload` in demo preview so offsets persist |
 | Demo Home button | `Demo/Oscilloscope.html` and `Demo/Function Generator.html` first `.menu1` link (`href="/"`); same style as Oscilloscope / Function Generator |
 | Add a job | `content/site.ts` → `experience` |
-| Change bio / education / skills | `content/site.ts` → `about` |
+| Change bio / facts / education / awards / skills | `content/site.ts` → `about` |
 | Rename a nav tab | `content/site.ts` → `nav` (keep `id` in sync with the section); desktop alignment in `components/NavLinks.tsx` |
 | Replace portrait | `public/jhaycee-acain.png` or `site.portrait` |
 | Colors | `app/globals.css` (`--accent`, `--background`, …) |
@@ -615,9 +641,11 @@ Portfolio Website/
 │   └── icon.svg            ← favicon
 ├── components/             ← UI + VantaBackground (edit)
 ├── content/site.ts         ← ALL COPY (edit first)
-├── lib/                    ← theme, scroll, scroll-spy, cssColorToInt (edit)
+├── lib/                    ← theme, scroll, scroll-spy, cssColorToInt, ui button classes (edit)
 ├── types/vanta.d.ts        ← Vanta TypeScript types
 ├── public/                 ← static files at site root (edit assets)
+│   ├── Acain_Resume.pdf    ← résumé linked from the site
+│   ├── projects/           ← project images (lab-in-a-box.png, retinoscopy-eye-assembly.gif)
 │   └── demo/               ← LABSoft Oscilloscope + Function Generator demos
 ├── Demo/                   ← working copy of the demos (copy into public/demo/)
 ├── .next/                  ← BUILD OUTPUT (do not edit)

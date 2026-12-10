@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Outfit, Syne } from "next/font/google";
 import { SiteChrome } from "@/components/SiteChrome";
 import { VantaBackground } from "@/components/VantaBackground";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const syne = Syne({
@@ -17,10 +18,33 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const description =
+  "Jhaycee Anthony Acain builds embedded firmware, real-time browser instruments, and workflow automation. AI Automation Engineer, Full-Stack Developer, and MS Computer Engineering candidate at the University of San Carlos.";
+
 export const metadata: Metadata = {
-  title: "Jhaycee Anthony Acain — Computer Engineer",
-  description:
-    "Portfolio of Jhaycee Anthony Acain, Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems at the University of San Carlos.",
+  metadataBase: new URL(site.url),
+  title: `${site.name} — ${site.role}`,
+  description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: `${site.name} — ${site.role}`,
+    description,
+    images: [
+      {
+        url: "/projects/lab-in-a-box.png",
+        width: 1557,
+        height: 1311,
+        alt: "Lab in A Box trainer kit connected to the LABSoft v2 browser oscilloscope",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.role}`,
+    description,
+    images: ["/projects/lab-in-a-box.png"],
+  },
 };
 
 const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;}catch(e){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`;

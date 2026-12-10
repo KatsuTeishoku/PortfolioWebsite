@@ -4,8 +4,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ContactEmailLink } from "@/components/ContactChat";
 import { NavLinks, Wordmark } from "@/components/NavLinks";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
+import { ResumeLink } from "@/components/ResumeLink";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { type SectionId } from "@/content/site";
+import { buttonSecondary } from "@/lib/ui";
 
 export function MobileNav({
   activeId,
@@ -101,7 +103,10 @@ export function MobileNav({
                 variant="overlay"
               />
             </nav>
-            <ContactEmailLink className="mt-auto pb-8 text-left text-sm text-muted transition-colors hover:text-accent" />
+            <div className="mt-auto flex flex-col items-start gap-4 pb-8">
+              <ResumeLink className={buttonSecondary} />
+              <ContactEmailLink className="text-left text-sm text-muted transition-colors hover:text-accent" />
+            </div>
           </div>
           <button
             type="button"
