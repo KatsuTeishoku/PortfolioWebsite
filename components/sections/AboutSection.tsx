@@ -1,117 +1,208 @@
 import { ContactEmailLink, ContactMessageButton } from "@/components/ContactChat";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
+import { ResumeLink } from "@/components/ResumeLink";
+import { Reveal } from "@/components/Reveal";
 import { SkillChip } from "@/components/SkillChip";
 import { SectionHeader, SubsectionHeading } from "@/components/sections/SectionHeader";
 import { about, site } from "@/content/site";
+import { buttonPrimary, buttonSecondary, focusRing } from "@/lib/ui";
+
+const card = "content-card rounded-2xl border border-hairline";
 
 export function AboutSection() {
   return (
-    <section className="section-enter px-8 py-24 lg:px-16">
-      <SectionHeader
-        id="about"
-        index="03"
-        title="About Me"
-        description="Education, research, and the tools I use for firmware and instrumentation."
-      />
+    <section className="px-6 py-24 sm:px-10 sm:py-28 lg:px-16">
+      <Reveal>
+        <SectionHeader
+          id="about"
+          index="03 · About"
+          title="About me"
+          description="Education, research, recognition, and the tools I use every day."
+        />
+      </Reveal>
 
-      <div className="mx-auto mt-16 flex max-w-3xl flex-col gap-10 sm:flex-row sm:items-start">
-        <ProfilePhoto variant="about" />
-        <div className="max-w-xl">
-          <p className="font-display text-3xl font-semibold tracking-tight text-foreground">
-            {site.name}
-          </p>
-          <p className="mt-2 text-lg leading-relaxed text-muted">{site.title}</p>
-          <p className="mt-6 text-xl leading-relaxed text-muted">{about.bio}</p>
+      <Reveal className="mx-auto mt-14 max-w-5xl">
+        <div className="grid items-center gap-10 md:grid-cols-[18rem_1fr] md:gap-12">
+          <div className="mx-auto w-full max-w-[18rem]">
+            <ProfilePhoto variant="about" />
+          </div>
+          <div>
+            <p className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {site.name}
+            </p>
+            <p className="mt-2 font-display text-base font-medium text-accent sm:text-lg">
+              {site.role}
+            </p>
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+              {about.bio.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
+            </div>
+            <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+              {about.facts.map((fact) => (
+                <div key={fact.label} className={`${card} px-4 py-3`}>
+                  <dt className="text-xs font-medium tracking-wide text-muted uppercase">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-sm leading-snug text-foreground">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-      </div>
+      </Reveal>
 
-      <div className="mx-auto mt-16 max-w-3xl">
-        <SubsectionHeading>Education</SubsectionHeading>
-        <ul className="mt-8 grid gap-4">
-          {about.education.map((item) => (
-            <li
-              key={item.degree}
-              className="content-card border-l-2 border-accent py-6 pr-6 pl-6 sm:pl-8"
-            >
-              <p className="text-base tracking-wide text-muted tabular-nums">
-                {item.dates}
-              </p>
-              <p className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
-                {item.degree}
-              </p>
-              <p className="mt-2 text-base text-muted">{item.school}</p>
-              {"detail" in item && item.detail ? (
-                <p className="mt-3 text-base leading-relaxed text-foreground">{item.detail}</p>
-              ) : null}
+      <div className="mx-auto mt-20 max-w-5xl">
+        <Reveal>
+          <SubsectionHeading>Education</SubsectionHeading>
+        </Reveal>
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+          {about.education.map((item, index) => (
+            <li key={item.degree}>
+              <Reveal delay={index * 90} className="h-full">
+                <div className={`${card} h-full p-6 sm:p-7`}>
+                  <p className="text-sm font-medium tracking-wide text-muted tabular-nums">
+                    {item.dates}
+                  </p>
+                  <p className="mt-2 font-display text-xl leading-snug font-semibold tracking-tight sm:text-2xl">
+                    {item.degree}
+                  </p>
+                  {"major" in item ? (
+                    <p className="mt-1 text-base text-foreground/90">{item.major}</p>
+                  ) : null}
+                  <p className="mt-2 text-sm text-muted">{item.school}</p>
+                  <p className="mt-4 inline-flex rounded-full bg-accent/15 px-3 py-1 text-sm font-semibold text-accent">
+                    {item.detail}
+                  </p>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mx-auto mt-16 max-w-3xl">
-        <SubsectionHeading>Research Presentations</SubsectionHeading>
-        <ul className="mt-8 space-y-6">
-          {about.presentations.map((item) => (
-            <li key={`${item.dates}-${item.event}`}>
-              <p className="text-base tracking-wide text-muted tabular-nums">
-                {item.dates} · {item.role}
-              </p>
-              <p className="mt-1 text-lg leading-relaxed text-foreground">{item.event}</p>
-              {"title" in item && item.title ? (
-                <p className="mt-1 text-base leading-relaxed text-muted">
-                  &ldquo;{item.title}&rdquo;
-                </p>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="mx-auto mt-16 grid max-w-3xl gap-16 lg:grid-cols-2 lg:gap-12">
-        <div>
-          <SubsectionHeading>Scholarships</SubsectionHeading>
-          <ul className="mt-8 space-y-5">
-            {about.scholarships.map((item) => (
-              <li key={item.name}>
-                <p className="text-base tracking-wide text-muted tabular-nums">
-                  {item.dates}
-                </p>
-                <p className="mt-1 text-lg leading-relaxed text-foreground">{item.name}</p>
+      <div className="mx-auto mt-20 grid max-w-5xl gap-14 lg:grid-cols-2 lg:gap-10">
+        <Reveal>
+          <SubsectionHeading>Awards</SubsectionHeading>
+          <ul className="mt-6 space-y-3">
+            {about.awards.map((award) => (
+              <li key={award.name} className={`${card} flex gap-4 p-5`}>
+                <span
+                  aria-hidden
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="12" cy="9" r="6" />
+                    <path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="font-medium text-foreground">{award.name}</p>
+                  <p className="mt-0.5 text-sm text-muted">
+                    {award.detail} · {award.dates}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <div>
-          <SubsectionHeading>Skills</SubsectionHeading>
-          <dl className="mt-8 grid gap-8">
-            {about.skills.map((group) => (
-              <div key={group.group}>
-                <dt className="font-display text-lg font-semibold tracking-tight">
-                  {group.group}
-                </dt>
-                <dd className="mt-3 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <SkillChip key={item} name={item} />
-                  ))}
-                </dd>
-              </div>
+        <Reveal delay={90}>
+          <SubsectionHeading>Scholarships</SubsectionHeading>
+          <ul className="mt-6 space-y-3">
+            {about.scholarships.map((item) => (
+              <li key={item.name} className={`${card} p-5`}>
+                <p className="font-medium leading-snug text-foreground">{item.name}</p>
+                <p className="mt-1 text-sm text-muted tabular-nums">{item.dates}</p>
+              </li>
             ))}
-          </dl>
-        </div>
+          </ul>
+        </Reveal>
       </div>
 
-      <div className="mt-20">
-        <div className="-mx-8 lg:-mx-16">
-          <div className="h-px bg-gradient-to-r from-transparent via-hairline to-transparent" />
-        </div>
-        <div className="mx-auto flex max-w-3xl flex-col items-center pt-12 text-center">
-          <SubsectionHeading>Contact</SubsectionHeading>
-          <p className="mt-4 text-lg text-muted">{site.location}</p>
-          <ContactEmailLink className="mt-2 text-lg text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" />
-          <ContactMessageButton className="mt-7 inline-flex items-center border border-accent px-4 py-2 font-display text-sm tracking-wide text-accent transition-colors hover:bg-accent hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" />
-        </div>
+      <div className="mx-auto mt-20 max-w-5xl">
+        <Reveal>
+          <SubsectionHeading>Conferences and events</SubsectionHeading>
+        </Reveal>
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+          {about.presentations.map((item, index) => (
+            <li key={`${item.dates}-${item.event}`}>
+              <Reveal delay={(index % 2) * 90} className="h-full">
+                <div className={`${card} h-full p-6`}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-accent">
+                      {item.role}
+                    </span>
+                    <span className="text-sm text-muted tabular-nums">{item.dates}</span>
+                  </div>
+                  <p className="mt-3 font-medium leading-snug text-foreground">{item.event}</p>
+                  {"title" in item ? (
+                    <p className="mt-2 text-sm leading-relaxed text-muted italic">
+                      &ldquo;{item.title}&rdquo;
+                    </p>
+                  ) : null}
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <div className="mx-auto mt-20 max-w-5xl">
+        <Reveal>
+          <SubsectionHeading>Skills</SubsectionHeading>
+        </Reveal>
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+          {about.skills.map((group, index) => (
+            <li key={group.group}>
+              <Reveal delay={(index % 2) * 90} className="h-full">
+                <div className={`${card} h-full p-6`}>
+                  <h4 className="font-display text-base font-semibold tracking-tight text-foreground">
+                    {group.group}
+                  </h4>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <li key={item}>
+                        <SkillChip name={item} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <Reveal className="mx-auto mt-24 max-w-5xl">
+        <div className="relative overflow-hidden rounded-3xl border border-hairline bg-gradient-to-br from-accent/20 via-card/70 to-card/40 px-6 py-14 text-center sm:px-12">
+          <p className="font-display text-xs font-medium tracking-[0.28em] text-accent uppercase sm:text-sm">
+            Contact
+          </p>
+          <h3 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Let&rsquo;s build something that works in the real world.
+          </h3>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            I&rsquo;m open to roles in embedded systems, automation, and full-stack development.
+            Based in {site.location}, happy to work remotely.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <ContactMessageButton className={buttonPrimary} />
+            <ResumeLink className={buttonSecondary} />
+          </div>
+          <ContactEmailLink
+            className={`mt-6 rounded text-sm text-muted underline-offset-4 transition-colors hover:text-accent hover:underline ${focusRing}`}
+          />
+        </div>
+      </Reveal>
     </section>
   );
 }

@@ -56,12 +56,18 @@ export function ContactEmailLink({ className = "" }: { className?: string }) {
   );
 }
 
-export function ContactMessageButton({ className = "" }: { className?: string }) {
+export function ContactMessageButton({
+  className = "",
+  children = "Send a message",
+}: {
+  className?: string;
+  children?: ReactNode;
+}) {
   const { openChat } = useContactChat();
 
   return (
     <button type="button" onClick={openChat} className={className}>
-      Send a message
+      {children}
     </button>
   );
 }

@@ -9,34 +9,66 @@ export const nav = [
 
 export const site = {
   name: "Jhaycee Anthony Acain",
+  role: "AI Automation Engineer & Full-Stack Developer",
   title:
     "Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems",
   email: "jhayceeworkfiles@gmail.com",
-  lastUpdated: "December 1, 2026",
-  location: "Cebu, Philippines",
+  lastUpdated: "December 11, 2026",
+  location: "Liloan, Cebu, Philippines",
   institution: "University of San Carlos",
+  url: "https://portfolio-website-zeta-six-27.vercel.app",
+  resume: {
+    href: "/Acain_Resume.pdf",
+    fileName: "Acain_Resume.pdf",
+  },
   portrait: {
     src: "/jhaycee-acain.png",
     alt: "Graduation portrait of Jhaycee Anthony Acain in academic regalia",
   },
 } as const;
 
+export type Metric = {
+  value: string;
+  label: string;
+  detail?: string;
+};
+
 export const home = {
-  numbered: [
-    { n: "01", text: "Hello, I'm Jhaycee." },
-    { n: "02", text: "I design firmware and instruments" },
-    { n: "03", text: "for digital hardware systems." },
-  ],
+  availability: "Open to engineering roles · Cebu or remote",
+  greeting: "Hello, I'm Jhaycee.",
+  headline: "I build firmware, real\u2011time instruments, and automations that ship.",
   positioning:
-    "I work on embedded firmware, hardware interfaces, workflow automation, and real-time visualization for research instruments. I am an Automation Engineer and Full-Stack Developer, and a Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems at the University of San Carlos.",
+    "Embedded C and DMA on the Raspberry Pi, WebSocket and WebGL pipelines in the browser, and workflow automation with n8n, Make, and Zapier. My master's research rebuilt a lab instrument's software and cut its CPU load from 98.6% to about 25% of one core.",
+  metrics: [
+    {
+      value: "4×",
+      label: "Lower CPU load",
+      detail: "98.6% → 24.6% of one Pi core",
+    },
+    {
+      value: "26×",
+      label: "More frames per second",
+      detail: "3.7 → 96.7 FPS at 200 kHz",
+    },
+    {
+      value: "±0.06%",
+      label: "Sampling-rate accuracy",
+      detail: "Checked against an Analog Discovery 2",
+    },
+    {
+      value: "3",
+      label: "Conference presentations",
+      detail: "RACCETCON 2026, USC URC 2026, NEECECON 2025",
+    },
+  ] satisfies Metric[],
   highlights: [
     "Cum Laude",
-    "University Scholar",
-    "Software Automation Engineer",
-    "Full-Stack Developer",
-    "Firmware Developer",
-    "3D Modelling/Calibrating/Printing",
-    "PCB Engineer"
+    "DOST-ERDT Scholar",
+    "Embedded C & DMA",
+    "Full-Stack Development",
+    "Workflow Automation",
+    "PCB Design",
+    "3D Modelling & Printing",
   ],
 } as const;
 
@@ -51,83 +83,153 @@ export type CaseStudyDemo = {
   preview?: string;
 };
 
+export type CaseStudyLink = {
+  label: string;
+  href: string;
+};
+
+export type CaseStudyImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type CaseStudy = {
   id: string;
   title: string;
+  eyebrow?: string;
   summary: string;
   roles: CaseStudyRole[];
+  image?: CaseStudyImage;
+  metrics?: Metric[];
   demos?: CaseStudyDemo[];
+  links?: CaseStudyLink[];
   bullets: string[];
   tech: string[];
   recognition?: string;
 };
 
+export const featuredStudy: CaseStudy = {
+  id: "lab-in-a-box",
+  eyebrow: "Featured · Master's thesis",
+  title: "Lab in A Box (LAB) / LABSoft v2",
+  summary:
+    "LAB is a low-cost, Raspberry Pi-based electronics trainer for remote and on-site labs. I re-architected its oscilloscope and function generator: a DMA capture server on the Pi streams raw samples over WebSockets, and the browser decodes, triggers, and draws them with WebGL.",
+  roles: [
+    {
+      title: "Master of Science Thesis Researcher",
+      dates: "Aug 2024 – present",
+    },
+    {
+      title: "Assistant Research Adviser (LAB v3)",
+      dates: "Jan 2025 – Dec 2025",
+    },
+  ],
+  image: {
+    src: "/projects/lab-in-a-box.png",
+    alt: "3D render of the Lab in A Box trainer kit: a translucent case with breadboard, oscilloscope and function generator boards, connected to a laptop showing the LABSoft v2 browser oscilloscope with two waveforms",
+    width: 1557,
+    height: 1311,
+  },
+  metrics: [
+    { value: "98.6% → 25%", label: "Pi CPU, one core" },
+    { value: "3.7 → 97 FPS", label: "Frames shown at 200 kHz" },
+    { value: "6× steadier", label: "Trigger placement at 40 kHz" },
+    { value: "4.3× faster", label: "Function generator updates" },
+  ],
+  demos: [
+    {
+      label: "Oscilloscope demo",
+      href: "/demo/Oscilloscope.html",
+      preview: "/demo/Osciolloscope_Demo.gif",
+    },
+    {
+      label: "Function generator demo",
+      href: "/demo/Function%20Generator.html",
+      preview: "/demo/Function_Generator_Demo.gif",
+    },
+  ],
+  links: [
+    {
+      label: "Source: ADC module",
+      href: "https://github.com/KatsuTeishoku/LABSoft-v2-ADC-Module-Only",
+    },
+  ],
+  bullets: [
+    "Profiled the original C++/FLTK LABSoft on a Raspberry Pi Zero 2 W: one core pinned at 98.4–98.7% and only 3.4–3.9 FPS, traced to per-sample object copies on every display tick.",
+    "Wrote a C capture server on three DMA channels (PWM pacing, SPI TX, SPI RX) with a three-block receive ring and hardware timestamps, streaming raw samples over WebSockets on a USB link.",
+    "Built the browser client in Go/WebAssembly, JavaScript, and WebGL, with sub-sample trigger interpolation and hysteresis that never fired on the wrong edge.",
+    "Derived a sampling-rate model, f_max = 1 / (32·T_bit + 0.985 µs), that predicted every pass and fail across 107 SPI-clock runs, up to 500 kHz paced with the browser connected.",
+    "Validated against an Analog Discovery 2: sampling rate within ±0.06%, oscilloscope gain within ±0.5 dB from 1 Hz to 100 kHz (Pearson r ≥ 0.9997 up to 10 kHz), and generator output within +0.26 dB up to 100 kHz.",
+    "Found and fixed four decode and timing faults, including a 2× voltage error from a one-bit SPI shift and a 1.6× SPI clock error, and added a one-core mode for single-core Pi boards.",
+    "As Assistant Research Adviser for LAB v3, guided an Analog Circuit Checker (C++/FLTK, cross-correlation and MSE) and an SPI multi-MCU stack (RP2040 and Pi Zero W) with about 69.67 ms UI navigation.",
+  ],
+  tech: [
+    "C",
+    "DMA",
+    "SPI",
+    "WebSockets",
+    "Go",
+    "WebAssembly",
+    "JavaScript",
+    "WebGL",
+    "C++",
+    "FLTK",
+    "Raspberry Pi Zero 2 W",
+    "RP2040",
+    "Analog Discovery 2",
+  ],
+  recognition:
+    "1st Runner-Up, 7th Lear Innovation Olympics 2023 · Presented at RACCETCON 2026 (oral), USC URC 2026, and NEECECON 2025",
+};
+
 export const caseStudies: CaseStudy[] = [
   {
-    id: "lab-in-a-box",
-    title: "Lab in A Box (LAB) / LABSoft",
+    id: "retinoscopy-training-eye",
+    eyebrow: "Client commission · PrintWorks 3D",
+    title: "Retinoscopy Training Eye",
     summary:
-      "Portable electronics trainer with high-speed ADC firmware and a browser oscilloscope.",
-    roles: [
-      {
-        title: "Master of Science Thesis Researcher",
-        dates: "Aug 2024 - present",
-      },
-      {
-        title: "Assistant Research Adviser (LAB v3)",
-        dates: "Jan 2025 - Dec 2025",
-      },
-    ],
-    demos: [
-      {
-        label: "Oscilloscope Demo",
-        href: "/demo/Oscilloscope.html",
-        preview: "/demo/Osciolloscope_Demo.gif",
-      },
-      {
-        label: "Function Generator Demo",
-        href: "/demo/Function%20Generator.html",
-        preview: "/demo/Function_Generator_Demo.gif",
-      },
+      "A 3D-printed model eye for practising retinoscopy. An instructor dials in a refractive error and pupil size; a student neutralises the reflex with trial lenses and checks their answer against the scale. I designed the optics, mechanics, and the full build guide.",
+    roles: [{ title: "Designer, PrintWorks 3D", dates: "Nov – Dec 2026" }],
+    image: {
+      src: "/projects/retinoscopy-eye-assembly.gif",
+      alt: "Animated 3D model of the retinoscopy training eye assembling step by step, then the slider moving between +4 and −5 dioptres and the pupil lever clicking through 2, 4, and 6 mm",
+      width: 640,
+      height: 465,
+    },
+    metrics: [
+      { value: "+4 to −5 D", label: "Refractive error, 0.5 D steps" },
+      { value: "2 · 4 · 6 mm", label: "Click-stop pupil sizes" },
+      { value: "46 × 60 mm", label: "Tube, down from 60\u00a0×\u00a0110" },
+      { value: "10", label: "Design revisions to v5.5" },
     ],
     bullets: [
-      "Wrote low-level C firmware with DMA-driven ADC acquisition for a portable electronics laboratory.",
-      "Built a browser oscilloscope in Go, WebGL, and WebSockets for real-time visualization.",
-      "Implemented an Analog Circuit Checker in C++/FLTK using cross-correlation and mean squared error.",
-      "Coordinated an SPI multi-MCU stack (RP2040 Pico and Raspberry Pi Zero W); UI navigation around 69.67 ms, compared against Analog Discovery 2.",
+      "Modelled the eye on thin-lens optics: a +20 D lens focuses 50 mm behind it, and a sliding retina moves forward for hyperopia and back for myopia, so the dioptre marks are deliberately unevenly spaced.",
+      "Computed a vertex-corrected lens table so students know which trial lens in slot 1 should neutralise each setting at 0.67 m and 0.50 m working distances.",
+      "Built the whole design as one parametric OpenSCAD file, with fit variables (slide, snap-finger grip, peg, and clevis clearances) tuned through small test prints before the large parts.",
+      "Added a calibration ring and a zero_trim formula so each owner can match the scale to their own lens using a distant target, by reprinting only the slider.",
+      "Shrank the first design (+10 D lens, 60 × 110 mm tube) to a compact +20 D eye with a three-position pupil wheel, a pegged trial cell for up to three lenses, a 0–180° axis scale, and a tilting stand.",
+      "Fixed field issues across revisions: a sloped entry so the slider no longer pushes the head off, snap fingers that hold the face cap, and a raised scale that prints in a second colour on a single-nozzle Bambu Lab A1.",
+      "Wrote the illustrated assembly and user guide: exploded view, nine animated steps, test prints, calibration, retinoscopy tables, and troubleshooting.",
     ],
-    tech: [
-      "C",
-      "DMA",
-      "ADC",
-      "Go",
-      "WebGL",
-      "WebSockets",
-      "C++",
-      "FLTK",
-      "SPI",
-      "RP2040",
-      "Raspberry Pi Zero W",
-    ],
-    recognition:
-      "1st Runner-Up, 7th Lear Innovation Olympics 2023; NEECECON 2025; RACCETCON 2026; USC URC 2026; JSME RoboMech 2025.",
+    tech: ["OpenSCAD", "Bambu Studio", "3D printing", "Optics", "Technical writing"],
   },
   {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
-      "Python perceptrons for Emerson DeltaV switchover and performance status, trained on 625 load-index cases.",
+      "Perceptron models in Python that decide whether an Emerson DeltaV controller can switch over and whether it has a performance issue.",
     roles: [
       {
         title: "Research Assistant, Emerson Electric Co.",
-        dates: "Oct 2024 - Jun 2025",
+        dates: "Oct 2024 – Jun 2025",
       },
     ],
     bullets: [
-      "Built a Perceptron ANN in Python to assess machine status and trigger actions based on activation thresholds.",
-      "Implemented a NumPy perceptron (unit-step, labels 0/1) for two DeltaV checks: redundancy switchover and performance issues.",
-      "Performance training enumerates all 625 combinations of four 1–5 indices (CPU, comms, system, FR memory) and flags an issue when mapped load is under 75%.",
-      "Redundancy uses PAvail, PExist, and RedEnb (40/40/20 weights) over eight binary rows to decide whether switchover is allowed.",
+      "Built a NumPy perceptron (unit-step activation, labels 0/1) that assesses machine status and triggers actions from activation thresholds.",
+      "Trained the performance model on all 625 combinations of four 1–5 load indices (CPU, comms, system, FR memory), flagging an issue when mapped load is under 75%.",
+      "Modelled redundancy switchover from PAvail, PExist, and RedEnb with 40/40/20 weights over eight binary cases.",
     ],
     tech: ["Python", "NumPy", "Perceptron ANN"],
   },
@@ -135,43 +237,43 @@ export const caseStudies: CaseStudy[] = [
     id: "printworks-3d",
     title: "PrintWorks 3D",
     summary:
-      "3D printing and design business for custom commissions, prototypes, and retail products.",
-    roles: [{ title: "Founder & Owner", dates: "Nov 2024 - present" }],
+      "My 3D printing and design business for custom commissions, prototypes, electronics enclosures, and retail products.",
+    roles: [{ title: "Founder & Owner", dates: "Nov 2024 – present" }],
     bullets: [
       "Run the business end to end: quoting, client communication, production, and delivery.",
-      "Design parametric models in SolidWorks and OpenSCAD and export print-ready STL files for functional parts, enclosures, and prototypes.",
-      "Engineered custom commissions such as an optical retinoscopy training schematic eye and a snap-fit accessory ring for a game controller, using dimensional references and tolerance testing.",
-      "Produce prototypes, electronics enclosures, and cosplay props on Bambu Lab A1, X1C, P2S, and H2D printers; publish original designs on MakerWorld.",
+      "Design parametric models in SolidWorks and OpenSCAD and export print-ready STL files for functional parts and enclosures.",
+      "Engineered commissions such as a working optical retinoscopy training eye and a snap-fit game-controller ring, using dimensional references and tolerance testing.",
+      "Print on Bambu Lab A1, X1C, P2S, and H2D machines and publish original designs on MakerWorld while keeping commercial rights.",
     ],
     tech: ["SolidWorks", "OpenSCAD", "Bambu Studio", "3D printing"],
   },
   {
     id: "invoice-sales-automation",
-    title: "Invoice and sales automation",
+    title: "Invoice and Sales Automation",
     summary:
-      "Automated invoice creation and real-time sales data updates.",
+      "Automated invoicing and real-time sales reporting for a German automation company.",
     roles: [
       {
         title: "Software Automation Engineer Intern, Techflow.ai",
-        dates: "Jan 2024 - May 2024",
+        dates: "Jan 2024 – May 2024",
       },
     ],
     bullets: [
-      "Developed an automated invoice creation system with Make (Integromat), reducing manual data entry.",
-      "Automated real-time sales data updates and processing to improve reporting accuracy.",
-      "Improved data validation and processing with regular expressions (RegEx).",
+      "Built an automated invoice creation system in Make (Integromat) that removed manual data entry from financial operations.",
+      "Automated real-time sales data updates and processing, improving reporting accuracy.",
+      "Hardened data validation in the automation flows with regular expressions.",
     ],
-    tech: ["Make", "RegEx", "Automation"],
+    tech: ["Make", "RegEx", "REST APIs", "Webhooks"],
   },
   {
     id: "automated-laundry",
-    title: "Automated laundry service",
+    title: "Automated Laundry Service",
     summary:
-      "Weight-based laundry automation with cycle-complete notifications.",
+      "A smart laundry system that prices loads by weight and notifies customers when wash and dry cycles finish.",
     roles: [{ title: "Freelance Software Developer", dates: "2022" }],
     bullets: [
-      "C++ hardware with a Node.js backend, JavaScript frontend, and MySQL.",
-      "Weight-based costing and cycle notifications.",
+      "Integrated a weight sensor with C++ hardware code to calculate costs automatically.",
+      "Built the Node.js backend, JavaScript frontend, and MySQL database, with cycle-complete notifications.",
     ],
     tech: ["C++", "Node.js", "JavaScript", "MySQL"],
   },
@@ -179,11 +281,11 @@ export const caseStudies: CaseStudy[] = [
     id: "water-refilling-pos",
     title: "Water-refilling POS",
     summary:
-      "Custom point of sale for sales tracking, inventory, and customer management.",
+      "A custom point-of-sale application for a water refilling station: sales tracking, inventory, and customer records.",
     roles: [{ title: "Freelance Software Developer", dates: "2022" }],
     bullets: [
-      "Point-of-sale system in Java with MongoDB.",
-      "Sales, inventory, and customer management.",
+      "Built the frontend and backend in Java with a MongoDB database.",
+      "Streamlined the station's sales tracking, inventory, and customer management.",
     ],
     tech: ["Java", "MongoDB"],
   },
@@ -198,117 +300,142 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
-    dates: "Aug 2024 - present",
-    title: "Master of Science Thesis Researcher",
+    dates: "Aug 2024 – present",
+    title: "Master's Thesis Researcher",
     org: "University of San Carlos",
     detail:
-      "Firmware, ADC acquisition, and a browser-based oscilloscope for Lab in a Box / LABSoft; proposal approved and findings presented at academic conferences.",
+      "Rebuilt LABSoft as a DMA capture server and WebGL browser instrument: about a quarter of one core instead of all of it, and up to 26× more frames. Proposal approved; findings presented at three conferences.",
   },
   {
-    dates: "Nov 2024 - present",
+    dates: "Nov 2024 – present",
     title: "Founder & Owner",
     org: "PrintWorks 3D",
     detail:
-      "3D printing and design business: custom commissions, prototypes, enclosures, and retail products.",
+      "3D printing and design business: custom commissions, prototypes, enclosures, and retail products designed in SolidWorks and OpenSCAD.",
   },
   {
-    dates: "2025 - 2026",
-    title: "Member",
-    org: "Japan Society of Mechanical Engineers (JSME)",
-    detail: "Robotics and Mechatronics (RoboMech) 2025, Yamagata, Japan.",
-  },
-  {
-    dates: "Jan 2025 - Dec 2025",
-    title: "Assistant Research Adviser",
-    org: "University of San Carlos",
-    detail:
-      "Co-advised undergraduate hardware/software co-design on Lab in a Box (LAB v3).",
-  },
-  {
-    dates: "Oct 2024 - Jun 2025",
-    title: "Research Assistant",
-    org: "Emerson Electric Co.",
-    detail: "Python perceptron ANN for machine-status assessment.",
-  },
-  {
-    dates: "Jan 2024 - May 2024",
-    title: "Software Automation Engineer Intern",
-    org: "Techflow.ai",
-    detail: "Invoice and sales-data automation with Make and RegEx.",
-  },
-  {
-    dates: "2022 - 2026",
-    title: "Computer Engineering Laboratory Staff",
-    org: "University of San Carlos (PCB and CRA laboratories)",
-    detail: "PCB design/assembly and CRA; KiCad, SolidWorks, Bambu.",
-  },
-  {
-    dates: "2022 - present",
+    dates: "2022 – present",
     title: "Freelance Software Developer",
     org: "Independent",
     detail:
-      "Laundry automation (C++, Node.js, JavaScript, MySQL) and a water-refilling POS (Java, MongoDB).",
+      "Smart laundry system (C++, Node.js, JavaScript, MySQL) and a water-refilling POS (Java, MongoDB).",
+  },
+  {
+    dates: "Jan 2025 – Dec 2025",
+    title: "Assistant Research Adviser",
+    org: "University of San Carlos",
+    detail:
+      "Co-advised undergraduates on Lab in a Box v3: Analog Circuit Checker, SPI multi-MCU firmware, latency benchmarking, and validation against an Analog Discovery 2.",
+  },
+  {
+    dates: "2025 – 2026",
+    title: "Member",
+    org: "Japan Society of Mechanical Engineers (JSME)",
+    detail:
+      "Attended RoboMech 2025 in Yamagata, Japan, and exchanged technical feedback with international researchers at the poster sessions.",
+  },
+  {
+    dates: "Oct 2024 – Jun 2025",
+    title: "Research Assistant",
+    org: "Emerson Electric Co.",
+    detail:
+      "Built Python perceptron models trained on 625 cases to assess machine status and trigger actions.",
+  },
+  {
+    dates: "Jan 2024 – May 2024",
+    title: "Software Automation Engineer Intern",
+    org: "Techflow.ai",
+    detail:
+      "Automated invoice creation and real-time sales-data processing with Make and RegEx.",
+  },
+  {
+    dates: "2022 – 2026",
+    title: "Computer Engineering Laboratory Staff",
+    org: "USC PCB and Center for Robotics and Automation Laboratories",
+    detail:
+      "Designed, fabricated, and assembled PCBs in KiCad, and modelled and printed robotics parts in SolidWorks and Bambu Studio.",
   },
 ];
 
 export const about = {
-  bio: "I earned my Bachelor of Science in Computer Engineering at the University of San Carlos (2020-2024) with a GPA of 1.46, graduating Cum Laude. I am continuing at USC as a Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems (2024-present). Lab staff work, freelance builds, and my 3D printing business, PrintWorks 3D, led into research on portable electronics instrumentation.",
+  bio: [
+    "I'm a computer engineer who likes working where hardware meets software. I graduated Cum Laude in Computer Engineering from the University of San Carlos (GWA 1.46) and I'm now finishing my Master of Science in Computer Engineering, majoring in Digital Hardware Systems, as a DOST-ERDT scholar.",
+    "My thesis turned a struggling Raspberry Pi lab instrument into a fast browser-based oscilloscope and function generator, measured against commercial test equipment. Alongside research I've automated business workflows, built full-stack apps for clients, and run my own 3D printing business, PrintWorks 3D.",
+  ],
+  facts: [
+    { label: "Based in", value: "Liloan, Cebu, Philippines" },
+    { label: "Focus", value: "Embedded systems, automation, full-stack" },
+    { label: "Studying", value: "MS Computer Engineering, USC" },
+  ],
   education: [
     {
-      degree:
-        "Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems",
-      school: "University of San Carlos, Talamban, Cebu, Philippines",
-      dates: "2024 - present",
+      degree: "Master of Science in Computer Engineering",
+      major: "Major in Digital Hardware Systems",
+      school: "University of San Carlos, Talamban Campus",
+      dates: "2024 – present",
+      detail: "DOST-ERDT Scholar",
     },
     {
       degree: "Bachelor of Science in Computer Engineering",
-      school: "University of San Carlos, Talamban, Cebu, Philippines",
-      dates: "2020 - 2024",
-      detail: "GPA 1.46 · Cum Laude",
+      school: "University of San Carlos, Talamban Campus",
+      dates: "2020 – 2024",
+      detail: "GWA 1.46 · Cum Laude",
+    },
+  ],
+  awards: [
+    {
+      name: "1st Runner-Up, 7th Lear Innovation Olympics",
+      detail: "Lear Corporation, MEPZ II, Lapu-Lapu City",
+      dates: "2023",
+    },
+    {
+      name: "Cum Laude",
+      detail: "BS Computer Engineering, University of San Carlos",
+      dates: "2024",
     },
   ],
   scholarships: [
     {
-      name: "Department of Science and Technology (DOST) - Engineering Research and Development for Technology (ERDT) Scholarship Program",
-      dates: "2024 - 2026",
+      name: "DOST - Engineering Research and Development for Technology (ERDT) Scholarship Program",
+      dates: "2024 – 2026",
     },
     {
-      name: "Yap Yok, Jr. and Betty Yap School of Engineering Charity Foundation",
-      dates: "2022 - 2024",
+      name: "Yap Yok, Jr. and Betty Yap School of Engineering Charity Foundation Scholarship",
+      dates: "2022 – 2024",
     },
     {
       name: "Liloan Scholarship Program",
-      dates: "2018 - 2024",
+      dates: "2018 – 2024",
     },
   ],
   presentations: [
     {
-      dates: "Apr 23-24, 2026",
+      dates: "Apr 23–24, 2026",
       role: "Poster Presenter",
-      event: "10th University of San Carlos (USC) University Research Conference (URC 2026)",
+      event: "10th USC University Research Conference (URC 2026)",
       title: "Performance Assessment and Proposed Reimplementation of Lab in A Box Software",
     },
     {
-      dates: "Mar 12-13, 2026",
+      dates: "Mar 12–13, 2026",
       role: "Oral Presenter",
       event:
         "Robotics and Automation Conference / Computer Engineering and Technology Conference (RACCETCON) 2026",
       title: "Lab in A Box: Performance Assessment and Reimplementation of LABSoft",
     },
     {
-      dates: "Aug 21-22, 2025",
+      dates: "Aug 21–22, 2025",
       role: "Poster Presenter",
       event: "National Electrical, Electronics, and Computer Engineering Conference (NEECECON) 2025",
       title:
         "Lab in A Box v3: Development of Analog Circuit Checker, Software Navigation Module and Reimplementation of LABSoft",
     },
     {
-      dates: "Jun 4-7, 2025",
+      dates: "Jun 4–7, 2025",
       role: "Attendee",
       event: "Robotics and Mechatronics (RoboMech) 2025 Conference, Yamagata, Japan",
     },
     {
-      dates: "Aug 15-31, 2023",
+      dates: "Aug 15–31, 2023",
       role: "Research Booth Exhibitor",
       event:
         "Technology Advocacy (Techvocacy) Expo 2023, Ramon Aboitiz Foundation Inc. (RAFI), SM City Cebu",
@@ -318,6 +445,23 @@ export const about = {
     {
       group: "Programming Languages",
       items: ["C", "C++", "Go", "Python", "Java", "JavaScript"],
+    },
+    {
+      group: "Embedded and Hardware",
+      items: [
+        "Embedded C firmware",
+        "DMA",
+        "ADC",
+        "SPI",
+        "Raspberry Pi Pico (RP2040)",
+        "Raspberry Pi Zero W",
+        "Sensor integration",
+        "Signal processing (cross-correlation, MSE)",
+      ],
+    },
+    {
+      group: "Web and Backend",
+      items: ["Node.js", "WebSockets", "WebAssembly", "MySQL", "MongoDB"],
     },
     {
       group: "GUI and Tools",
@@ -333,16 +477,11 @@ export const about = {
         "REST APIs",
         "Webhooks",
         "RegEx",
-        "Invoice and sales-data automation",
       ],
     },
     {
       group: "Design and Fabrication",
       items: ["KiCad", "SolidWorks", "OpenSCAD", "Bambu Studio", "3D printing"],
-    },
-    {
-      group: "Web and Backend",
-      items: ["Node.js", "WebSockets", "WebAssembly", "MySQL", "MongoDB"],
     },
     {
       group: "Machine Learning",
@@ -351,19 +490,6 @@ export const about = {
         "Data preprocessing",
         "Annotating",
         "Analysis and presentation",
-      ],
-    },
-    {
-      group: "Embedded and Hardware",
-      items: [
-        "Embedded C firmware",
-        "DMA",
-        "ADC",
-        "SPI",
-        "Raspberry Pi Pico (RP2040)",
-        "Raspberry Pi Zero W",
-        "Sensor integration",
-        "Signal processing (cross-correlation, MSE)",
       ],
     },
     {

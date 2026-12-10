@@ -1,34 +1,48 @@
+import { Reveal } from "@/components/Reveal";
 import { SectionHeader, SubsectionHeading } from "@/components/sections/SectionHeader";
 import { CaseStudy } from "@/components/work/CaseStudy";
 import { ExperienceList } from "@/components/work/ExperienceList";
-import { caseStudies } from "@/content/site";
+import { FeaturedProject } from "@/components/work/FeaturedProject";
+import { caseStudies, featuredStudy } from "@/content/site";
 
 export function WorkSection() {
   return (
-    <section className="section-enter px-8 py-24 lg:px-16">
-      <SectionHeader
-        id="work"
-        index="02"
-        title="Work"
-        description="Selected projects and roles. Hover a card to read the write-up."
-      />
+    <section className="px-6 py-24 sm:px-10 sm:py-28 lg:px-16">
+      <Reveal>
+        <SectionHeader
+          id="work"
+          index="02 · Work"
+          title="Selected work"
+          description="Research instruments, automation, and products I've built, with the numbers behind them."
+        />
+      </Reveal>
 
-      <div className="mt-16">
-        <div className="text-center">
-          <SubsectionHeading>Projects</SubsectionHeading>
-        </div>
-        <div className="mx-auto mt-8 flex max-w-3xl flex-col gap-5">
-          {caseStudies.map((study) => (
-            <CaseStudy key={study.id} study={study} />
-          ))}
-        </div>
+      <div className="mx-auto mt-14 max-w-5xl">
+        <Reveal>
+          <FeaturedProject study={featuredStudy} />
+        </Reveal>
       </div>
 
-      <div className="mt-20">
-        <div className="text-center">
-          <SubsectionHeading>Work Experience</SubsectionHeading>
-        </div>
-        <div className="mx-auto mt-8 max-w-3xl">
+      <div className="mx-auto mt-20 max-w-5xl">
+        <Reveal>
+          <SubsectionHeading className="text-center">More projects</SubsectionHeading>
+        </Reveal>
+        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+          {caseStudies.map((study, index) => (
+            <li key={study.id} className={study.image ? "md:col-span-2" : undefined}>
+              <Reveal delay={study.image ? 0 : (index % 2) * 90} className="h-full">
+                <CaseStudy study={study} />
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mx-auto mt-24 max-w-3xl">
+        <Reveal>
+          <SubsectionHeading className="text-center">Experience</SubsectionHeading>
+        </Reveal>
+        <div className="mt-10">
           <ExperienceList />
         </div>
       </div>
