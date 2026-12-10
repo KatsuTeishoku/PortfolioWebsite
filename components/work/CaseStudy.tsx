@@ -1,91 +1,146 @@
-"use client";
-
-import { useState } from "react";
 import { SkillChip } from "@/components/SkillChip";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
 import type { CaseStudy as CaseStudyData } from "@/content/site";
 
+export function RoleList({ roles }: { roles: CaseStudyData["roles"] }) {
+  return (
+    <ul className="space-y-1.5">
+      {roles.map((role) => (
+        <li
+          key={`${role.title}-${role.dates}`}
+          className="flex flex-col gap-0.5 text-sm sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+        >
+          <span className="font-medium text-foreground/90">{role.title}</span>
+          <span className="shrink-0 tracking-wide text-muted tabular-nums">
+            {role.dates}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function TechList({ tech }: { tech: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+      {tech.map((tag) => (
+        <li key={tag}>
+          <SkillChip name={tag} small />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function BulletList({ bullets }: { bullets: string[] }) {
+  return (
+    <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed text-foreground/90">
+      {bullets.map((bullet) => (
+        <li key={bullet} className="flex gap-3">
+          <span
+            aria-hidden
+            className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"
+          />
+          <span>{bullet}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function CaseStudy({ study }: { study: CaseStudyData }) {
-  const [detailsOpen, setDetailsOpen] = useState(false);
+  if (study.image) return <MediaCaseStudy study={study} image={study.image} />;
 
   return (
-    <article
-      className="content-card border-l-2 border-accent py-7 pr-6 pl-6 transition-colors sm:pl-8"
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") setDetailsOpen(true);
-      }}
-      onPointerLeave={() => setDetailsOpen(false)}
-    >
-      <h3 className="font-display text-[1.65rem] leading-tight font-semibold tracking-tight text-foreground sm:text-[1.85rem]">
+    <article className="content-card group flex h-full flex-col rounded-2xl border border-hairline p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/60 sm:p-7">
+      <h3 className="font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
         {study.title}
       </h3>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground/90">
-        {study.summary}
-      </p>
-      <ul className="mt-4 space-y-2">
-        {study.roles.map((role) => (
-          <li
-            key={`${role.title}-${role.dates}`}
-            className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-          >
-            <span className="text-sm text-muted">{role.title}</span>
-            <span className="shrink-0 text-sm tracking-wide text-muted tabular-nums">
-              {role.dates}
-            </span>
-          </li>
-        ))}
-      </ul>
-      {study.demos && study.demos.length > 0 ? (
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {study.demos.map((demo) => (
-            <a
-              key={demo.href}
-              href={demo.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex min-w-0 flex-col items-center gap-3 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            >
-              {demo.preview ? (
-                <img
-                  src={demo.preview}
-                  alt=""
-                  className="w-full border border-hairline"
-                />
-              ) : null}
-              <span className="inline-flex items-center border border-accent px-3 py-1.5 font-display text-sm tracking-wide text-accent transition-colors group-hover:bg-accent group-hover:text-background">
-                {demo.label}
-              </span>
-            </a>
-          ))}
+      <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{study.summary}</p>
+      <div className="mt-5 border-t border-hairline pt-4">
+        <RoleList roles={study.roles} />
+      </div>
+      <div className="mt-5">
+        <TechList tech={study.tech} />
+      </div>
+      <div className="mt-auto">
+        <DetailsDisclosure>
+          <BulletList bullets={study.bullets} />
+          {study.recognition ? (
+            <p className="mt-4 text-sm leading-relaxed text-muted">{study.recognition}</p>
+          ) : null}
+        </DetailsDisclosure>
+      </div>
+    </article>
+  );
+}
+
+function MediaCaseStudy({
+  study,
+  image,
+}: {
+  study: CaseStudyData;
+  image: NonNullable<CaseStudyData["image"]>;
+}) {
+  return (
+    <article className="content-card overflow-hidden rounded-2xl border border-hairline transition duration-300 hover:border-accent/60">
+      <div className="grid lg:grid-cols-[1fr_1.1fr]">
+        <div className="flex items-center p-4 sm:p-6 lg:pr-0">
+          <figure className="w-full overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF */}
+            <img
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full"
+            />
+          </figure>
         </div>
-      ) : null}
-      <ul className="mt-5 flex flex-wrap gap-2">
-        {study.tech.map((tag) => (
-          <li key={tag}>
-            <SkillChip name={tag} small />
-          </li>
-        ))}
-      </ul>
-      <DetailsDisclosure
-        open={detailsOpen}
-        onToggle={() => setDetailsOpen((current) => !current)}
-      >
-        <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed text-foreground/90">
-          {study.bullets.map((bullet) => (
-            <li key={bullet} className="pl-4 -indent-4">
-              <span className="mr-2 text-accent" aria-hidden>
-                —
-              </span>
-              {bullet}
-            </li>
-          ))}
-        </ul>
-        {study.recognition ? (
-          <p className="mt-4 text-sm leading-relaxed text-muted">
-            {study.recognition}
-          </p>
-        ) : null}
-      </DetailsDisclosure>
+
+        <div className="flex flex-col p-6 sm:p-7">
+          {study.eyebrow ? (
+            <p className="font-display text-xs font-medium tracking-[0.24em] text-accent uppercase">
+              {study.eyebrow}
+            </p>
+          ) : null}
+          <h3 className="mt-2 font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
+            {study.title}
+          </h3>
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{study.summary}</p>
+
+          {study.metrics ? (
+            <ul className="mt-5 grid grid-cols-2 gap-2.5" aria-label="Specifications">
+              {study.metrics.map((metric) => (
+                <li
+                  key={metric.label}
+                  className="rounded-xl border border-hairline bg-background/40 px-3.5 py-3"
+                >
+                  <p className="font-display text-sm font-semibold tracking-tight whitespace-nowrap text-accent sm:text-lg">
+                    {metric.value}
+                  </p>
+                  <p className="mt-0.5 text-xs leading-snug text-muted">{metric.label}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          <div className="mt-5 border-t border-hairline pt-4">
+            <RoleList roles={study.roles} />
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-hairline px-6 pb-6 sm:px-7 sm:pb-7">
+        <div className="pt-5">
+          <TechList tech={study.tech} />
+        </div>
+        <DetailsDisclosure label="How I built it">
+          <BulletList bullets={study.bullets} />
+        </DetailsDisclosure>
+      </div>
     </article>
   );
 }

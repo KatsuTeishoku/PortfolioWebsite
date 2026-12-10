@@ -14,7 +14,9 @@ export function SiteChrome({ children }: { children: ReactNode }) {
     <ContactChatProvider>
       <Sidebar activeId={activeId} onSelect={navigateTo} />
       <MobileNav activeId={activeId} onSelect={navigateTo} />
-      <ThemeToggle className="fixed top-5 right-5 z-50 hidden lg:inline-flex" />
+      <div className="fixed top-5 right-5 z-50 hidden lg:block">
+        <ThemeToggle />
+      </div>
       <main id="content" className="lg:ml-[260px]">
         {children}
       </main>
