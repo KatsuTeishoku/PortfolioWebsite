@@ -8,7 +8,7 @@ export const nav = [
 ] as const satisfies ReadonlyArray<{ id: SectionId; label: string }>;
 
 export const site = {
-  name: "Jhaycee Anthony Acain",
+  name: "Jhaycee Anthony P. Acain",
   role: "AI Automation Engineer & Full-Stack Developer",
   title:
     "Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems",
@@ -23,7 +23,7 @@ export const site = {
   },
   portrait: {
     src: "/jhaycee-acain.png",
-    alt: "Graduation portrait of Jhaycee Anthony Acain in academic regalia",
+    alt: "Graduation portrait of Jhaycee Anthony P. Acain in academic regalia",
   },
 } as const;
 
@@ -185,6 +185,38 @@ export const featuredStudy: CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    id: "pos-system-template",
+    eyebrow: "Product · Point-of-sale template",
+    title: "POS System Template",
+    summary:
+      "A reusable point-of-sale system I set up for each client business, from small shops to larger stores: a fast cashier screen, shifts and end-of-day readings, manager-approved voids and refunds, sales dashboards, and subscription controls for my hosting and maintenance service.",
+    roles: [{ title: "Freelance Software Developer", dates: "Dec 2026" }],
+    image: {
+      src: "/projects/pos-system-demo.gif?v=3",
+      alt: "Walkthrough of the POS demo in dark mode: scanning a product, adding items to the cart, a 20% discount approved with a manager PIN, cash payment with change and a receipt, the sales dashboard chart, transaction history, the read-only and suspended subscription screens, and light mode",
+      width: 800,
+      height: 475,
+    },
+    metrics: [
+      { value: "2 roles", label: "Cashier and Manager, checked on the server" },
+      { value: "4 states", label: "Subscription: active to suspended" },
+      { value: "0 deleted", label: "Voids and refunds keep every record" },
+      { value: "12% VAT", label: "Configurable, VAT-inclusive pricing" },
+    ],
+    demos: [{ label: "Try the live demo", href: "/demo/pos/index.html" }],
+    bullets: [
+      "Cashier screen with barcode or search entry, discounts that need a manager PIN above a set limit, cash, GCash, Maya, and card payments, and 58 mm or 80 mm thermal receipts.",
+      "Shifts with an opening cash float, over/short on close, X-readings, and sequential end-of-day Z-readings.",
+      "Voids and partial refunds require a manager PIN and a reason, return items to stock, and are written to an audit log; nothing is ever deleted.",
+      "Manager dashboard, transaction history with filters, products and inventory with low-stock alerts, reports, and CSV exports.",
+      "Money is handled in whole centavos with VAT-inclusive pricing, so totals, discounts, and refunds always reconcile exactly.",
+      "A separate provider panel tracks each client's subscription: overdue, then read-only, then suspended, with data export always available and client data never deleted.",
+      "One instance per client, packaged with Docker; light and dark themes; checked end to end with an automated browser test.",
+      "The live demo is a stand-alone front-end simulation with sample data that runs entirely in the browser.",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Docker"],
+  },
   {
     id: "retinoscopy-training-eye",
     eyebrow: "Client commission · PrintWorks 3D",
@@ -379,7 +411,7 @@ export const about = {
       degree: "Bachelor of Science in Computer Engineering",
       school: "University of San Carlos, Talamban Campus",
       dates: "2020 – 2024",
-      detail: "GWA 1.46 · Cum Laude",
+      detail: "GWA 1.46 Cum Laude (1.0 highest)",
     },
   ],
   awards: [
