@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  POS System Template: interactive front-end demo.
+  Static and self-contained: sample data only, no server, no network requests
+  (blocked by the Content-Security-Policy below). State lives in this browser's localStorage.
+  To run locally from this folder:  py -m http.server 8000  then open http://localhost:8000/
+-->
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>POS System Template · Interactive Demo</title>
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="pos-demo.css?v=3" />
+    <script src="pos-demo.js?v=3" defer></script>
+  </head>
+  <body>
+    <div class="demo-bar no-print">
+      <a class="demo-home" href="/" title="Back to portfolio">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        Home
+      </a>
+      <span class="demo-note"><span class="demo-dot" aria-hidden="true"></span>Interactive demo · sample data · runs only in your browser</span>
+      <span class="demo-controls">
+        <label>View as
+          <select id="role-select" aria-label="View as">
+            <option value="MANAGER">Manager</option>
+            <option value="CASHIER">Cashier</option>
+          </select>
+        </label>
+        <label>Subscription
+          <select id="license-select" aria-label="Subscription status">
+            <option value="ACTIVE">Active</option>
+            <option value="OVERDUE">Overdue</option>
+            <option value="READ_ONLY">Read-only</option>
+            <option value="SUSPENDED">Suspended</option>
+          </select>
+        </label>
+        <button type="button" id="reset-demo" class="demo-reset">Reset demo</button>
+      </span>
+    </div>
+
+    <div id="banner" class="no-print"></div>
+
+    <header class="topbar no-print" id="topbar">
+      <span class="brand">Demo Mini Mart</span>
+      <nav id="nav" class="nav" aria-label="Main"></nav>
+      <span class="who" id="who"></span>
+      <button type="button" id="theme-toggle" class="btn btn-ghost btn-icon" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+      </button>
+    </header>
+
+    <main id="view" class="no-print"></main>
+    <div id="lock" class="lock no-print" hidden></div>
+
+    <div id="modal-root" class="no-print"></div>
+    <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+    <div id="tip" class="tip no-print" role="tooltip" hidden></div>
+    <div id="print-root"></div>
+
+    <noscript><p class="noscript">This demo needs JavaScript.</p></noscript>
+  </body>
+</html>

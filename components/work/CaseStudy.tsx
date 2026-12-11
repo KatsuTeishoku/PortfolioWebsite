@@ -1,4 +1,5 @@
 import { SkillChip } from "@/components/SkillChip";
+import { buttonPrimary } from "@/lib/ui";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
 import type { CaseStudy as CaseStudyData } from "@/content/site";
 
@@ -130,6 +131,24 @@ function MediaCaseStudy({
           <div className="mt-5 border-t border-hairline pt-4">
             <RoleList roles={study.roles} />
           </div>
+
+          {study.demos && study.demos.length > 0 ? (
+            <div className="mt-5 flex flex-wrap gap-3">
+              {study.demos.map((demo) => (
+                <a
+                  key={demo.href}
+                  href={demo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${buttonPrimary} self-start`}
+                >
+                  {demo.label}
+                  <span aria-hidden>↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
 

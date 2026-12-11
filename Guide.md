@@ -1,6 +1,6 @@
 # Portfolio Website — Guide
 
-Personal portfolio for **Jhaycee Anthony Acain**. It is a single-page Next.js site (Home, Work, About) with a desktop sidebar, a mobile menu, light/dark theme, and all copy stored in one content file.
+Personal portfolio for **Jhaycee Anthony P. Acain**. It is a single-page Next.js site (Home, Work, About) with a desktop sidebar, a mobile menu, light/dark theme, and all copy stored in one content file.
 
 This is **not** a multi-page site. There is one route (`/`). Navigation jumps between `#home`, `#work`, and `#about` on that page.
 
@@ -193,6 +193,7 @@ flowchart LR
 | `public/Acain_Resume.pdf` | Résumé served at `/Acain_Resume.pdf` (copy of the root `Acain_Resume.pdf`) | Replace when the résumé changes |
 | `public/projects/lab-in-a-box.png` | LAB 3D render with the LABSoft v2 laptop (featured card + Open Graph image) | Replace the project preview |
 | `public/projects/retinoscopy-eye-assembly.gif` | Animated assembly of the Retinoscopy Training Eye v5.2 (640×465, wide project card) | Replace the Retinoscopy preview |
+| `public/projects/pos-system-demo.gif` | Walkthrough of the POS demo (800×475, wide project card); recorded from `public/demo/pos/` | Replace the POS preview |
 | `components/VantaBackground.tsx` | [Vanta.js NET](https://www.vantajs.com/?effect=net) full-page WebGL background | Effect settings, theme colors |
 | `app/icon.svg` | Favicon (“JA”) | Branding |
 | `components/SiteChrome.tsx` | Shell: sidebar + mobile nav + contact chat + main offset; desktop theme toggle sits in a `hidden lg:block` wrapper so it never doubles up with the mobile header toggle | Overall layout |
@@ -209,7 +210,7 @@ flowchart LR
 | `components/SkillChip.tsx` | Rounded skill chip used in About skills and project tech tags (`small` variant); maps skill names to brand logos from the `simple-icons` package (unmapped skills are text-only) | Add or change a skill logo |
 | `components/sections/AboutSection.tsx` | Photo + bio paragraphs + quick facts, education cards, awards, scholarships, conferences and events, skill cards, contact CTA band | About layout |
 | `components/work/FeaturedProject.tsx` | Large featured card: framed project image, eyebrow, summary, result metrics, roles, live demo GIF links, tech chips, source link, “How I built it” disclosure | Featured project UI |
-| `components/work/CaseStudy.tsx` | Grid project card plus shared `RoleList`, `TechList`, `BulletList`; a study with `image` renders as a wide media card (image beside eyebrow, summary, metrics, roles; "How I built it" below). Details opens on click/tap only | Project card UI |
+| `components/work/CaseStudy.tsx` | Grid project card plus shared `RoleList`, `TechList`, `BulletList`; a study with `image` renders as a wide media card (image beside eyebrow, summary, metrics, roles, and a **Try the live demo** button for each `demos` entry; "How I built it" below). Details opens on click/tap only | Project card UI |
 | `components/work/DetailsDisclosure.tsx` | Animated disclosure that owns its open state; `label` / `openLabel` props; closed panel is `inert` so hidden links are not tabbable | Open/close transition |
 | `components/work/ExperienceList.tsx` | Timeline: date + “Current” badge for roles ending in “present”, title, org (accent), detail | Experience UI |
 | `lib/theme.ts` | Theme helpers + `localStorage` key | Theme logic |
@@ -225,7 +226,8 @@ flowchart LR
 | `public/demo/labsoft-demo-preview.js` | Emits ADCS packets into Oscilloscope.js at the capture period (`N / Fs`); stopped FG channels output 0 V | Scope traces in the demo |
 | `public/demo/Oscilloscope.html` (+ `.css` / `.js`) | Oscilloscope frontend demo | Scope UI |
 | `public/demo/Function Generator.html` (+ `.css` / `FunctionGenerator.js`) | Two-channel FG demo: stacked Ch1/Ch2 previews, then channel controls | FG UI |
-| `public/projects/` | Project images (`lab-in-a-box.png`, `retinoscopy-eye-assembly.gif`) | Add project screenshots (set `image` on a case study) |
+| `public/demo/pos/` (`index.html`, `pos-demo.css`, `pos-demo.js`, `theme-init.js`) | POS System Template demo: a stand-alone front-end simulation with sample data (copy from `Demo/POS Sysyem template/` after edits) | Served at `/demo/pos/index.html` |
+| `public/projects/` | Project images (`lab-in-a-box.png`, `retinoscopy-eye-assembly.gif`, `pos-system-demo.gif`) | Add project screenshots (set `image` on a case study) |
 | `package.json` | Scripts and dependencies | Adding packages |
 | `next.config.ts` | Next.js config (currently empty) | Images, redirects, etc. |
 | `tsconfig.json` | TypeScript; `@/*` → repo root | Path aliases |
@@ -268,7 +270,7 @@ If you “broke” the site after a bad cache: stop the server, delete `.next`, 
 | --- | --- |
 | `public/file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg` | Leftover create-next-app assets. Not imported. |
 | `Acain_Resume.pdf` (repo root) | Source copy of the résumé. The site serves `public/Acain_Resume.pdf`; copy the root file there after updating it. |
-| `Demo/` (repo root) | Working copy of LABSoft HTML/CSS/JS. The live site serves `public/demo/`. |
+| `Demo/` (repo root) | Working copy of the LABSoft HTML/CSS/JS and of the POS demo (`Demo/POS Sysyem template/`, plus its source GIF `POS_Demo.gif`). The live site serves `public/demo/`. |
 
 ---
 
@@ -306,7 +308,7 @@ Single source of truth:
 - `featuredStudy` — Lab in A Box / LABSoft v2, shown as the large featured card.
 - `caseStudies`, `experience`, `about` (`about` has `bio` paragraphs, `facts`, `education`, `awards`, `scholarships`, `presentations`, and `skills` groups that mirror the résumé).
 
-`CaseStudy` type: `id`, `title`, optional `eyebrow`, `summary`, `roles` (`title` + `dates` per line), optional `image` (`src`, `alt`, `width`, `height`), optional `metrics`, optional `demos` (`label` + `href`, optional `preview` GIF), optional `links` (e.g. source code), `bullets`, `tech`, optional `recognition`. `featuredStudy` uses all of them; plain grid cards use `title`, `summary`, `roles`, `tech`, `bullets`, `recognition`; a grid card with `image` also shows `eyebrow` and `metrics` and spans both columns. LAB numbers (CPU 98.6% → ~25% of one core, 3.7 → 96.7 FPS at 200 kHz, 6× steadier trigger, 4.3× faster generator updates, ±0.06% rate agreement with an Analog Discovery 2) come from the thesis manuscript in `LABSoft-v2/Docs/Latex Manuscript` (Section 6, Table “LABSoft v1 Against v2”). `caseStudies` order: Retinoscopy Training Eye (facts from the client build guides in `USC BS CPE-A3/3D Print/[Client]/9. Retinoscopy`, v1 through v5.5), Machine-status Perceptron, PrintWorks 3D, Invoice and Sales Automation, Automated Laundry Service, Water-refilling POS. `experience` lists current roles first, then past roles newest-first.
+`CaseStudy` type: `id`, `title`, optional `eyebrow`, `summary`, `roles` (`title` + `dates` per line), optional `image` (`src`, `alt`, `width`, `height`), optional `metrics`, optional `demos` (`label` + `href`, optional `preview` GIF), optional `links` (e.g. source code), `bullets`, `tech`, optional `recognition`. `featuredStudy` uses all of them; plain grid cards use `title`, `summary`, `roles`, `tech`, `bullets`, `recognition`; a grid card with `image` also shows `eyebrow` and `metrics` and spans both columns. LAB numbers (CPU 98.6% → ~25% of one core, 3.7 → 96.7 FPS at 200 kHz, 6× steadier trigger, 4.3× faster generator updates, ±0.06% rate agreement with an Analog Discovery 2) come from the thesis manuscript in `LABSoft-v2/Docs/Latex Manuscript` (Section 6, Table “LABSoft v1 Against v2”). `caseStudies` order: POS System Template (facts from the `POS System/Template` project and its README), Retinoscopy Training Eye (facts from the client build guides in `USC BS CPE-A3/3D Print/[Client]/9. Retinoscopy`, v1 through v5.5), Machine-status Perceptron, PrintWorks 3D, Invoice and Sales Automation, Automated Laundry Service, Water-refilling POS. `experience` lists current roles first, then past roles newest-first.
 
 ### Client chrome (`SiteChrome` and children)
 
@@ -320,9 +322,11 @@ Three variants: `rail` (112px circle, `preload`), `header` (36px circle), `about
 
 ### Work UI
 
-Work and About share `SectionHeader` (accent eyebrow `02 · Work` / `03 · About`, title, short intro; centered) and `SubsectionHeading` (`text-2xl` / `sm:text-[1.75rem]`, foreground). The `work` and `about` ids live on those headers so nav clicks pin **Work** / **About Me** to the top of the main column. Work shows the **featured Lab in A Box card** (`FeaturedProject`, `max-w-5xl`): on `xl` screens the framed image sits left of the eyebrow, title, summary, 2×2 result metrics, and roles; below are the live demo GIF links, tech chips, a GitHub source button, and a **How I built it** disclosure with the detailed bullets and recognition. Then **More projects** opens with the full-width Retinoscopy Training Eye media card (animated GIF beside specs) and continues as a two-column grid of equal-height `CaseStudy` cards, followed by the **Experience** timeline (`max-w-3xl`). **About Me** has the photo beside the name, role, bio, and three quick-fact tiles; then two education cards; Awards and Scholarships side by side; Conferences and events as role-tagged cards; Skills as grouped cards; and a **Contact** CTA band (gradient card, headline, **Send a message** primary button, **View résumé**, and the email link). Sections fade in on scroll through `Reveal` (disabled under `prefers-reduced-motion`). Clicking the email (sidebar, mobile menu, or About contact) or the floating chat icon button opens a bottom-right dialog. The visitor enters their email and a message; the browser posts to **Web3Forms** with `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (inbox is the address used when creating the key: `site.email`). Success copy in the dialog is **Email sent successfully.** Failed sends show **Email sent failed.** `CaseStudy` shows title, summary, then role and dates on one row (stacked on small screens) and tech chips. Lab in A Box `demos` render as GIF previews with labels that open `/demo/` HTML pages in a new tab. Extra bullets live in `DetailsDisclosure` (300ms height-and-fade, click/tap only so cards never jump on hover). `ExperienceList` is a left-rail timeline: current roles get an accent dot and a **Current** badge, past roles a muted dot.
+Work and About share `SectionHeader` (accent eyebrow `02 · Work` / `03 · About`, title, short intro; centered) and `SubsectionHeading` (`text-2xl` / `sm:text-[1.75rem]`, foreground). The `work` and `about` ids live on those headers so nav clicks pin **Work** / **About Me** to the top of the main column. Work shows the **featured Lab in A Box card** (`FeaturedProject`, `max-w-5xl`): on `xl` screens the framed image sits left of the eyebrow, title, summary, 2×2 result metrics, and roles; below are the live demo GIF links, tech chips, a GitHub source button, and a **How I built it** disclosure with the detailed bullets and recognition. Then **More projects** opens with the full-width POS System Template and Retinoscopy Training Eye media cards (animated GIF beside specs; the POS card adds a **Try the live demo** button) and continues as a two-column grid of equal-height `CaseStudy` cards, followed by the **Experience** timeline (`max-w-3xl`). **About Me** has the photo beside the name, role, bio, and three quick-fact tiles; then two education cards; Awards and Scholarships side by side; Conferences and events as role-tagged cards; Skills as grouped cards; and a **Contact** CTA band (gradient card, headline, **Send a message** primary button, **View résumé**, and the email link). Sections fade in on scroll through `Reveal` (disabled under `prefers-reduced-motion`). Clicking the email (sidebar, mobile menu, or About contact) or the floating chat icon button opens a bottom-right dialog. The visitor enters their email and a message; the browser posts to **Web3Forms** with `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (inbox is the address used when creating the key: `site.email`). Success copy in the dialog is **Email sent successfully.** Failed sends show **Email sent failed.** `CaseStudy` shows title, summary, then role and dates on one row (stacked on small screens) and tech chips. Lab in A Box `demos` render as GIF previews with labels that open `/demo/` HTML pages in a new tab. Extra bullets live in `DetailsDisclosure` (300ms height-and-fade, click/tap only so cards never jump on hover). `ExperienceList` is a left-rail timeline: current roles get an accent dot and a **Current** badge, past roles a muted dot.
 
 LABSoft demos are static files in `public/demo/` (keep in sync with the repo-root `Demo/` folder). Next.js serves them at `/demo/Oscilloscope.html` and `/demo/Function Generator.html`. Each demo top bar starts with a **Home** button (`href="/"`) back to the portfolio. Shared `ui-theme.js` / `ui-theme.css` sync light/dark mode and the sun/moon icon across both pages (`localStorage` key `LABSOFT_UI_THEME`, plus `BroadcastChannel`). The Function Generator keeps the three-column layout (70% / 15% / 15% via `14fr 3fr 3fr` on `.fg_main`): stacked Channel 1 / Channel 2 previews on the left, then Channel 1 controls, then Channel 2 controls. Both demo pages fill the browser viewport (`height: 100vh`) and scale with monitor resolution via `labsoft-viewport-scale.js` (`--labsoft-ui-scale`, reference 1920×1080 @ 1.1, clamped 0.72–1.35). The Function Generator applies that scale through `--fg-scale`, with extra multipliers `--fg-font-scale` (text) and `--fg-wave-scale` (waveform SVG icons) on `.fg_parent`; the Oscilloscope scales control chrome and axis labels with `--scope-scale` while the plot grows to fill leftover height. `labsoft-demo-bus.js` links Function Generator Channel 1 → Oscilloscope Channel 1 and Channel 2 → Channel 2. Each FG channel has Frequency, Period, and Amplitude (peak volts, default 1 V, 0 V to 5 V in 100 mV steps, 0 V offset). The Oscilloscope demo feeds those waves through the same `ingestWebSocketFrame` path as LABSoft. `labsoft-demo-preview.js` emits ADCS packets on a capture-period timer (`N / Fs`, at most 20 Hz), not on every display frame. Stopped Function Generator channels output 0 V; press Run to drive live waveforms. Trigger Mode defaults to Auto. Dragging Trigger Level re-locks the last capture immediately. Vertical Offset redraws the traces as you step or commit the field. The scope redraws WebGL when a new packet, a resize, a zoom animation, or a live trigger-level or offset change happens. Open both pages (same browser, same origin) and press Run on a Function Generator channel to drive waveforms onto the scope. There is no hardware WebSocket or WASM in this preview.
+
+The POS demo (`public/demo/pos/index.html`, working copy in `Demo/POS Sysyem template/`) is a separate, stand-alone simulation, not the real POS code: sample products and sales are generated in the browser and saved in `localStorage` (`posDemo.v1`, regenerated after 3 days or with **Reset demo**). A Content-Security-Policy meta tag blocks all network requests, so it has no server, keys, or real data. A purple demo bar has **Home** (`/`), **View as** (Manager / Cashier, which locks the manager pages), **Subscription** (Active, Overdue, Read-only, Suspended, which show the real system's banners and lock screen), and **Reset demo**. It covers the POS screen (product tiles and cart lines carry minimal line icons, set per product in `ICONS` / `ICON_BY_SKU` in `pos-demo.js` and colored by category through `.cat-1`…`.cat-7` in `pos-demo.css` (a validated categorical palette with light and dark steps; the category chips show the matching color dot); scan or search, discounts with demo manager PIN `1234` above 10%, cash / GCash / Maya / card, receipt), dashboard (7-day chart with hover tooltips and table view), transactions (void, CSV export), products (stock adjustments), and the audit log. Light/dark uses the portfolio's own `theme` key (dark by default), so the demo matches the site.
 
 ```mermaid
 flowchart LR
@@ -340,9 +344,21 @@ flowchart LR
 
 ## Prerequisites
 
-1. **Node.js 20.9+** (`node -v`).
+1. **Node.js 20.9+** (`node -v`). This PC has **Node.js LTS 26.15.0** at `C:\Program Files\nodejs`, and that folder plus `%AppData%\npm` are on the user PATH. Next.js 16 is already a project dependency (`next` in `package.json`); `npm install` puts its `next` command in `node_modules`.
 2. **npm** (comes with Node). Yarn/pnpm/bun also work if you prefer.
 3. This folder as the working directory (where `package.json` lives).
+
+Node is on the system PATH (`C:\Program Files\nodejs`). A terminal opened before that change, including a new tab inside a Cursor window that was already running, still has the old PATH. Quit Cursor completely and open it again, then `node -v` and `npm -v` should both print a version. In a terminal that is already open, this makes npm work for that window only:
+
+```powershell
+$env:Path = "C:\Program Files\nodejs;" + $env:Path
+```
+
+In Command Prompt:
+
+```bat
+set PATH=C:\Program Files\nodejs;%PATH%
+```
 
 ---
 
@@ -542,7 +558,7 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 
 - **Résumé PDF** is served from `public/Acain_Resume.pdf` and linked from the hero, sidebar, mobile menu, and Contact band. When you update the root `Acain_Resume.pdf`, copy it into `public/` too. The PDF includes your phone number, so it is public once deployed.
 - **LABSoft demos** are served from `public/demo/`. Keep that folder in sync with edits in the root `Demo/` folder. Theme is shared via `LABSOFT_UI_THEME`. Function Generator has two channels with stacked left-column previews and per-channel Amplitude; they drive Oscilloscope CH1/CH2 through `labsoft-demo-bus.js`. Both demo pages fill the browser viewport and have a **Home** link back to `/`. The Oscilloscope software trigger (Auto by default) keeps those traces stable; dragging Trigger Level re-locks the last capture immediately, and Vertical Offset redraws the traces as you adjust it. The preview stream keeps the Oscilloscope display alive at all times; stopped FG channels show 0 V until you press Run.
-- **Only Lab in A Box and the Retinoscopy eye have images.** Other projects are text cards. To add one, put the image in `public/projects/` and set `image` (with matching `width`/`height`) on the case study; it becomes a wide media card automatically.
+- **Only Lab in A Box, the Retinoscopy eye, and the POS System Template have images.** Other projects are text cards. To add one, put the image in `public/projects/` and set `image` (with matching `width`/`height`) on the case study; it becomes a wide media card automatically.
 - **No GitHub profile, LinkedIn, or other social links** in `content/site.ts`. The only external link is the LABSoft v2 ADC module repo on the featured card.
 - **Availability pill** (“Open to engineering roles · Cebu or remote”) is `home.availability`; change or empty it when your job search status changes.
 - **Leftover starter SVGs** in `public/` can be deleted once you confirm nothing references them.
@@ -602,6 +618,7 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 | Change Lab in a Box demo links | `content/site.ts` → `featuredStudy.demos` (`preview` GIF above each label); HTML/CSS/JS/GIFs in `public/demo/` (source copies in `Demo/`: `Osciolloscope_Demo.gif`, `Function_Generator_Demo.gif`) |
 | Change the Lab in A Box image | `public/projects/lab-in-a-box.png` + `featuredStudy.image` (`width`/`height` must match the file) |
 | Edit Oscilloscope / Function Generator demos | Edit `Demo/`, then copy into `public/demo/` |
+| Edit the POS demo | Edit `Demo/POS Sysyem template/`, then copy `index.html`, `pos-demo.css`, `pos-demo.js`, `theme-init.js` into `public/demo/pos/`; card text and the demo link are in `content/site.ts` (`pos-system-template`). After replacing `public/projects/pos-system-demo.gif`, bump the `?v=` number on its `image.src` there so browsers and Vercel's cache load the new GIF |
 | Demo viewport scale (both pages) | `public/demo/labsoft-viewport-scale.js`; `--labsoft-ui-scale` in `ui-theme.css` |
 | Function Generator layout scale | `public/demo/Function Generator.css` → `--fg-scale: var(--labsoft-ui-scale)` |
 | Function Generator column widths | `public/demo/Function Generator.css` → `.fg_main` `grid-template-columns: minmax(0, 14fr) minmax(0, 3fr) minmax(0, 3fr)` (preview / Ch1 / Ch2) |
@@ -645,7 +662,7 @@ Portfolio Website/
 ├── types/vanta.d.ts        ← Vanta TypeScript types
 ├── public/                 ← static files at site root (edit assets)
 │   ├── Acain_Resume.pdf    ← résumé linked from the site
-│   ├── projects/           ← project images (lab-in-a-box.png, retinoscopy-eye-assembly.gif)
+│   ├── projects/           ← project images (lab-in-a-box.png, retinoscopy-eye-assembly.gif, pos-system-demo.gif)
 │   └── demo/               ← LABSoft Oscilloscope + Function Generator demos
 ├── Demo/                   ← working copy of the demos (copy into public/demo/)
 ├── .next/                  ← BUILD OUTPUT (do not edit)

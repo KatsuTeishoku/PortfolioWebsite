@@ -19,7 +19,7 @@ const outfit = Outfit({
 });
 
 const description =
-  "Jhaycee Anthony Acain builds embedded firmware, real-time browser instruments, and workflow automation. AI Automation Engineer, Full-Stack Developer, and MS Computer Engineering candidate at the University of San Carlos.";
+  "Jhaycee Anthony P. Acain builds embedded firmware, real-time browser instruments, and workflow automation. AI Automation Engineer, Full-Stack Developer, and MS Computer Engineering candidate at the University of San Carlos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
