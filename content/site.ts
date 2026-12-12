@@ -306,11 +306,14 @@ export const caseStudies: CaseStudy[] = [
     id: "automated-laundry",
     title: "Automated Laundry Service",
     summary:
-      "A smart laundry system that prices loads by weight and notifies customers when wash and dry cycles finish.",
+      "A self-service and drop-off laundry kiosk that weighs each load, prices it, and tells customers when their laundry is ready for pickup.",
     roles: [{ title: "Freelance Software Developer", dates: "2022" }],
     bullets: [
-      "Integrated a weight sensor with C++ hardware code to calculate costs automatically.",
-      "Built the Node.js backend, JavaScript frontend, and MySQL database, with cycle-complete notifications.",
+      "Built a touchscreen kiosk where customers choose self-service or drop-off and add folding, detergent, or fabric softener.",
+      "Connected a digital scale through C++ so each load is weighed and priced automatically, at 8 kg per load.",
+      "Gave every drop-off order a QR code that staff scan at pickup, with an SMS or email to the customer once the laundry is ready.",
+      "Accepted cash, cards, and e-wallets, with every payment synced to the staff computer for checking.",
+      "Built the Node.js backend, JavaScript frontend, and MySQL database, plus weekly, monthly, and yearly reports for the owner.",
     ],
     tech: ["C++", "Node.js", "JavaScript", "MySQL"],
   },
@@ -318,11 +321,15 @@ export const caseStudies: CaseStudy[] = [
     id: "water-refilling-pos",
     title: "Water-refilling POS",
     summary:
-      "A custom point-of-sale application for a water refilling station: sales tracking, inventory, and customer records.",
+      "A point-of-sale app built for a water refilling station, covering walk-in refills, deliveries, containers, and daily sales.",
     roles: [{ title: "Freelance Software Developer", dates: "2022" }],
     bullets: [
-      "Built the frontend and backend in Java with a MongoDB database.",
-      "Streamlined the station's sales tracking, inventory, and customer management.",
+      "Built the app in Java with a MongoDB database for products, customers, and sales.",
+      "Rang up refills by container size, new containers, and deliveries, with customer addresses saved for repeat orders.",
+      "Tracked the containers customers borrow and return, along with stock of caps, seals, and bottles.",
+      "Took cash with change and e-wallet payments with reference numbers, and printed a receipt for each sale.",
+      "Gave each cashier a shift with a starting cash float and an end-of-day count, and required a manager PIN for discounts and voids.",
+      "Showed the owner daily and weekly sales, best-selling items, and low-stock alerts.",
     ],
     tech: ["Java", "MongoDB"],
   },
@@ -355,8 +362,10 @@ export const experience: ExperienceItem[] = [
     dates: "2022 – present",
     title: "Freelance Software Developer",
     org: "Independent",
-    detail:
-      "Smart laundry system (C++, Node.js, JavaScript, MySQL) and a water-refilling POS (Java, MongoDB).",
+    detail: [
+      "Built a smart laundry kiosk that weighs and prices loads, tags drop-off orders with QR codes, and notifies customers by SMS or email when their laundry is ready.",
+      "Built a point-of-sale app for a water refilling station that handles refills, deliveries, borrowed containers, cash and e-wallet payments, and daily reports.",
+    ],
   },
   {
     dates: "Jan 2025 – Dec 2025",
