@@ -29,7 +29,13 @@ export function ExperienceList() {
                 {item.title}
               </p>
               {item.org ? <p className="mt-0.5 text-base text-accent">{item.org}</p> : null}
-              {item.detail ? (
+              {Array.isArray(item.detail) ? (
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-relaxed text-muted marker:text-accent">
+                  {item.detail.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              ) : item.detail ? (
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.detail}</p>
               ) : null}
             </Reveal>
