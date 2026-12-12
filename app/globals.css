@@ -48,6 +48,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Desktop: scale the whole rem-based layout up 10% (matches 110% browser zoom). */
+@media (min-width: 64rem) {
+  html {
+    font-size: 110%;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

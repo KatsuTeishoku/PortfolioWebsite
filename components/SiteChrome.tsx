@@ -17,7 +17,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       <div className="fixed top-5 right-5 z-50 hidden lg:block">
         <ThemeToggle />
       </div>
-      <main id="content" className="lg:ml-[260px]">
+      <main id="content" className="lg:ml-[16.25rem]">
         {children}
       </main>
     </ContactChatProvider>
