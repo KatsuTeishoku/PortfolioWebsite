@@ -277,12 +277,15 @@ export const caseStudies: CaseStudy[] = [
       "My 3D printing and design business for custom commissions, prototypes, electronics enclosures, and retail products.",
     roles: [{ title: "Founder & Owner", dates: "Nov 2024 – present" }],
     bullets: [
-      "Run the business end to end: quoting, client communication, production, and delivery.",
-      "Design parametric models in SolidWorks and OpenSCAD and export print-ready STL files for functional parts and enclosures.",
-      "Engineered commissions such as a working optical retinoscopy training eye and a snap-fit game-controller ring, using dimensional references and tolerance testing.",
+      "Run the business end to end, from quoting and talking with clients to printing, finishing, and delivery.",
+      "Price each job from its print time, machine cost, and the grams of filament it uses.",
+      "Design parametric models in SolidWorks and OpenSCAD and export print-ready files for functional parts and enclosures.",
+      "Engineered commissions such as a working retinoscopy training eye, a snap-fit game-controller ring, and enclosures for student research prototypes, checking fit with small tolerance test prints.",
+      "Printed architectural scale models, sim-racing wheel parts, monitor and headset mounts, and collectible figures for clients.",
+      "Tune slicer profiles in Bambu Studio and Orca Slicer for PLA, PLA+, PETG, and TPU from several filament brands.",
       "Print on Bambu Lab A1, X1C, P2S, and H2D machines and publish original designs on MakerWorld while keeping commercial rights.",
     ],
-    tech: ["SolidWorks", "OpenSCAD", "Bambu Studio", "3D printing"],
+    tech: ["SolidWorks", "OpenSCAD", "Bambu Studio", "Orca Slicer", "3D printing"],
   },
   {
     id: "invoice-sales-automation",
@@ -355,8 +358,12 @@ export const experience: ExperienceItem[] = [
     dates: "Nov 2024 – present",
     title: "Founder & Owner",
     org: "PrintWorks 3D",
-    detail:
-      "3D printing and design business: custom commissions, prototypes, enclosures, and retail products designed in SolidWorks and OpenSCAD.",
+    detail: [
+      "Started and run a 3D printing and design business that takes on custom commissions, prototypes, electronics enclosures, and ready-made products.",
+      "Design functional client parts in SolidWorks and OpenSCAD, from a working retinoscopy training eye to enclosures for student research prototypes.",
+      "Price each job from its print time, machine cost, and the grams of filament it uses.",
+      "Promote ready-made products such as collapsible props and print-in-place collectibles with product mockups on the business's Facebook page.",
+    ],
   },
   {
     dates: "2022 – present",
