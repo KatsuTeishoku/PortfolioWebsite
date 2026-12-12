@@ -22,7 +22,7 @@ export function AboutSection() {
         />
       </Reveal>
 
-      <Reveal className="mx-auto mt-14 max-w-5xl">
+      <Reveal className="mx-auto mt-14 max-w-5xl 2xl:max-w-6xl">
         <div className="grid items-center gap-10 md:grid-cols-[18rem_1fr] md:gap-12">
           <div className="mx-auto w-full max-w-[18rem]">
             <ProfilePhoto variant="about" />
@@ -53,7 +53,7 @@ export function AboutSection() {
         </div>
       </Reveal>
 
-      <div className="mx-auto mt-20 max-w-5xl">
+      <div className="mx-auto mt-20 max-w-5xl 2xl:max-w-6xl">
         <Reveal>
           <SubsectionHeading>Education</SubsectionHeading>
         </Reveal>
@@ -82,7 +82,7 @@ export function AboutSection() {
         </ul>
       </div>
 
-      <div className="mx-auto mt-20 grid max-w-5xl gap-14 lg:grid-cols-2 lg:gap-10">
+      <div className="mx-auto mt-20 grid max-w-5xl 2xl:max-w-6xl gap-14 lg:grid-cols-2 lg:gap-10">
         <Reveal>
           <SubsectionHeading>Awards</SubsectionHeading>
           <ul className="mt-6 space-y-3">
@@ -129,7 +129,7 @@ export function AboutSection() {
         </Reveal>
       </div>
 
-      <div className="mx-auto mt-20 max-w-5xl">
+      <div className="mx-auto mt-20 max-w-5xl 2xl:max-w-6xl">
         <Reveal>
           <SubsectionHeading>Conferences and events</SubsectionHeading>
         </Reveal>
@@ -157,7 +157,7 @@ export function AboutSection() {
         </ul>
       </div>
 
-      <div className="mx-auto mt-20 max-w-5xl">
+      <div className="mx-auto mt-20 max-w-5xl 2xl:max-w-6xl">
         <Reveal>
           <SubsectionHeading>Skills</SubsectionHeading>
         </Reveal>
@@ -183,7 +183,7 @@ export function AboutSection() {
         </ul>
       </div>
 
-      <Reveal className="mx-auto mt-24 max-w-5xl">
+      <Reveal className="mx-auto mt-24 max-w-5xl 2xl:max-w-6xl">
         <div className="relative overflow-hidden rounded-3xl border border-hairline bg-gradient-to-br from-accent/20 via-card/70 to-card/40 px-6 py-14 text-center sm:px-12">
           <p className="font-display text-xs font-medium tracking-[0.28em] text-accent uppercase sm:text-sm">
             Contact
