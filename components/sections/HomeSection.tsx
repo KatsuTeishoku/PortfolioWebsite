@@ -1,5 +1,6 @@
 import { ContactMessageButton } from "@/components/ContactChat";
 import { Reveal } from "@/components/Reveal";
+import { GitHubLink } from "@/components/GitHubLink";
 import { ResumeLink } from "@/components/ResumeLink";
 import { home, site } from "@/content/site";
 import { buttonGhost, buttonPrimary, buttonSecondary } from "@/lib/ui";
@@ -42,6 +43,7 @@ export function HomeSection() {
             <span aria-hidden>→</span>
           </a>
           <ResumeLink className={buttonSecondary} />
+          <GitHubLink className={buttonSecondary} />
           <ContactMessageButton className={buttonGhost}>Get in touch</ContactMessageButton>
         </div>
 

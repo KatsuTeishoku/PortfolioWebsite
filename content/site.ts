@@ -17,6 +17,9 @@ export const site = {
   location: "Liloan, Cebu, Philippines",
   institution: "University of San Carlos",
   url: "https://portfolio-website-zeta-six-27.vercel.app",
+  github: {
+    href: "https://github.com/KatsuTeishoku",
+  },
   resume: {
     href: "/Acain_Resume.pdf",
     fileName: "Acain_Resume.pdf",

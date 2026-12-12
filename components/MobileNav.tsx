@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ContactEmailLink } from "@/components/ContactChat";
 import { NavLinks, Wordmark } from "@/components/NavLinks";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
+import { GitHubLink } from "@/components/GitHubLink";
 import { ResumeLink } from "@/components/ResumeLink";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { type SectionId } from "@/content/site";
@@ -104,7 +105,10 @@ export function MobileNav({
               />
             </nav>
             <div className="mt-auto flex flex-col items-start gap-4 pb-8">
-              <ResumeLink className={buttonSecondary} />
+              <div className="flex flex-wrap gap-3">
+                <ResumeLink className={buttonSecondary} />
+                <GitHubLink className={buttonSecondary} />
+              </div>
               <ContactEmailLink className="text-left text-sm text-muted transition-colors hover:text-accent" />
             </div>
           </div>
