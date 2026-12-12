@@ -166,7 +166,9 @@ export const featuredStudy: CaseStudy = {
     "Derived a sampling-rate model, f_max = 1 / (32·T_bit + 0.985 µs), that predicted every pass and fail across 107 SPI-clock runs, up to 500 kHz paced with the browser connected.",
     "Validated against an Analog Discovery 2: sampling rate within ±0.06%, oscilloscope gain within ±0.5 dB from 1 Hz to 100 kHz (Pearson r ≥ 0.9997 up to 10 kHz), and generator output within +0.26 dB up to 100 kHz.",
     "Found and fixed four decode and timing faults, including a 2× voltage error from a one-bit SPI shift and a 1.6× SPI clock error, and added a one-core mode for single-core Pi boards.",
-    "As Assistant Research Adviser for LAB v3, guided an Analog Circuit Checker (C++/FLTK, cross-correlation and MSE) and an SPI multi-MCU stack (RP2040 and Pi Zero W) with about 69.67 ms UI navigation.",
+    "As Assistant Research Adviser, co-advised the undergraduate team behind LAB v3, which builds on my earlier version.",
+    "Their analog circuit checker in LABSoft compares student circuits with the instructor's using cross-correlation and MSE, scoring correct circuits 96–100% and faulty ones as low as 5.81%.",
+    "A Raspberry Pi Pico linked to the Pi Zero W over SPI runs a macro-key and rotary-encoder navigation module (about 70 ms) and a logic analyzer checked against an Analog Discovery 2.",
   ],
   tech: [
     "C",
@@ -360,8 +362,12 @@ export const experience: ExperienceItem[] = [
     dates: "Jan 2025 – Dec 2025",
     title: "Assistant Research Adviser",
     org: "University of San Carlos",
-    detail:
-      "Co-advised undergraduates on Lab in a Box v3: Analog Circuit Checker, SPI multi-MCU firmware, latency benchmarking, and validation against an Analog Discovery 2.",
+    detail: [
+      "Co-advised a three-student undergraduate thesis on Lab in a Box v3, which builds on the version from my own undergraduate thesis.",
+      "Guided the team's analog circuit checker, which compares a student's circuit with the instructor's using cross-correlation and mean squared error.",
+      "The checker scored correct circuits at 96–100% and dropped as low as 5.81% for faulty ones.",
+      "Supported the Raspberry Pi Pico and Pi Zero W firmware linked over SPI, a macro-key and rotary-encoder navigation module that responds in about 70 ms, and a logic analyzer checked against an Analog Discovery 2.",
+    ],
   },
   {
     dates: "2025 – 2026",
