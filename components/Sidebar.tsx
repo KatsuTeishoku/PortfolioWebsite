@@ -16,7 +16,7 @@ export function Sidebar({
   onSelect: (id: SectionId) => void;
 }) {
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden h-screen w-[260px] flex-col border-r border-hairline bg-rail lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden h-screen w-[16.25rem] flex-col border-r border-hairline bg-rail lg:flex">
       <div className="flex h-full flex-col justify-between px-6 py-10">
         <div className="flex flex-col items-center text-center">
           <ProfilePhoto variant="rail" />
