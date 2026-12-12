@@ -44,3 +44,6 @@ next-env.d.ts
 # os
 Thumbs.db
 Desktop.ini
+
+# editor
+.cursor/
