@@ -367,8 +367,10 @@ export const experience: ExperienceItem[] = [
     dates: "2025 – 2026",
     title: "Member",
     org: "Japan Society of Mechanical Engineers (JSME)",
-    detail:
-      "Attended RoboMech 2025 in Yamagata, Japan, and exchanged technical feedback with international researchers at the poster sessions.",
+    detail: [
+      "Attended RoboMech 2025, JSME's annual robotics and mechatronics conference in Yamagata, Japan.",
+      "Discussed projects and shared feedback with researchers from around the world at the poster sessions.",
+    ],
   },
   {
     dates: "Oct 2024 – Jun 2025",
