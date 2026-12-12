@@ -1,5 +1,5 @@
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display text-sm font-semibold tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 font-display text-sm font-semibold tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
 export const buttonPrimary = `${buttonBase} bg-accent text-background shadow-[0_8px_24px_-12px_var(--accent)] hover:-translate-y-0.5 hover:brightness-110`;
 
