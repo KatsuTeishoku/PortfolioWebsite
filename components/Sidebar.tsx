@@ -29,9 +29,9 @@ export function Sidebar({
           <NavLinks activeId={activeId} onSelect={onSelect} />
         </nav>
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="flex w-full gap-2">
-            <ResumeLink className={`${buttonSecondary} flex-1 py-2`} />
-            <GitHubLink className={`${buttonSecondary} px-3 py-2`} label="" />
+          <div className="grid w-full grid-cols-2 gap-2">
+            <ResumeLink className={`${buttonSecondary} px-3 py-2`} label="Résumé" />
+            <GitHubLink className={`${buttonSecondary} px-3 py-2`} />
           </div>
           <ContactEmailLink className="text-xs tracking-wide text-muted break-all transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" />
           <p className="text-[0.7rem] tracking-wide text-muted">

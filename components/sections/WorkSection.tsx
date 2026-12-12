@@ -17,13 +17,13 @@ export function WorkSection() {
         />
       </Reveal>
 
-      <div className="mx-auto mt-14 max-w-5xl">
+      <div className="mx-auto mt-14 max-w-5xl 2xl:max-w-6xl">
         <Reveal>
           <FeaturedProject study={featuredStudy} />
         </Reveal>
       </div>
 
-      <div className="mx-auto mt-20 max-w-5xl">
+      <div className="mx-auto mt-20 max-w-5xl 2xl:max-w-6xl">
         <Reveal>
           <SubsectionHeading className="text-center">More projects</SubsectionHeading>
         </Reveal>
