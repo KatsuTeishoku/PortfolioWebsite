@@ -1,5 +1,6 @@
 import { ContactEmailLink, ContactMessageButton } from "@/components/ContactChat";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
+import { GitHubLink } from "@/components/GitHubLink";
 import { ResumeLink } from "@/components/ResumeLink";
 import { Reveal } from "@/components/Reveal";
 import { SkillChip } from "@/components/SkillChip";
@@ -197,6 +198,7 @@ export function AboutSection() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <ContactMessageButton className={buttonPrimary} />
             <ResumeLink className={buttonSecondary} />
+            <GitHubLink className={buttonSecondary} />
           </div>
           <ContactEmailLink
             className={`mt-6 rounded text-sm text-muted underline-offset-4 transition-colors hover:text-accent hover:underline ${focusRing}`}
