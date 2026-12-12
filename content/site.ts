@@ -254,19 +254,19 @@ export const caseStudies: CaseStudy[] = [
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
-      "Perceptron models in Python that decide whether an Emerson DeltaV controller can switch over and whether it has a performance issue.",
+      "Perceptron models in Python that decide whether an industrial controller can switch over to its backup and whether it has a performance issue.",
     roles: [
       {
-        title: "Research Assistant, Emerson Electric Co.",
+        title: "Research Assistant (Machine Learning for Industrial Automation), Emerson Electric Co.",
         dates: "Oct 2024 – Jun 2025",
       },
     ],
     bullets: [
-      "Built a NumPy perceptron (unit-step activation, labels 0/1) that assesses machine status and triggers actions from activation thresholds.",
-      "Trained the performance model on all 625 combinations of four 1–5 load indices (CPU, comms, system, FR memory), flagging an issue when mapped load is under 75%.",
-      "Modelled redundancy switchover from PAvail, PExist, and RedEnb with 40/40/20 weights over eight binary cases.",
+      "Wrote the perceptron from scratch in NumPy so its learned weights are easy to read and check.",
+      "Trained a performance model on all 625 combinations of four controller health indices, and a redundancy model on every combination of its status signals.",
+      "Ran both models over several controllers at once from OPC data exports, giving a status and switchover answer for each.",
     ],
-    tech: ["Python", "NumPy", "Perceptron ANN"],
+    tech: ["Python", "NumPy", "pandas", "Perceptron ANN", "OPC"],
   },
   {
     id: "printworks-3d",
@@ -330,7 +330,8 @@ export type ExperienceItem = {
   dates: string;
   title: string;
   org?: string;
-  detail?: string;
+  /** A string renders as a paragraph; an array renders as bullets. */
+  detail?: string | string[];
 };
 
 export const experience: ExperienceItem[] = [
@@ -371,24 +372,33 @@ export const experience: ExperienceItem[] = [
   },
   {
     dates: "Oct 2024 – Jun 2025",
-    title: "Research Assistant",
+    title: "Research Assistant, Machine Learning for Industrial Automation",
     org: "Emerson Electric Co.",
-    detail:
-      "Built Python perceptron models trained on 625 cases to assess machine status and trigger actions.",
+    detail: [
+      "Built two perceptron models in Python and NumPy that read industrial controller diagnostics and decide whether a controller can switch over to its backup and whether it has a performance issue.",
+      "Trained the performance model on all 625 combinations of four health indices and the redundancy model on every on/off combination of its three status signals.",
+      "Extended the scripts to check several controllers in one run from OPC data exports, printing a status and a switchover answer for each.",
+    ],
   },
   {
     dates: "Jan 2024 – May 2024",
     title: "Software Automation Engineer Intern",
     org: "Techflow.ai",
-    detail:
-      "Automated invoice creation and real-time sales-data processing with Make and RegEx.",
+    detail: [
+      "Built and repaired Make automations for overseas clients, linking ticketing, time-tracking, and project tools with Google Sheets and Airtable through webhooks, API calls, and RegEx parsing.",
+      "Wrote a Google Apps Script trigger so spreadsheet edits start automations right away instead of waiting on a polling schedule.",
+      "Mapped client processes on Miro boards and turned them into Make scenarios, and built an invoice-generation system in Make as an internal project.",
+      "Rebuilt a client web app in Bubble.io on an Airtable database, and wrote the handover notes and workaround plan for the next developer.",
+    ],
   },
   {
     dates: "2022 – 2026",
     title: "Computer Engineering Laboratory Staff",
-    org: "USC PCB and Center for Robotics and Automation Laboratories",
-    detail:
-      "Designed, fabricated, and assembled PCBs in KiCad, and modelled and printed robotics parts in SolidWorks and Bambu Studio.",
+    org: "University of San Carlos - Printed Circuit Boards (PCB) and Center for Robotics and Automation (CRA) Laboratory",
+    detail: [
+      "Designed PCBs in KiCad, from schematic to layout, then fabricated and assembled them in the lab; modelled robot chassis, motor, and sensor mounts in SolidWorks and printed them through Bambu Studio.",
+      "Built an autonomous ball-collector robot on a Raspberry Pi in C/C++: DDSM400 hub-motor drive, IR line following through an MCP3008 ADC, TCS34725 colour sorting, VL53L0X distance sensing, and a servo-driven vacuum arm, with a custom KiCad board and 3D-printed mounts.",
+    ],
   },
 ];
 
