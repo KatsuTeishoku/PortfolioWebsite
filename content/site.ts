@@ -291,7 +291,7 @@ export const caseStudies: CaseStudy[] = [
     id: "invoice-sales-automation",
     title: "Invoice and Sales Automation",
     summary:
-      "Automated invoicing and real-time sales reporting for a German automation company.",
+      "Make automations for invoicing and sales-data processing, built during my internship at Techflow.ai.",
     roles: [
       {
         title: "Software Automation Engineer Intern, Techflow.ai",
@@ -299,9 +299,10 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     bullets: [
-      "Built an automated invoice creation system in Make (Integromat) that removed manual data entry from financial operations.",
-      "Automated real-time sales data updates and processing, improving reporting accuracy.",
-      "Hardened data validation in the automation flows with regular expressions.",
+      "Built an invoice-generation system in Make as an internal project, turning order details into finished invoices without manual entry.",
+      "Built Make scenarios that process a client's sales data as it comes in and keep its records up to date.",
+      "Used regular expressions to clean and check data moving through the automations.",
+      "Repaired scenarios that were failing on badly formatted text so they ran reliably again.",
     ],
     tech: ["Make", "RegEx", "REST APIs", "Webhooks"],
   },
@@ -351,8 +352,12 @@ export const experience: ExperienceItem[] = [
     dates: "Aug 2024 – present",
     title: "Master's Thesis Researcher",
     org: "University of San Carlos",
-    detail:
-      "Rebuilt LABSoft as a DMA capture server and WebGL browser instrument: about a quarter of one core instead of all of it, and up to 26× more frames. Proposal approved; findings presented at three conferences.",
+    detail: [
+      "Rebuilt LABSoft, the software behind the Lab in A Box trainer, as a DMA capture server on the Raspberry Pi and a browser-based oscilloscope and function generator drawn with WebGL.",
+      "Cut the Pi's CPU load from nearly all of one core to about a quarter of it.",
+      "Raised the oscilloscope display from under 4 to about 97 frames per second at 200 kHz, roughly 26× more.",
+      "Had the thesis proposal approved and presented the findings at NEECECON 2025, USC URC 2026, and RACCETCON 2026.",
+    ],
   },
   {
     dates: "Nov 2024 – present",
