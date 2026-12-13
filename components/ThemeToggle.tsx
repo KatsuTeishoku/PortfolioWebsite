@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   applyTheme,
   readStoredTheme,
@@ -64,8 +65,18 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={() => {
-        setTheme(next);
-        applyTheme(next);
+        const switchTheme = () => {
+          flushSync(() => setTheme(next));
+          applyTheme(next);
+        };
+        // Cross-fade the whole page where the View Transitions API exists;
+        // otherwise (or with reduced motion) switch instantly.
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (document.startViewTransition && !reduceMotion) {
+          document.startViewTransition(switchTheme);
+        } else {
+          switchTheme();
+        }
         try {
           localStorage.setItem(THEME_KEY, next);
         } catch {

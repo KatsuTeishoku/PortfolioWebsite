@@ -179,3 +179,10 @@ html.dark .split-card:hover > .content-card {
     scroll-behavior: auto !important;
   }
 }
+
+/* Theme switch: a short cross-fade (see ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: ease-out;
+}
