@@ -25,8 +25,11 @@ export const site = {
     fileName: "Acain_Resume.pdf",
   },
   portrait: {
-    src: "/jhaycee-acain.png",
-    alt: "Graduation portrait of Jhaycee Anthony P. Acain in academic regalia",
+    /** 4:5 upper-body crop, used in the About section. */
+    src: "/profile.jpg",
+    /** Square face crop, used in the round sidebar and header avatars. */
+    headshot: "/profile-headshot.jpg",
+    alt: "Jhaycee Anthony P. Acain smiling on a city street in Japan",
   },
 } as const;
 

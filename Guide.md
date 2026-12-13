@@ -218,7 +218,7 @@ flowchart LR
 | `lib/cssColorToInt.ts` | Converts CSS `--background` / `--foreground` to Vanta hex ints | Theme-aware Vanta colors |
 | `lib/useActiveSection.ts` | Scroll spy + click lock (`navigateTo`) | Active nav highlighting |
 | `types/vanta.d.ts` | TypeScript types for `vanta/dist/vanta.net.min` | Vanta import typing |
-| `public/jhaycee-acain.png` | 4K graduation portrait (URL `/jhaycee-acain.png`) | Replace photo; keep the same filename **or** update `site.portrait.src` |
+| `public/profile.jpg`, `public/profile-headshot.jpg` | Profile photo: 4:5 crop for About (`site.portrait.src`) and square face crop for the round avatars (`site.portrait.headshot`) | Replace both crops, keeping the filenames, **or** update `site.portrait` |
 | `public/demo/` | Live LABSoft demo pages (copy from `Demo/` after edits) | Served at `/demo/...` |
 | `public/demo/ui-theme.css` / `ui-theme.js` | Shared light/dark tokens + sun/moon toggle | Demo theme look and sync |
 | `public/demo/labsoft-viewport-scale.js` | Sets `--labsoft-ui-scale` from viewport (1920×1080 ref @ 1.1) | Demo responsive layout |
@@ -437,7 +437,7 @@ This folder **is already a Git repository**. You do not need `git init` again. T
 | Tracked (safe to commit) | Ignored automatically (`.gitignore`) |
 | --- | --- |
 | `app/`, `components/`, `content/`, `lib/`, `types/` | `.next/` build output |
-| `public/jhaycee-acain.png`, `Guide.md`, `package.json` | `node_modules/` |
+| `public/profile.jpg`, `public/profile-headshot.jpg`, `Guide.md`, `package.json` | `node_modules/` |
 | `package-lock.json`, config files | `.env*` secrets |
 | `.cursor/rules/` (optional project rules) | `.vercel/` |
 
@@ -512,7 +512,7 @@ git push -u origin main
 
 Do **not** commit secrets. Keep `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in `.env.local` and Vercel env only. Web3Forms documents this key as usable in the browser.
 
-Include `public/jhaycee-acain.png` in the commit or the live site will have a broken portrait.
+Include `public/profile.jpg` and `public/profile-headshot.jpg` in the commit or the live site will have a broken portrait.
 
 ### B. Import in Vercel
 
@@ -570,7 +570,7 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 
 ### Git / deploy readiness
 
-- Uncommitted local files are **not** on Vercel. Commit and push source (including `public/jhaycee-acain.png`).
+- Uncommitted local files are **not** on Vercel. Commit and push source (including `public/profile.jpg` and `public/profile-headshot.jpg`).
 - Confirm a **remote** exists (`git remote -v`) before the Vercel Git import.
 - Commit `package-lock.json` so Vercel installs the same versions you tested.
 
@@ -583,7 +583,7 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 
 ### Local/dev gotchas
 
-- Portrait path is `/jhaycee-acain.png` → file must be `public/jhaycee-acain.png`.
+- Portrait paths are `/profile.jpg` and `/profile-headshot.jpg` → files must be in `public/`.
 - If you add a nav item, update **all** of: `sectionIds`, `nav` in `content/site.ts`, a section component with matching `id`, and `app/page.tsx`.
 - `npm run start` without `npm run build` first will fail or serve a stale build.
 - Do not commit `.next/`. If it was committed by mistake, remove it from git and keep it gitignored.
@@ -637,7 +637,7 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 | Add a job | `content/site.ts` → `experience` |
 | Change bio / facts / education / awards / skills | `content/site.ts` → `about` |
 | Rename a nav tab | `content/site.ts` → `nav` (keep `id` in sync with the section); desktop alignment in `components/NavLinks.tsx` |
-| Replace portrait | `public/jhaycee-acain.png` or `site.portrait` |
+| Replace portrait | `public/profile.jpg`, `public/profile-headshot.jpg`, or `site.portrait` |
 | Colors | `app/globals.css` (`--accent`, `--background`, …) |
 | Tab title | `app/layout.tsx` → `metadata` |
 | Favicon | `app/icon.svg` |
