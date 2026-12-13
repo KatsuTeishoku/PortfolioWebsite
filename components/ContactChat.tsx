@@ -101,6 +101,20 @@ function ContactChatPanel() {
   );
   const [error, setError] = useState("");
 
+  // Keep the panel mounted briefly after closing so it can fade out.
+  const [wasOpen, setWasOpen] = useState(open);
+  const [leaving, setLeaving] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    setLeaving(!open);
+  }
+
+  useEffect(() => {
+    if (!leaving) return;
+    const timer = window.setTimeout(() => setLeaving(false), 200);
+    return () => window.clearTimeout(timer);
+  }, [leaving]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -183,12 +197,15 @@ function ContactChatPanel() {
 
   return (
     <div className="fixed right-4 bottom-4 z-50 flex flex-col items-end gap-3 sm:right-5 sm:bottom-5">
-      {open ? (
+      {open || leaving ? (
         <section
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="flex w-[min(100vw-2rem,22rem)] flex-col overflow-hidden rounded-2xl border border-hairline bg-rail shadow-[0_18px_50px_rgba(0,0,0,0.35)]"
+          inert={!open}
+          className={`flex w-[min(100vw-2rem,22rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-hairline bg-rail shadow-[0_18px_50px_rgba(0,0,0,0.35)] transition duration-200 ease-out starting:translate-y-2 starting:scale-95 starting:opacity-0 ${
+            open ? "" : "pointer-events-none translate-y-2 scale-95 opacity-0"
+          }`}
         >
           <header className="flex items-center justify-between border-b border-hairline px-4 py-3">
             <div>
