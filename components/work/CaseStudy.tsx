@@ -1,6 +1,7 @@
 import { SkillChip } from "@/components/SkillChip";
 import { buttonPrimary } from "@/lib/ui";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
+import { ExpandableCard } from "@/components/work/ExpandableCard";
 import type { CaseStudy as CaseStudyData } from "@/content/site";
 
 export function RoleList({ roles }: { roles: CaseStudyData["roles"] }) {
@@ -53,26 +54,30 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
   if (study.image) return <MediaCaseStudy study={study} image={study.image} />;
 
   return (
-    <article className="content-card group flex h-full flex-col rounded-2xl border border-hairline p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/60 sm:p-7">
-      <h3 className="font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
-        {study.title}
-      </h3>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{study.summary}</p>
-      <div className="mt-5 border-t border-hairline pt-4">
-        <RoleList roles={study.roles} />
-      </div>
-      <div className="mt-5">
-        <TechList tech={study.tech} />
-      </div>
-      <div className="mt-auto">
-        <DetailsDisclosure>
+    <ExpandableCard
+      summary={
+        <>
+          <h3 className="font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
+            {study.title}
+          </h3>
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{study.summary}</p>
+          <div className="mt-5 border-t border-hairline pt-4">
+            <RoleList roles={study.roles} />
+          </div>
+          <div className="mt-5">
+            <TechList tech={study.tech} />
+          </div>
+        </>
+      }
+      details={
+        <>
           <BulletList bullets={study.bullets} />
           {study.recognition ? (
             <p className="mt-4 text-sm leading-relaxed text-muted">{study.recognition}</p>
           ) : null}
-        </DetailsDisclosure>
-      </div>
-    </article>
+        </>
+      }
+    />
   );
 }
 
@@ -84,7 +89,7 @@ function MediaCaseStudy({
   image: NonNullable<CaseStudyData["image"]>;
 }) {
   return (
-    <article className="content-card overflow-hidden rounded-2xl border border-hairline transition duration-300 hover:border-accent/60">
+    <article className="content-card row-span-2 overflow-hidden rounded-2xl border border-hairline transition duration-300 hover:border-accent/60">
       <div className="grid lg:grid-cols-[1fr_1.1fr]">
         <div className="flex items-center p-4 sm:p-6 lg:pr-0">
           <figure className="w-full overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]">
