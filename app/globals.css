@@ -152,6 +152,15 @@ html.dark .content-card:hover {
   background: color-mix(in srgb, var(--card-hover) 55%, transparent);
 }
 
+/* Split project cards: hovering either half highlights the whole card. */
+html.light .split-card:hover > .content-card {
+  background: var(--card-hover);
+}
+
+html.dark .split-card:hover > .content-card {
+  background: color-mix(in srgb, var(--card-hover) 55%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -27,10 +27,18 @@ export function WorkSection() {
         <Reveal>
           <SubsectionHeading className="text-center">More projects</SubsectionHeading>
         </Reveal>
-        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+        {/* Each card spans two subgrid rows (summary, details) so opening one card
+            grows only its own details row; the card beside it keeps its size. */}
+        <ul className="mt-8 grid gap-x-5 md:grid-cols-2">
           {caseStudies.map((study, index) => (
-            <li key={study.id} className={study.image ? "md:col-span-2" : undefined}>
-              <Reveal delay={study.image ? 0 : (index % 2) * 90} className="h-full">
+            <li
+              key={study.id}
+              className={`row-span-2 mb-5 grid grid-rows-subgrid ${study.image ? "md:col-span-2" : ""}`}
+            >
+              <Reveal
+                delay={study.image ? 0 : (index % 2) * 90}
+                className="row-span-2 grid grid-rows-subgrid"
+              >
                 <CaseStudy study={study} />
               </Reveal>
             </li>
