@@ -13,7 +13,7 @@ export const site = {
   title:
     "Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems",
   email: "jhayceeworkfiles@gmail.com",
-  lastUpdated: "December 11, 2026",
+  lastUpdated: "December 14, 2026",
   location: "Liloan, Cebu, Philippines",
   institution: "University of San Carlos",
   url: "https://portfolio-website-zeta-six-27.vercel.app",
