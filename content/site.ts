@@ -291,6 +291,34 @@ export const caseStudies: CaseStudy[] = [
     tech: ["KiCad", "PCB design", "Analog circuits", "Op-amps", "Raspberry Pi Zero", "MATLAB"],
   },
   {
+    id: "lab-function-generator-board",
+    eyebrow: "Hardware · Undergraduate thesis",
+    title: "Lab in A Box Function Generator Board",
+    summary:
+      "The function generator board of Lab in A Box, built around an AD9833 waveform chip, which our thesis team redesigned, tested, and fabricated.",
+    roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
+    model: {
+      src: "/models/lab-fg-board.glb",
+      alt: "Interactive 3D model of the Lab in A Box function generator board, exported from KiCad, with its op-amp, potentiometer sockets, and Raspberry Pi headers",
+    },
+    metrics: [
+      { value: "3 waveforms", label: "Sine, triangle, and square" },
+      { value: "0.1 Hz – 1 MHz", label: "Frequency range" },
+      { value: "10 Vpp", label: "Maximum output swing" },
+      { value: "±5 V", label: "Output range with offset" },
+    ],
+    bullets: [
+      "Replaced the first version's two digital potentiometers, which could not hold a stable offset calibration, with 10 kΩ analog potentiometers for offset and amplitude.",
+      "Added an offset compensator so the AD9833's output, which normally sits above zero, can swing below ground.",
+      "Built the gain stage as an LF412 inverting amplifier with a potentiometer for coarse amplitude control.",
+      "Followed it with a fixed-gain inverting stage and a third potentiometer that sets the final output offset.",
+      "Raised the AD9833's fixed 0.65 Vpp output to as much as 10 Vpp, between −5 V and +5 V.",
+      "Laid out, fabricated, and assembled the PCB, then measured its frequency response across the module's range.",
+      "Connected the board to LABSoft so students can pick a waveform and set its frequency from 0.1 Hz to 1 MHz.",
+    ],
+    tech: ["KiCad", "PCB design", "Analog circuits", "Op-amps", "AD9833", "Raspberry Pi Zero"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
