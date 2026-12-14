@@ -233,34 +233,6 @@ export const caseStudies: CaseStudy[] = [
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Docker"],
   },
   {
-    id: "lab-oscilloscope-board",
-    eyebrow: "Hardware · Undergraduate thesis",
-    title: "Lab in A Box Oscilloscope Board",
-    summary:
-      "The two-channel oscilloscope board of Lab in A Box, a Raspberry Pi electronics trainer, which our thesis team redesigned, tested, and fabricated.",
-    roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
-    model: {
-      src: "/models/lab-osc-board.glb",
-      alt: "Interactive 3D model of the Lab in A Box oscilloscope board, exported from KiCad, with its op-amps, trimmers, terminal blocks, and Raspberry Pi headers",
-    },
-    metrics: [
-      { value: "2 channels", label: "Analog inputs" },
-      { value: "100 kHz", label: "Bandwidth at +6 dB gain" },
-      { value: "200 kS/s", label: "Sampling rate" },
-      { value: "4 ranges", label: "Input scaling, ×2 to ×0.125" },
-    ],
-    bullets: [
-      "Tested the first version on breadboard prototypes and found it reached only about 10 kHz of its planned 150 kHz bandwidth.",
-      "Added 15 pF and 5 pF lead-lag compensation capacitors that brought the bandwidth up to 100 kHz at +6 dB gain.",
-      "Fixed a downward signal drift by giving floating divider resistors a path to ground, which also let the input accept signals above 20 Vpp.",
-      "Stopped the ADC from overheating and burning out by adding a 22 Ω resistor that stabilises its input.",
-      "Kept a multiplexer that switches each channel between four input ranges, from ×2 down to ×0.125.",
-      "Laid out, fabricated, and assembled the PCB, then confirmed its frequency response and phase delay from 1 Hz to 100 kHz in MATLAB.",
-      "The board was later revised with dual ADS7883 ADCs and trimmer capacitors, and it now runs LABSoft v2 from my master's thesis.",
-    ],
-    tech: ["KiCad", "PCB design", "Analog circuits", "Op-amps", "Raspberry Pi Zero", "MATLAB"],
-  },
-  {
     id: "retinoscopy-training-eye",
     eyebrow: "Client commission · PrintWorks 3D",
     title: "Retinoscopy Training Eye",
@@ -289,6 +261,34 @@ export const caseStudies: CaseStudy[] = [
       "Wrote the illustrated assembly and user guide: exploded view, nine animated steps, test prints, calibration, retinoscopy tables, and troubleshooting.",
     ],
     tech: ["OpenSCAD", "Bambu Studio", "3D printing", "Optics", "Technical writing"],
+  },
+  {
+    id: "lab-oscilloscope-board",
+    eyebrow: "Hardware · Undergraduate thesis",
+    title: "Lab in A Box Oscilloscope Board",
+    summary:
+      "The two-channel oscilloscope board of Lab in A Box, a Raspberry Pi electronics trainer, which our thesis team redesigned, tested, and fabricated.",
+    roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
+    model: {
+      src: "/models/lab-osc-board.glb",
+      alt: "Interactive 3D model of the Lab in A Box oscilloscope board, exported from KiCad, with its op-amps, trimmers, terminal blocks, and Raspberry Pi headers",
+    },
+    metrics: [
+      { value: "2 channels", label: "Analog inputs" },
+      { value: "100 kHz", label: "Bandwidth at +6 dB gain" },
+      { value: "200 kS/s", label: "Sampling rate" },
+      { value: "4 ranges", label: "Input scaling, ×2 to ×0.125" },
+    ],
+    bullets: [
+      "Tested the first version on breadboard prototypes and found it reached only about 10 kHz of its planned 150 kHz bandwidth.",
+      "Added 15 pF and 5 pF lead-lag compensation capacitors that brought the bandwidth up to 100 kHz at +6 dB gain.",
+      "Fixed a downward signal drift by giving floating divider resistors a path to ground, which also let the input accept signals above 20 Vpp.",
+      "Stopped the ADC from overheating and burning out by adding a 22 Ω resistor that stabilises its input.",
+      "Kept a multiplexer that switches each channel between four input ranges, from ×2 down to ×0.125.",
+      "Laid out, fabricated, and assembled the PCB, then confirmed its frequency response and phase delay from 1 Hz to 100 kHz in MATLAB.",
+      "The board was later revised with dual ADS7883 ADCs and trimmer capacitors, and it now runs LABSoft v2 from my master's thesis.",
+    ],
+    tech: ["KiCad", "PCB design", "Analog circuits", "Op-amps", "Raspberry Pi Zero", "MATLAB"],
   },
   {
     id: "machine-status-perceptron",
