@@ -308,6 +308,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "The function generator board of Lab in A Box, built around an AD9833 waveform chip, which our thesis team redesigned, tested, and fabricated.",
     roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
+    bulletsInline: true,
     model: {
       src: "/models/lab-fg-board.glb",
       render: {
