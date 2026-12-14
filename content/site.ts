@@ -376,6 +376,12 @@ export const caseStudies: CaseStudy[] = [
     roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
     model: {
       src: "/models/lab-power-supply-board.glb",
+      render: {
+        src: "/models/lab-power-supply-board-top.webp",
+        alt: "Top-down KiCad render of the Lab in A Box power supply board, showing its DC-DC converter header, four voltage regulators, filter capacitors, power switch, and output terminal block",
+        width: 900,
+        height: 1713,
+      },
       alt: "Interactive 3D model of the Lab in A Box power supply board, exported from KiCad, with its DC-DC converter header, four voltage regulators, filter capacitors, power switch, and output terminals",
     },
     metrics: [
