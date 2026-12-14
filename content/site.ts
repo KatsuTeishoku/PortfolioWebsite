@@ -348,6 +348,34 @@ export const caseStudies: CaseStudy[] = [
     tech: ["KiCad", "PCB design", "Digital logic", "74LS244", "MCP23S17", "Raspberry Pi Zero"],
   },
   {
+    id: "lab-power-supply-board",
+    eyebrow: "Hardware · Undergraduate thesis",
+    title: "Lab in A Box Power Supply Board",
+    summary:
+      "The power supply board of Lab in A Box, which turns a 5 V power bank into the clean, regulated rails that every other module runs on.",
+    roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
+    model: {
+      src: "/models/lab-power-supply-board.glb",
+      alt: "Interactive 3D model of the Lab in A Box power supply board, exported from KiCad, with its DC-DC converter header, four voltage regulators, filter capacitors, power switch, and output terminals",
+    },
+    metrics: [
+      { value: "4 rails", label: "+3.3 V, +5 V, +12 V, and −12 V" },
+      { value: "5 V in", label: "Runs from a power bank" },
+      { value: "±15 V", label: "From the DC-DC converter" },
+      { value: "No mains", label: "Removes 60 Hz noise" },
+    ],
+    bullets: [
+      "Replaced the first version's mains-powered transformer design, which picked up 60 Hz noise from the wall outlet.",
+      "Added the +3.3 V rail the first version was missing, which the multiplexer and ADC chips need.",
+      "Powers the whole kit from a 5 V power bank through a DC-DC converter that steps it up to ±15 V.",
+      "Regulates that down to +12 V, −12 V, +5 V, and +3.3 V with 7812, 7912, 7805, and LD1117 regulators.",
+      "Uses Schottky diodes, regulators, and capacitors to keep each rail within its limits and protect the rest of the system.",
+      "Laid out, fabricated, and assembled the PCB, adding a power switch and terminal blocks for the other modules.",
+      "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
+    ],
+    tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
