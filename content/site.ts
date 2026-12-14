@@ -341,6 +341,12 @@ export const caseStudies: CaseStudy[] = [
     roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
     model: {
       src: "/models/lab-dcc-board.glb",
+      render: {
+        src: "/models/lab-dcc-board-top.webp",
+        alt: "Top-down KiCad render of the Lab in A Box automated digital circuit checker board, showing its 8-position DIP switch, tristate buffers, GPIO expander, terminal blocks, output LEDs, and Raspberry Pi headers",
+        width: 900,
+        height: 1453,
+      },
       alt: "Interactive 3D model of the Lab in A Box automated digital circuit checker board, exported from KiCad, with its 8-position DIP switch, tristate buffers, GPIO expander, terminal blocks, and output LEDs",
     },
     metrics: [
