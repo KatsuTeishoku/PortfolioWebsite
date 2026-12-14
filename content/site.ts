@@ -379,6 +379,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "The power supply board of Lab in A Box, which turns a 5 V power bank into the clean, regulated rails that every other module runs on.",
     roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
+    bulletsInline: true,
     model: {
       src: "/models/lab-power-supply-board.glb",
       render: {
