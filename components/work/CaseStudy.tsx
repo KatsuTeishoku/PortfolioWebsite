@@ -148,6 +148,8 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
             <RoleList roles={study.roles} />
           </div>
 
+          {study.bulletsInline ? <BulletList bullets={study.bullets} /> : null}
+
           {study.demos && study.demos.length > 0 ? (
             <div className="mt-5 flex flex-wrap gap-3">
               {study.demos.map((demo) => (
@@ -172,9 +174,11 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
         <div className="pt-5">
           <TechList tech={study.tech} />
         </div>
-        <DetailsDisclosure label="How I built it">
-          <BulletList bullets={study.bullets} />
-        </DetailsDisclosure>
+        {study.bulletsInline ? null : (
+          <DetailsDisclosure label="How I built it">
+            <BulletList bullets={study.bullets} />
+          </DetailsDisclosure>
+        )}
       </div>
     </article>
   );
