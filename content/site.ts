@@ -105,6 +105,8 @@ export type CaseStudyImage = {
 export type CaseStudyModel = {
   src: string;
   alt: string;
+  /** Optional still render of the board, shown first with a toggle to the 3D view. */
+  render?: { src: string; alt: string; width: number; height: number };
 };
 
 export type CaseStudy = {
@@ -271,6 +273,12 @@ export const caseStudies: CaseStudy[] = [
     roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
     model: {
       src: "/models/lab-osc-board.glb",
+      render: {
+        src: "/models/lab-osc-board-top.webp",
+        alt: "Top-down KiCad render of the Lab in A Box oscilloscope board, showing its op-amps, ADCs, trimmers, input terminals, and Raspberry Pi headers",
+        width: 900,
+        height: 1342,
+      },
       alt: "Interactive 3D model of the Lab in A Box oscilloscope board, exported from KiCad, with its op-amps, trimmers, terminal blocks, and Raspberry Pi headers",
     },
     metrics: [
