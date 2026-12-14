@@ -307,6 +307,12 @@ export const caseStudies: CaseStudy[] = [
     roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
     model: {
       src: "/models/lab-fg-board.glb",
+      render: {
+        src: "/models/lab-fg-board-top.webp",
+        alt: "Top-down KiCad render of the Lab in A Box function generator board, showing its op-amp, offset and amplitude potentiometer sockets, output terminal, and Raspberry Pi headers",
+        width: 900,
+        height: 981,
+      },
       alt: "Interactive 3D model of the Lab in A Box function generator board, exported from KiCad, with its op-amp, potentiometer sockets, and Raspberry Pi headers",
     },
     metrics: [
