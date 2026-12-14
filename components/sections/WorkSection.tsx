@@ -33,10 +33,10 @@ export function WorkSection() {
           {caseStudies.map((study, index) => (
             <li
               key={study.id}
-              className={`row-span-2 mb-5 grid grid-rows-subgrid ${study.image ? "md:col-span-2" : ""}`}
+              className={`row-span-2 mb-5 grid grid-rows-subgrid ${(study.image || study.model) ? "md:col-span-2" : ""}`}
             >
               <Reveal
-                delay={study.image ? 0 : (index % 2) * 90}
+                delay={(study.image || study.model) ? 0 : (index % 2) * 90}
                 className="row-span-2 grid grid-rows-subgrid"
               >
                 <CaseStudy study={study} />
