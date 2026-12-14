@@ -2,6 +2,7 @@ import { SkillChip } from "@/components/SkillChip";
 import { buttonPrimary } from "@/lib/ui";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
 import { ExpandableCard } from "@/components/work/ExpandableCard";
+import { ModelMedia } from "@/components/work/ModelMedia";
 import type { CaseStudy as CaseStudyData } from "@/content/site";
 
 export function RoleList({ roles }: { roles: CaseStudyData["roles"] }) {
@@ -51,7 +52,7 @@ export function BulletList({ bullets }: { bullets: string[] }) {
 }
 
 export function CaseStudy({ study }: { study: CaseStudyData }) {
-  if (study.image) return <MediaCaseStudy study={study} image={study.image} />;
+  if (study.image || study.model) return <MediaCaseStudy study={study} />;
 
   return (
     <ExpandableCard
@@ -60,7 +61,9 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
           <h3 className="font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
             {study.title}
           </h3>
-          <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{study.summary}</p>
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
+            {study.summary}
+          </p>
           <div className="mt-5 border-t border-hairline pt-4">
             <RoleList roles={study.roles} />
           </div>
@@ -73,7 +76,9 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
         <>
           <BulletList bullets={study.bullets} />
           {study.recognition ? (
-            <p className="mt-4 text-sm leading-relaxed text-muted">{study.recognition}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              {study.recognition}
+            </p>
           ) : null}
         </>
       }
@@ -81,29 +86,28 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
   );
 }
 
-function MediaCaseStudy({
-  study,
-  image,
-}: {
-  study: CaseStudyData;
-  image: NonNullable<CaseStudyData["image"]>;
-}) {
+function MediaCaseStudy({ study }: { study: CaseStudyData }) {
+  const { image, model } = study;
   return (
     <article className="content-card row-span-2 overflow-hidden rounded-2xl border border-hairline transition duration-300 hover:border-accent/60">
       <div className="grid lg:grid-cols-[1fr_1.1fr]">
         <div className="flex items-center p-4 sm:p-6 lg:pr-0">
-          <figure className="w-full overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]">
-            {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF */}
-            <img
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              loading="lazy"
-              decoding="async"
-              className="h-auto w-full"
-            />
-          </figure>
+          {model ? (
+            <ModelMedia model={model} />
+          ) : image ? (
+            <figure className="w-full overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]">
+              {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF */}
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full"
+              />
+            </figure>
+          ) : null}
         </div>
 
         <div className="flex flex-col p-6 sm:p-7">
@@ -115,10 +119,15 @@ function MediaCaseStudy({
           <h3 className="mt-2 font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
             {study.title}
           </h3>
-          <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{study.summary}</p>
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
+            {study.summary}
+          </p>
 
           {study.metrics ? (
-            <ul className="mt-5 grid grid-cols-2 gap-2.5" aria-label="Specifications">
+            <ul
+              className="mt-5 grid grid-cols-2 gap-2.5"
+              aria-label="Specifications"
+            >
               {study.metrics.map((metric) => (
                 <li
                   key={metric.label}
@@ -127,7 +136,9 @@ function MediaCaseStudy({
                   <p className="font-display text-sm font-semibold tracking-tight whitespace-nowrap text-accent sm:text-lg">
                     {metric.value}
                   </p>
-                  <p className="mt-0.5 text-xs leading-snug text-muted">{metric.label}</p>
+                  <p className="mt-0.5 text-xs leading-snug text-muted">
+                    {metric.label}
+                  </p>
                 </li>
               ))}
             </ul>

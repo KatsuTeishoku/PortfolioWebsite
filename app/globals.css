@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Binary assets (3D models, demo media) never contain class names. */
+@source not "../public";
 
 :root,
 html.dark {
