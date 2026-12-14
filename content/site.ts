@@ -117,6 +117,8 @@ export type CaseStudy = {
   roles: CaseStudyRole[];
   image?: CaseStudyImage;
   model?: CaseStudyModel;
+  /** Show the bullets beside the media, under the roles, instead of in a collapsed "How I built it" section. */
+  bulletsInline?: boolean;
   metrics?: Metric[];
   demos?: CaseStudyDemo[];
   links?: CaseStudyLink[];
@@ -271,6 +273,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "The two-channel oscilloscope board of Lab in A Box, a Raspberry Pi electronics trainer, which our thesis team redesigned, tested, and fabricated.",
     roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
+    bulletsInline: true,
     model: {
       src: "/models/lab-osc-board.glb",
       render: {
