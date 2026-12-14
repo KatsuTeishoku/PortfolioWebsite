@@ -319,6 +319,35 @@ export const caseStudies: CaseStudy[] = [
     tech: ["KiCad", "PCB design", "Analog circuits", "Op-amps", "AD9833", "Raspberry Pi Zero"],
   },
   {
+    id: "lab-digital-circuit-checker-board",
+    eyebrow: "Hardware · Undergraduate thesis",
+    title: "Lab in A Box Automated Digital Circuit Checker Board",
+    summary:
+      "The digital circuit checker board of Lab in A Box, which drives a student's logic circuit through every input and grades its outputs against the instructor's truth table.",
+    roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
+    model: {
+      src: "/models/lab-dcc-board.glb",
+      alt: "Interactive 3D model of the Lab in A Box automated digital circuit checker board, exported from KiCad, with its 8-position DIP switch, tristate buffers, GPIO expander, terminal blocks, and output LEDs",
+    },
+    metrics: [
+      { value: "8 inputs", label: "Set by DIP switch or by LABSoft" },
+      { value: "8 LEDs", label: "Show the circuit's outputs" },
+      { value: "2 modes", label: "Manual and automated input" },
+      { value: "MCP23S17", label: "GPIO expander over SPI" },
+    ],
+    bullets: [
+      "Picked up the checker board from the first version of Lab in A Box, where it had been designed and fabricated but never implemented or tested.",
+      "Uses an MCP23S17 GPIO expander to drive the student's circuit and read back its outputs.",
+      "Places two 74LS244 tristate buffers between the board and the student's circuit so it stays isolated while LABSoft runs a check.",
+      "Fixed the board's ground so it comes from the copper fill instead of the mounting pads.",
+      "Corrected the mismatched GPIO pin assignments and the mixed-up input and output ports between the board and LABSoft.",
+      "Added the missing pull-down resistors on the LED outputs.",
+      "Tested it on a 74LS08 AND gate and an XOR-style circuit, using both the DIP switch and automated input from LABSoft, and the scores came out accurate.",
+      "Lets instructors enter the correct truth table in LABSoft while students load their circuit, run the check, and see their score.",
+    ],
+    tech: ["KiCad", "PCB design", "Digital logic", "74LS244", "MCP23S17", "Raspberry Pi Zero"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
