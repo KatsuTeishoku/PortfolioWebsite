@@ -343,6 +343,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "The digital circuit checker board of Lab in A Box, which drives a student's logic circuit through every input and grades its outputs against the instructor's truth table.",
     roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
+    bulletsInline: true,
     model: {
       src: "/models/lab-dcc-board.glb",
       render: {
