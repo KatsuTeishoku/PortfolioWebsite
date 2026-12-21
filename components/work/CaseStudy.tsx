@@ -9,7 +9,7 @@ import type { CaseStudy as CaseStudyData } from "@/content/site";
 
 export function RoleList({ roles }: { roles: CaseStudyData["roles"] }) {
   return (
-    <ul className="space-y-1.5">
+    <ul className="project-roles space-y-1.5">
       {roles.map((role) => (
         <li
           key={`${role.title}-${role.dates}`}

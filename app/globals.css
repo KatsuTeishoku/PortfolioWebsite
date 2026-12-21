@@ -198,6 +198,10 @@ html.light {
     box-shadow: var(--panel-shadow);
   }
 
+  & #mobile-menu {
+    z-index: 60;
+  }
+
   & #mobile-menu > button {
     background: #17223552;
   }
@@ -279,6 +283,70 @@ html.light {
   }
 }
 
+/* Project media, metrics, skills and experience */
+html.light {
+  & article figure:not(.mermaid-diagram),
+  & .board-frame {
+    border-color: #d5dce5;
+    box-shadow: 0 2px 4px #1826390a, 0 12px 24px -12px #18263930;
+  }
+
+  & .board-frame {
+    background: linear-gradient(#f3f5f8, #dbe1e9);
+  }
+
+  & .board-frame img {
+    filter: drop-shadow(0 8px 10px #19263b30);
+  }
+
+  & [aria-label="Board preview"] {
+    background: #303a49;
+  }
+
+  & [aria-label="Board preview"] button[aria-pressed="false"] {
+    color: white;
+  }
+
+  & :is([aria-label="Results"], [aria-label="Specifications"]) li {
+    background: var(--inset);
+    border-color: #e6eaf0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .project-roles .font-medium {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  & .skill-chip {
+    background: var(--inset);
+    color: #414d60;
+  }
+
+  & .skill-chip:hover {
+    background: var(--bronze-tint);
+    color: var(--bronze-ink);
+    border-color: #c9aa89;
+  }
+
+  & .skill-chip svg {
+    color: currentColor;
+  }
+
+  & .experience-timeline {
+    border-color: #cdd5e0;
+  }
+
+  & .experience-timeline .bg-muted {
+    background: #68768a;
+  }
+
+  & .bg-accent\/15 {
+    background: var(--bronze-tint);
+    color: var(--bronze-ink);
+  }
+}
+
 html.dark .content-card:hover {
   background: color-mix(in srgb, var(--card-hover) 55%, transparent);
 }
@@ -304,6 +372,19 @@ html.dark .split-card:hover > .content-card {
   --mermaid-flowchartEdgeLabelColor: var(--muted);
   --mermaid-strokeWidth: 1.5px;
   --mermaid-dropShadow: none;
+}
+
+html.light .mermaid-diagram {
+  background: var(--inset);
+  --mermaid-mainBkg: var(--card);
+  --mermaid-nodeBorder: #986738;
+  --mermaid-lineColor: #52627a;
+  --mermaid-edgeLabelBackground: var(--card);
+  --mermaid-flowchartEdgeLabelColor: #394659;
+}
+
+html.light .mermaid-diagram .cluster rect {
+  stroke: #919eaf;
 }
 
 .mermaid-diagram .cluster rect {

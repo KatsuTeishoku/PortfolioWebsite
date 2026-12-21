@@ -3,7 +3,7 @@ import { experience } from "@/content/site";
 
 export function ExperienceList() {
   return (
-    <ol className="relative ml-1 border-l-2 border-hairline">
+    <ol className="experience-timeline relative ml-1 border-l-2 border-hairline">
       {experience.map((item) => {
         const current = item.dates.endsWith("present");
         return (

@@ -51,7 +51,7 @@ export function ModelMedia({ model }: { model: CaseStudyModel }) {
     <div className="w-full">
       <div
         ref={boxRef}
-        className={`relative ${render ? "aspect-[4/5]" : "aspect-[4/3]"} w-full overflow-hidden rounded-xl border border-hairline bg-linear-to-b from-zinc-300 to-zinc-500 in-[html.dark]:from-zinc-500 in-[html.dark]:to-zinc-800 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]`}
+        className={`board-frame relative ${render ? "aspect-[4/5]" : "aspect-[4/3]"} w-full overflow-hidden rounded-xl border border-hairline bg-linear-to-b from-zinc-300 to-zinc-500 in-[html.dark]:from-zinc-500 in-[html.dark]:to-zinc-800 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]`}
       >
         {render ? (
           <div

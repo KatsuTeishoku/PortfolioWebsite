@@ -71,7 +71,7 @@ export function SkillChip({ name, small = false }: { name: string; small?: boole
   return (
     <span
       title={name}
-      className={`inline-flex items-center rounded-full border border-hairline bg-background/30 tracking-wide text-muted transition-colors hover:border-accent/60 hover:text-foreground ${
+      className={`skill-chip inline-flex items-center rounded-full border border-hairline bg-background/30 tracking-wide text-muted transition-colors hover:border-accent/60 hover:text-foreground ${
         small ? "gap-1.5 px-2.5 py-1 text-[0.7rem]" : "gap-2 px-3 py-1.5 text-sm"
       }`}
     >
