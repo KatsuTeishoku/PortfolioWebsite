@@ -557,6 +557,17 @@ flowchart LR
     summary:
       "A custom n8n node I wrote in TypeScript that chunks documents, ranks passages with BM25, builds a citation-required prompt, and checks that every [n] marker in an answer points at a real passage. No database or API key needed.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  W(["Webhook"]) --> C["Chunk"]
+  C --> R["Retrieve<br/>BM25"]
+  R --> G["Ground"]
+  G --> K["Check<br/>Citations"]
+  K --> O(["Respond"])
+`,
+      alt: "Diagram: a webhook passes text and a question through the four operations of the custom Doc Grounding node: Chunk, section-aware; Retrieve, BM25 ranking; Ground, a numbered prompt; and Check Citations, which drops invalid markers. The workflow then responds with the answer and a grounded flag.",
+    },
     image: {
       src: "/projects/n8n-doc-grounding-demo.gif",
       alt: "Slides from the Doc Grounding node demo: the six-node webhook workflow from Chunk to Check Citations, a live grounded answer in 204.9 ms citing the Paid Time Off section, the ranker's 8 of 8 keyword hits and 1 of 2 paraphrase hits, and the 31 unit tests and Windows scripts that ship with the repo",
