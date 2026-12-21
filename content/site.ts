@@ -548,6 +548,26 @@ export const caseStudies: CaseStudy[] = [
     tech: ["n8n", "Python", "Ollama", "Wikipedia API", "Docker"],
   },
   {
+    id: "n8n-invoice-extraction",
+    eyebrow: "n8n series · Project 8 of 8",
+    title: "Invoice and Receipt Extraction",
+    summary:
+      "A local accounts-payable staging workflow: drop an invoice or receipt into a folder and n8n reads it with OCR and a local model, checks the numbers, and sorts it into an Excel workbook and an ERP import file for review.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-invoice-extraction" },
+    ],
+    bullets: [
+      "n8n polls the inbox every 20 seconds; Poppler turns PDFs into images, Tesseract reads the page, and qwen2.5:3b returns schema-constrained JSON.",
+      "Checks that each field is backed by the OCR text, the date is valid, and the subtotal plus tax equals the total.",
+      "Flags duplicates by file hash and by vendor and reference number, and sends anything that fails to an Exceptions sheet with the reason.",
+      "Writes accepted entries to an Excel workbook and an ERP import CSV, and archives each original file.",
+      "In testing, the invoice and receipt both came out at the right total, while the mismatched total, the duplicate, and the unreadable image were all sent to review.",
+      "Runs fully offline at $0, with no cloud upload or paid API.",
+    ],
+    tech: ["n8n", "Python", "Tesseract", "Ollama", "SQLite", "Docker"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
