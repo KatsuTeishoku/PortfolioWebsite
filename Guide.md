@@ -302,6 +302,7 @@ Renders three sections in order: Home → Work → About. Home is vertically cen
 ### `app/globals.css`
 
 - Tailwind 4: `@import "tailwindcss"` and `@theme inline` mapping CSS variables to utility classes (`bg-background`, `text-accent`, `font-display`, …).
+- Shared button classes in `lib/ui.ts` expose `action-primary`, `action-secondary` and `action-ghost` for light-mode styling. The active navigation item uses `aria-current`. Keyboard focus rings, the mobile menu and contact dialog share the light palette.
 - The palettes live under `html.dark` and `html.light` in `app/globals.css`. Light mode pairs a `#f8f9fb` background with white cards and sidebar, charcoal headings, slate secondary text and a `#885222` bronze accent. Fine borders and layered shadows separate cards from the page. The contact panel uses the same white surface in light mode.
 - Smooth scroll, skip-link, `section-enter` fade (hero), `.reveal` scroll fade-in (driven by `Reveal`; visible without JS via `@media (scripting: none)`), `prefers-reduced-motion`.
 - `body` keeps `--background` as fallback when Vanta is disabled (reduced motion).

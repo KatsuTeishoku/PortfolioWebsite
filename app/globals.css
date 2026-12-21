@@ -187,6 +187,98 @@ html.light .contact-panel {
   box-shadow: var(--panel-shadow);
 }
 
+/* Navigation, shared actions and contact controls */
+html.light {
+  & aside {
+    box-shadow: 4px 0 22px -12px #19263b1a;
+  }
+
+  & header.fixed {
+    background: var(--rail);
+    box-shadow: var(--panel-shadow);
+  }
+
+  & #mobile-menu > button {
+    background: #17223552;
+  }
+
+  & nav a {
+    border-radius: 0.75rem;
+  }
+
+  & nav a:hover {
+    background: var(--inset);
+    color: var(--foreground);
+  }
+
+  & nav a[aria-current] {
+    background: var(--bronze-tint);
+    color: var(--bronze-ink);
+  }
+
+  & :is(.action-primary, button[type="submit"]) {
+    color: white;
+    box-shadow: 0 1px 2px #44220326, 0 5px 12px -5px #80481652;
+  }
+
+  & :is(.action-primary, button[type="submit"]):hover:not(:disabled) {
+    background: var(--bronze-ink);
+    filter: none;
+    opacity: 1;
+    translate: 0 -1px;
+  }
+
+  & :is(.action-secondary, button.bg-rail) {
+    background: var(--rail);
+    border-color: #cdd3dc;
+    box-shadow: 0 1px 3px #19263b0d;
+  }
+
+  & :is(.action-secondary, .action-ghost, button.bg-rail, button[aria-controls="mobile-menu"]):hover {
+    background: var(--bronze-tint);
+    color: var(--bronze-ink);
+    border-color: var(--accent);
+    translate: none;
+  }
+
+  & :is(.action-primary, button[type="submit"]):hover:active:not(:disabled) {
+    translate: none;
+    box-shadow: inset 0 2px 4px #351e1240;
+  }
+
+  & button:disabled {
+    background: #e7ebf0;
+    color: #505969;
+    opacity: 1;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  & :is(a, button, input, textarea):focus-visible {
+    outline: 2px solid var(--bronze-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white;
+  }
+
+  & section[role="dialog"] {
+    box-shadow: 0 4px 12px #19263b0f, 0 20px 52px -12px #19263b38;
+  }
+
+  & [role="dialog"] :is(input, textarea) {
+    background: var(--card);
+    border-color: #818b9b;
+  }
+
+  & [role="dialog"] :is(input, textarea):focus {
+    border-color: var(--accent);
+  }
+
+  & button.bg-rail.border-accent {
+    border-color: var(--accent);
+    box-shadow: 0 2px 6px #19263b0f, 0 8px 24px #19263b14;
+  }
+}
+
 html.dark .content-card:hover {
   background: color-mix(in srgb, var(--card-hover) 55%, transparent);
 }
