@@ -163,6 +163,30 @@ html.dark .split-card:hover > .content-card {
   background: color-mix(in srgb, var(--card-hover) 55%, transparent);
 }
 
+/* Build-time Mermaid SVGs read these, so they follow the theme toggle without re-rendering. */
+.mermaid-diagram {
+  --mermaid-background: var(--background);
+  --mermaid-mainBkg: var(--card);
+  --mermaid-nodeBorder: color-mix(in srgb, var(--accent) 55%, var(--hairline));
+  --mermaid-nodeTextColor: var(--foreground);
+  --mermaid-lineColor: var(--muted);
+  --mermaid-arrowheadColor: var(--accent);
+  --mermaid-edgeLabelBackground: var(--background);
+  --mermaid-flowchartEdgeLabelColor: var(--muted);
+  --mermaid-strokeWidth: 1.5px;
+  --mermaid-dropShadow: none;
+}
+
+.mermaid-diagram .cluster rect {
+  fill: transparent;
+  stroke: var(--hairline);
+  stroke-dasharray: 4 4;
+}
+
+.mermaid-diagram .cluster-label {
+  fill: var(--muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

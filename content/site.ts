@@ -109,6 +109,12 @@ export type CaseStudyModel = {
   render?: { src: string; alt: string; width: number; height: number };
 };
 
+/** Mermaid source rendered to SVG at build time and shown under the card's image. */
+export type CaseStudyDiagram = {
+  code: string;
+  alt: string;
+};
+
 export type CaseStudy = {
   id: string;
   title: string;
@@ -117,6 +123,7 @@ export type CaseStudy = {
   roles: CaseStudyRole[];
   image?: CaseStudyImage;
   model?: CaseStudyModel;
+  diagram?: CaseStudyDiagram;
   /** Show the bullets beside the media, under the roles, instead of in a collapsed "How I built it" section. */
   bulletsInline?: boolean;
   metrics?: Metric[];

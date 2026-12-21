@@ -2,6 +2,7 @@ import { SkillChip } from "@/components/SkillChip";
 import { buttonPrimary } from "@/lib/ui";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
 import { ExpandableCard } from "@/components/work/ExpandableCard";
+import { MermaidDiagram } from "@/components/work/MermaidDiagram";
 import { ModelMedia } from "@/components/work/ModelMedia";
 import { SourceLink } from "@/components/work/SourceLink";
 import type { CaseStudy as CaseStudyData } from "@/content/site";
@@ -185,6 +186,12 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
           ) : null}
         </div>
       </div>
+
+      {study.diagram ? (
+        <div className="px-4 pb-2 sm:px-6">
+          <MermaidDiagram id={study.id} diagram={study.diagram} />
+        </div>
+      ) : null}
 
       <div className="border-t border-hairline px-6 pb-6 sm:px-7 sm:pb-7">
         <div className="pt-5">
