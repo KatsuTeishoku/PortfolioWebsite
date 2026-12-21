@@ -468,6 +468,26 @@ export const caseStudies: CaseStudy[] = [
     tech: ["n8n", "Python", "FastAPI", "Qdrant", "Ollama", "Docker"],
   },
   {
+    id: "n8n-nodes-doc-grounding",
+    eyebrow: "n8n series · Project 4 of 8",
+    title: "Doc Grounding Custom n8n Node",
+    summary:
+      "A custom n8n node I wrote in TypeScript that chunks documents, ranks passages with BM25, builds a citation-required prompt, and checks that every [n] marker in an answer points at a real passage. No database or API key needed.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-nodes-doc-grounding" },
+    ],
+    bullets: [
+      "One node with four operations: Chunk, Retrieve, Ground, and Check Citations, each with its own inputs and outputs on the n8n canvas.",
+      "Chunks by heading and copies overlap only within the same section, so a short section never absorbs its neighbour's text.",
+      "Check Citations strips markers that point past the retrieved passages and treats the exact refusal sentence as a refusal, not a grounded answer.",
+      "Passed 31 unit tests and found the right passage first on 8 of 8 keyword questions, with chunking and retrieval each taking about 0.1 ms.",
+      "Documented the honest miss: a question that said \u201cvacation\u201d failed against a policy that says \u201cPTO\u201d, which is why embeddings still matter for meaning.",
+      "Installs into the self-hosted n8n from Project 1 with PowerShell scripts, can be used as an AI Agent tool, and passed a 15-check live verification.",
+    ],
+    tech: ["n8n", "TypeScript", "Node.js", "BM25", "PowerShell"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
