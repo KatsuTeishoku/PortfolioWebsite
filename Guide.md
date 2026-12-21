@@ -304,7 +304,7 @@ Renders three sections in order: Home → Work → About. Home is vertically cen
 ### `app/globals.css`
 
 - Tailwind 4: `@import "tailwindcss"` and `@theme inline` mapping CSS variables to utility classes (`bg-background`, `text-accent`, `font-display`, …).
-- Shared button classes in `lib/ui.ts` expose `action-primary`, `action-secondary` and `action-ghost` for light-mode styling. The active navigation item uses `aria-current`. Keyboard focus rings, the mobile menu and contact dialog share the light palette.
+- Shared button classes in `lib/ui.ts` expose `action-primary`, `action-secondary` and `action-ghost`. Light primary actions deepen on hover and press. The active navigation item uses `aria-current` with a champagne tint and a darker gold indicator. Keyboard focus rings use deep bronze.
 - Light project cards use inset panels for metrics and diagrams. The board preview, skill chips, project roles and experience timeline have dedicated light styles. Keep Mermaid’s measured font and adjust SVG colors through its CSS variables.
 - The palettes live under `html.dark` and `html.light` in `app/globals.css`. Light mode pairs a `#f8f9fb` background with white surfaces and slate secondary text. The headline blends charcoal into `#96651f` bronze. The role and timeline use a deeper shade over the animated background. Reserve decorative gold, champagne and pale borders for nonessential details.
 - Smooth scroll, skip-link, `section-enter` fade (hero), `.reveal` scroll fade-in (driven by `Reveal`; visible without JS via `@media (scripting: none)`), `prefers-reduced-motion`.

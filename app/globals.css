@@ -31,6 +31,7 @@ html.light {
   --bronze-ink: #754815;
   --bronze-tint: #fcf5e8;
   --gold: #c59a55;
+  --gold-indicator: #a37934;
   --champagne: #e6c68a;
   --gold-border: #dfc398;
   --inset: #f5f7fa;
@@ -230,25 +231,34 @@ html.light {
   }
 
   & nav a:hover {
-    background: var(--inset);
-    color: var(--foreground);
+    background: color-mix(in srgb, var(--bronze-tint) 55%, white);
+    color: var(--bronze-ink);
   }
 
   & nav a[aria-current] {
     background: var(--bronze-tint);
     color: var(--bronze-ink);
+    border-color: var(--gold-indicator);
+  }
+
+  & nav a[aria-current] > span.bg-accent {
+    background: var(--gold-indicator);
+    box-shadow: 0 0 0 1px var(--champagne);
   }
 
   & :is(.action-primary, button[type="submit"]) {
     color: white;
-    box-shadow: 0 1px 2px #44220326, 0 5px 12px -5px #80481652;
+    box-shadow:
+      inset 0 1px 0 #fff3,
+      0 1px 2px #52350e29,
+      0 6px 14px -6px #94611d66;
   }
 
   & :is(.action-primary, button[type="submit"]):hover:not(:disabled) {
     background: var(--bronze-ink);
     filter: none;
     opacity: 1;
-    translate: 0 -1px;
+    translate: none;
   }
 
   & :is(.action-secondary, button.bg-rail) {
@@ -260,13 +270,18 @@ html.light {
   & :is(.action-secondary, .action-ghost, button.bg-rail, button[aria-controls="mobile-menu"]):hover {
     background: var(--bronze-tint);
     color: var(--bronze-ink);
-    border-color: var(--accent);
+    border-color: var(--gold);
     translate: none;
   }
 
-  & :is(.action-primary, button[type="submit"]):hover:active:not(:disabled) {
-    translate: none;
-    box-shadow: inset 0 2px 4px #351e1240;
+  & :is(.action-primary, button[type="submit"]):active:not(:disabled) {
+    background: #603c12;
+    box-shadow: inset 0 2px 4px #351e123d;
+  }
+
+  & :is(.action-secondary, .action-ghost, button.bg-rail):active {
+    background: color-mix(in srgb, var(--champagne) 35%, white);
+    color: var(--bronze-ink);
   }
 
   & button:disabled {
@@ -298,7 +313,7 @@ html.light {
 
   & button.bg-rail.border-accent {
     border-color: var(--accent);
-    box-shadow: 0 2px 6px #19263b0f, 0 8px 24px #19263b14;
+    box-shadow: 0 2px 6px #75481512, 0 8px 24px #75481517;
   }
 }
 
