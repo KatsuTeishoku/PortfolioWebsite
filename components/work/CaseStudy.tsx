@@ -3,6 +3,7 @@ import { buttonPrimary } from "@/lib/ui";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
 import { ExpandableCard } from "@/components/work/ExpandableCard";
 import { ModelMedia } from "@/components/work/ModelMedia";
+import { SourceLink } from "@/components/work/SourceLink";
 import type { CaseStudy as CaseStudyData } from "@/content/site";
 
 export function RoleList({ roles }: { roles: CaseStudyData["roles"] }) {
@@ -58,6 +59,11 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
     <ExpandableCard
       summary={
         <>
+          {study.eyebrow ? (
+            <p className="mb-2 font-display text-xs font-medium tracking-[0.24em] text-accent uppercase">
+              {study.eyebrow}
+            </p>
+          ) : null}
           <h3 className="font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
             {study.title}
           </h3>
@@ -70,6 +76,13 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
           <div className="mt-5">
             <TechList tech={study.tech} />
           </div>
+          {study.links && study.links.length > 0 ? (
+            <div className="mt-5 flex flex-wrap gap-3">
+              {study.links.map((link) => (
+                <SourceLink key={link.href} link={link} />
+              ))}
+            </div>
+          ) : null}
         </>
       }
       details={

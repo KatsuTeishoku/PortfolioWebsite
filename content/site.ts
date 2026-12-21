@@ -13,7 +13,7 @@ export const site = {
   title:
     "Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems",
   email: "jhayceeworkfiles@gmail.com",
-  lastUpdated: "December 15, 2026",
+  lastUpdated: "December 21, 2026",
   location: "Liloan, Cebu, Philippines",
   institution: "University of San Carlos",
   url: "https://portfolio-website-zeta-six-27.vercel.app",
@@ -406,6 +406,26 @@ export const caseStudies: CaseStudy[] = [
       "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
     ],
     tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
+  },
+  {
+    id: "n8n-self-hosted",
+    eyebrow: "n8n series · Project 1 of 8",
+    title: "Self-hosted n8n Stack",
+    summary:
+      "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-self-hosted" },
+    ],
+    bullets: [
+      "Runs n8n, PostgreSQL 16, Caddy 2, and a backup sidecar with Docker Compose; only Caddy is published, and the database sits on an internal-only network.",
+      "Caddy serves HTTPS with security headers and redirects HTTP, and switches to automatic Let's Encrypt certificates once a real domain is set.",
+      "Backs up the database and n8n's data daily at 02:30 Manila time, keeps the seven newest sets, and checks each one with SHA-256 sums.",
+      "Includes a non-destructive restore test that loads the latest dump into a temporary database and compares it, plus a guarded full restore.",
+      "A 44-check verification script covers health, network isolation, TLS, headers, the database, backups, and the restore test.",
+      "Generates random secrets into a git-ignored .env file and ships one-click start and stop scripts for Windows with Docker Desktop.",
+    ],
+    tech: ["n8n", "Docker", "PostgreSQL", "Caddy", "Bash"],
   },
   {
     id: "machine-status-perceptron",
