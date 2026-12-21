@@ -606,6 +606,18 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "An n8n workflow where four AI agents answer a research question together: a planner, a researcher, a critic, and a writer, all on a local model, returning a cited JSON report built from Wikipedia sources.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    image: {
+      src: "/projects/n8n-research-report-demo.gif",
+      alt: "Demo of the research form: the question \u201cWhat is PostgreSQL and what is it used for?\u201d is submitted and the multi-agent workflow returns a report with source, critic, and confidence status, a summary, findings, and limits",
+      width: 880,
+      height: 495,
+    },
+    metrics: [
+      { value: "4 agents", label: "Planner, researcher, critic, writer" },
+      { value: "1 revision", label: "Allowed when the critic objects" },
+      { value: "2/2", label: "Live reports, valid JSON throughout" },
+      { value: "$0", label: "No API key needed" },
+    ],
     links: [
       { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-research-report" },
     ],
