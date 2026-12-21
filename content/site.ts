@@ -421,6 +421,23 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart TD
+  subgraph serve ["Request path"]
+    direction LR
+    U(["Browser or webhook"]) -->|"HTTPS :8443"| C["Caddy 2<br/>TLS + headers"]
+    C -->|proxy_net| N["n8n :5678"]
+    N -->|"db_net, internal"| P[("PostgreSQL 16")]
+  end
+  subgraph keep ["Backups"]
+    direction LR
+    B["Backup sidecar<br/>daily 02:30"] -->|"pg_dump + data archive"| K["./backups<br/>SHA-256 sums, newest 7 kept"]
+  end
+  serve -.-> keep
+`,
+      alt: "Diagram: a browser or webhook caller reaches Caddy over HTTPS on port 8443; Caddy proxies to n8n on port 5678, which stores data in PostgreSQL 16 on an internal-only network. A backup sidecar dumps PostgreSQL and archives n8n data daily at 02:30 into ./backups, with SHA-256 sums and the newest 7 sets kept.",
+    },
     image: {
       src: "/projects/n8n-self-hosted-demo.gif",
       alt: "Replay of the self-hosted n8n stack's recorded test run: the architecture of Caddy, n8n, PostgreSQL 16, and a backup sidecar on two Docker networks; verify.sh ending in 44 passed, 0 failed; idle memory and HTTPS latency; a backup and a restore test with 200 of 200 tables restored; a tampered backup failing its checksum; and a deleted record coming back after a full restore",
