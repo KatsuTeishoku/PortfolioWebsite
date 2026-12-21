@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          fetch-depth: 16
+          fetch-depth: 20
 
       - name: Verify and publish the eight dated commits
         shell: bash
@@ -37,10 +37,10 @@ jobs:
           base=be84964a6cda19a7da2c2964bdc6467e08c133fd
           target=803bc7223fb654a4a4463572715fb9ce03b280d5
           # Only the approved design history and this guard may follow the moves.
-          design=39bc5eb423ef18b368cbbbcbf25baa0dbc1b932a
+          design=b90afacd4e915cdf121d5e92f4384727292ec0d3
           test "$(git show -s --format=%P HEAD)" = "$design"
-          test "$(git rev-parse HEAD~7)" = "$old"
-          test "$(git rev-parse HEAD~15)" = "$base"
+          test "$(git rev-parse HEAD~11)" = "$old"
+          test "$(git rev-parse HEAD~19)" = "$base"
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
 
           parent=$base

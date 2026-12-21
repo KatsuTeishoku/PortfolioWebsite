@@ -554,7 +554,7 @@ Later pushes to the production branch auto-deploy. Pull requests get preview URL
 
 ### December 23, 2026 commit maintenance
 
-`.github/workflows/n8n-dec23.yml` schedules a GitHub-hosted run at 11:27 AM Philippine time on December 23, 2026. Manual runs only test the push. The scheduled run changes the dates of the eight n8n card moves and replays the workflow and theme commits with their original dates and file trees. It checks the approved theme commit, verifies the new history and pushes with a lease. Any additional commit on `main` stops publication. The date check prevents publication in later years. After the rewrite, fetch and inspect the updated history before making further local changes.
+`.github/workflows/n8n-dec23.yml` schedules a GitHub-hosted run at 11:27 AM Philippine time on December 23, 2026. Manual runs only test the push. The scheduled run changes the dates of the eight n8n card moves and replays the workflow and theme commits with their original dates and file trees. It checks that the guard follows the approved champagne accent commit (`b90afac`), verifies the new history and pushes with a lease. Any additional commit on `main` stops publication. The date check prevents publication in later years. After the rewrite, fetch and inspect the updated history before making further local changes.
 
 ### C. Custom domain (optional)
 
