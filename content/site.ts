@@ -542,6 +542,18 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "An n8n workflow that takes a new lead from a form, scores it with a published rubric and a local model, and routes it: hot and warm leads go to HubSpot and Slack, cold leads are filed quietly.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    image: {
+      src: "/projects/n8n-lead-qualifier-demo.gif",
+      alt: "Demo of the lead qualifier form: submitting leads that come back scored and routed as hot, warm, and cold, and a spam lead capped at 39",
+      width: 880,
+      height: 495,
+    },
+    metrics: [
+      { value: "25/25", label: "Rubric tests passed" },
+      { value: "113 ms", label: "Rubric routing, mean" },
+      { value: "639 ms", label: "Hot lead through n8n" },
+      { value: "\u00b115", label: "Points the model may move a score" },
+    ],
     links: [
       { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-lead-qualifier" },
     ],
