@@ -446,6 +446,18 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A free, self-hosted AI agent that answers questions by calling tools through a hardened Model Context Protocol (MCP) server: read-only PostgreSQL queries, allow-listed public APIs, and a task list, all on a local Ollama model and wired into n8n.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    image: {
+      src: "/projects/n8n-ai-agent-mcp-demo.gif",
+      alt: "Demo of the AI agent's web chat: a question answered with the list_tasks tool, a live US dollar to Philippine peso rate fetched through call_external_api, and the verification run ending at 55 of 55 checks passed",
+      width: 960,
+      height: 540,
+    },
+    metrics: [
+      { value: "90.7%", label: "Benchmark runs passed" },
+      { value: "97.6%", label: "Right tool chosen" },
+      { value: "30/30", label: "SQL and SSRF attacks blocked" },
+      { value: "4.1 ms", label: "Database tool round trip" },
+    ],
     links: [
       { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-ai-agent-mcp" },
     ],

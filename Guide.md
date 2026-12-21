@@ -195,7 +195,7 @@ flowchart LR
 | `public/projects/lab-in-a-box.png` | LAB 3D render with the LABSoft v2 laptop (featured card + Open Graph image) | Replace the project preview |
 | `public/projects/retinoscopy-eye-assembly.gif` | Animated assembly of the Retinoscopy Training Eye v5.2 (640×465, wide project card) | Replace the Retinoscopy preview |
 | `public/projects/pos-system-demo.gif` | Walkthrough of the POS demo (800×475, wide project card); recorded from `public/demo/pos/` | Replace the POS preview |
-| `public/projects/n8n-*` | n8n series card images, copied from each project's folder in `Work Files/Projects/n8n/` (demo GIFs from `<repo>/demo/`; Project 1 has no demo, so its image is slide 2 of `Self-Hosted-n8n-Docker-Deck-v2.pdf` rendered at 1440×810): `n8n-self-hosted-architecture.png` | Replace an n8n card image (keep `width`/`height` in `content/site.ts` matching) |
+| `public/projects/n8n-*` | n8n series card images, copied from each project's folder in `Work Files/Projects/n8n/` (demo GIFs from `<repo>/demo/`; Project 1 has no demo, so its image is slide 2 of `Self-Hosted-n8n-Docker-Deck-v2.pdf` rendered at 1440×810): `n8n-self-hosted-architecture.png`, `n8n-ai-agent-mcp-demo.gif` (960×540) | Replace an n8n card image (keep `width`/`height` in `content/site.ts` matching) |
 | `components/VantaBackground.tsx` | [Vanta.js NET](https://www.vantajs.com/?effect=net) full-page WebGL background | Effect settings, theme colors |
 | `app/icon.svg` | Favicon (“JA”) | Branding |
 | `components/SiteChrome.tsx` | Shell: sidebar + mobile nav + contact chat + main offset; desktop theme toggle sits in a `hidden lg:block` wrapper so it never doubles up with the mobile header toggle | Overall layout |
