@@ -600,6 +600,18 @@ flowchart LR
     summary:
       "An n8n workflow that takes a new lead from a form, scores it with a published rubric and a local model, and routes it: hot and warm leads go to HubSpot and Slack, cold leads are filed quietly.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  F(["Form or webhook"]) --> Q["lead-app /api/qualify<br/>rubric, then Ollama"]
+  Q --> T{"Tier"}
+  T -->|"hot 75+"| H["HubSpot opportunity<br/>+ Slack alert"]
+  T -->|"warm 45–74"| M["HubSpot lead<br/>+ Slack note"]
+  T -->|"cold ≤ 44"| C["HubSpot subscriber<br/>no Slack"]
+  T -->|invalid| I["HTTP 422<br/>no CRM write"]
+`,
+      alt: "Diagram: a form or webhook sends a lead to lead-app, which scores it with a rubric and then Ollama. An n8n Switch routes by tier: hot leads, 75 and up, become HubSpot opportunities with a Slack alert; warm leads, 45 to 74, become HubSpot leads with a Slack note; cold leads, 44 and below, become subscribers with no Slack message; invalid input gets HTTP 422 and nothing is written to the CRM.",
+    },
     image: {
       src: "/projects/n8n-lead-qualifier-demo.gif",
       alt: "Demo of the lead qualifier form: submitting leads that come back scored and routed as hot, warm, and cold, and a spam lead capped at 39",
