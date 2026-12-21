@@ -414,6 +414,18 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    image: {
+      src: "/projects/n8n-self-hosted-architecture.png",
+      alt: "Architecture slide for the self-hosted n8n stack: Caddy and n8n on an edge network, n8n, PostgreSQL 16, and a backup sidecar on an internal network with no host ports, and the request flow from browser or webhook through HTTPS port 8443 and Caddy to n8n and PostgreSQL",
+      width: 1440,
+      height: 810,
+    },
+    metrics: [
+      { value: "44/44", label: "Verification checks passed" },
+      { value: "4", label: "Containers on 2 networks" },
+      { value: "2", label: "Host ports, both on Caddy" },
+      { value: "$0", label: "Monthly software cost" },
+    ],
     links: [
       { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-self-hosted" },
     ],

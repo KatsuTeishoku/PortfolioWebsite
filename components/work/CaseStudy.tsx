@@ -163,9 +163,9 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
 
           {study.bulletsInline ? <BulletList bullets={study.bullets} /> : null}
 
-          {study.demos && study.demos.length > 0 ? (
+          {study.demos?.length || study.links?.length ? (
             <div className="mt-5 flex flex-wrap gap-3">
-              {study.demos.map((demo) => (
+              {study.demos?.map((demo) => (
                 <a
                   key={demo.href}
                   href={demo.href}
@@ -177,6 +177,9 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
                   <span aria-hidden>↗</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
+              ))}
+              {study.links?.map((link) => (
+                <SourceLink key={link.href} link={link} />
               ))}
             </div>
           ) : null}
