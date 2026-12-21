@@ -488,6 +488,26 @@ export const caseStudies: CaseStudy[] = [
     tech: ["n8n", "TypeScript", "Node.js", "BM25", "PowerShell"],
   },
   {
+    id: "n8n-lead-qualifier",
+    eyebrow: "n8n series · Project 5 of 8",
+    title: "AI Lead Qualifier and CRM Router",
+    summary:
+      "An n8n workflow that takes a new lead from a form, scores it with a published rubric and a local model, and routes it: hot and warm leads go to HubSpot and Slack, cold leads are filed quietly.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-lead-qualifier" },
+    ],
+    bullets: [
+      "Scores each lead out of 100 on authority, budget, timeline, need, and company, then splits them into hot (75+), warm (45\u201374), and cold.",
+      "Lets the local model (qwen2.5:3b) adjust a score only within 15 points of the rubric, so it can't turn a lead into a hot one on its own.",
+      "Caps spam such as backlink and casino offers at 39 and keeps disposable email domains from ever reaching hot.",
+      "Upserts contacts in HubSpot so a repeat submission updates the same contact, and posts hot and warm leads to Slack while cold leads stay silent.",
+      "Locked the rubric to 18 labelled leads (25 of 25 HTTP tests pass); routing averages 113 ms, and a hot lead clears n8n in 639 ms.",
+      "Runs at $0 on the Free HubSpot and Slack tiers, and stores the same payloads locally when no tokens are set, so it can be tested without accounts.",
+    ],
+    tech: ["n8n", "Python", "Ollama", "HubSpot", "Slack", "Docker"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
