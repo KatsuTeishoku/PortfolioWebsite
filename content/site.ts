@@ -644,6 +644,19 @@ flowchart LR
     summary:
       "An n8n workflow that runs a job, retries only the failures worth retrying, logs every attempt to PostgreSQL, and pages Slack or Telegram once when a job finally dies. Warnings are stored and stay quiet.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  J(["POST /webhook/ops-job"]) --> A["ops-app runs the job<br/>up to 3 attempts, each logged"]
+  E(["POST /webhook/ops-error"]) --> L["ops-app logs the error"]
+  A --> S{"Outcome"}
+  L --> S
+  S -->|"succeeded or info/warning"| N["Sheet row, no alert"]
+  S -->|"dead letter or error/critical"| D["Sheet row<br/>+ Slack/Telegram alert"]
+  S -->|invalid| X["HTTP 422"]
+`,
+      alt: "Diagram: jobs posted to the ops-job webhook run in ops-app with up to 3 logged attempts, and errors posted to the ops-error webhook are logged once. An n8n Switch then routes the outcome: successes and info or warning errors add a sheet row with no alert; dead letters and error or critical events add a sheet row and send a Slack or Telegram alert; invalid requests get HTTP 422.",
+    },
     image: {
       src: "/projects/n8n-ops-monitor-demo.gif",
       alt: "Demo of the error-handling form: a job that succeeds, a job that recovers after retries, a dead-letter job that sends an alert, and an error reported by an outside system",
