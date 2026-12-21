@@ -513,6 +513,18 @@ flowchart LR
     summary:
       "A free, self-hosted chatbot that answers from your own documents. Every answer cites its sources as clickable badges, and questions the documents can't answer are refused instead of made up.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  D(["Docs via /rag-ingest<br/>deduped, chunked"]) --> Q[("Qdrant<br/>embeddings + BM25")]
+  U(["Question via /rag-chat"]) --> Q
+  Q --> G{"Score ≥ 0.55?"}
+  G -->|yes| L["qwen2.5:3b answers<br/>from numbered context"]
+  L --> A(["Answer with<br/>checked citations"])
+  G -->|no| R(["Refusal,<br/>LLM not called"])
+`,
+      alt: "Diagram: documents sent to the rag-ingest webhook are deduplicated, chunked, and embedded into Qdrant. A question sent to the rag-chat webhook is embedded with nomic-embed-text and searched in Qdrant with a BM25 hybrid. If the best score is at least 0.55, qwen2.5:3b answers from numbered context and a citation check returns the answer with clickable citations; otherwise the bot refuses without calling the model.",
+    },
     image: {
       src: "/projects/n8n-rag-chatbot-demo.gif",
       alt: "Demo of the RAG chatbot: uploading a document, asking a question, getting an answer with clickable numbered citations, and a question outside the documents being refused",
