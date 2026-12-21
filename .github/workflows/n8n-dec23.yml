@@ -1,0 +1,60 @@
+name: Publish December 23 portfolio commits
+
+on:
+  schedule:
+    - cron: '27 3 23 12 *' # 11:27 AM in Manila
+  workflow_dispatch: {} # Manual runs always use git push --dry-run.
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'KatsuTeishoku/PortfolioWebsite' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 10
+
+      - name: Verify and publish the eight dated commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          options=(--dry-run)
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            # Cron has no year field. Never publish on a different day.
+            now=$(TZ=Asia/Manila date +%Y%m%d%H%M)
+            if (( now < 202612231127 || now >= 202612240000 )); then
+              echo "Outside the December 23, 2026 publication window."
+              exit 0
+            fi
+            options=()
+          fi
+
+          old=f203841afed3ece7c2a1c55bac5e838c0f9223a4
+          base=be84964a6cda19a7da2c2964bdc6467e08c133fd
+          target=803bc7223fb654a4a4463572715fb9ce03b280d5
+          # Only the workflow installation commit may follow the eight moves.
+          test "$(git show -s --format=%P HEAD)" = "$old"
+          test "$(git rev-parse HEAD~9)" = "$base"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+
+          parent=$base
+          for commit in $(git rev-list --reverse "$base..$old"); do
+            # Preserve the original bytes apart from the parent and both dates.
+            timestamp=$(git show -s --format=%at "$commit")
+            parent=$(git cat-file commit "$commit" |
+              sed -E "1,/^$/ { s/^parent .*/parent $parent/; s/^(author|committer)(.*) $timestamp /\1\2 $((timestamp + 172800)) /; }" |
+              git hash-object -t commit -w --stdin)
+            git show -s --format='%h %aI %cI %s' "$parent"
+          done
+          # The prepared tip authenticates the entire chain of eight commits.
+          test "$parent" = "$target"
+          revised=$(git cat-file commit HEAD |
+            sed "s/^parent $old$/parent $target/" |
+            git hash-object -t commit -w --stdin)
+          git diff --exit-code HEAD "$revised"
+          git push "${options[@]}" --force-with-lease="refs/heads/main:$GITHUB_SHA" \
+            origin "$revised:refs/heads/main"

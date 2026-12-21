@@ -548,6 +548,10 @@ Include `public/profile.jpg` and `public/profile-headshot.jpg` in the commit or 
 
 Later pushes to the production branch auto-deploy. Pull requests get preview URLs.
 
+### December 23, 2026 commit maintenance
+
+`.github/workflows/n8n-dec23.yml` schedules a GitHub-hosted run at 11:27 AM Philippine time on December 23, 2026. Manual runs only test the push. The scheduled run changes the dates of the eight n8n card moves and keeps the workflow commit on top. It verifies the prepared history and unchanged files before pushing with a lease. Any intervening commit on `main` stops publication. The date check prevents publication in later years. After the rewrite, fetch and inspect the updated history before making further local changes.
+
 ### C. Custom domain (optional)
 
 Vercel → Project → **Settings → Domains** → add `yourdomain.com` → follow DNS instructions.
