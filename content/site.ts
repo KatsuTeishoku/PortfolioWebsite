@@ -448,6 +448,26 @@ export const caseStudies: CaseStudy[] = [
     tech: ["n8n", "Python", "FastAPI", "MCP", "Ollama", "PostgreSQL", "Docker"],
   },
   {
+    id: "n8n-rag-chatbot",
+    eyebrow: "n8n series · Project 3 of 8",
+    title: "RAG Knowledge-Base Chatbot",
+    summary:
+      "A free, self-hosted chatbot that answers from your own documents. Every answer cites its sources as clickable badges, and questions the documents can't answer are refused instead of made up.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-rag-chatbot" },
+    ],
+    bullets: [
+      "Ingests Markdown, text, and PDF files with heading-aware chunking, and skips or updates re-uploads by their SHA-256 hash.",
+      "Stores embeddings (nomic-embed-text on Ollama) in Qdrant and retrieves by meaning or by a 70/30 hybrid with BM25 keyword scores.",
+      "Hybrid retrieval raised exact-identifier Hit@1 from 0.625 to 0.875.",
+      "Answers with qwen2.5:3b, then checks every citation in code; below the similarity threshold it refuses without calling the model at all.",
+      "Scored 100% on fact accuracy, citation validity, and out-of-scope refusal across 15 test questions, with a 3.7 ms vector search and a 2.3 s mean answer on CPU.",
+      "Two n8n workflows handle chat and ingestion over webhooks; the app is a read-only, non-root container with an upload allow-list and size limits.",
+    ],
+    tech: ["n8n", "Python", "FastAPI", "Qdrant", "Ollama", "Docker"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
