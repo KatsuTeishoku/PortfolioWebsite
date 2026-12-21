@@ -448,7 +448,7 @@ export const caseStudies: CaseStudy[] = [
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
     image: {
       src: "/projects/n8n-ai-agent-mcp-demo.gif",
-      alt: "Demo of the AI agent's web chat: a question answered with the list_tasks tool, a live US dollar to Philippine peso rate fetched through call_external_api, and the verification run ending at 55 of 55 checks passed",
+      alt: "Demo of the AI agent's web chat: the question \u201cShow me the blocked tasks for the IoT Energy Monitor project\u201d is sent, the local model thinks, and the agent answers with the one blocked task it found through the list_tasks tool",
       width: 960,
       height: 540,
     },
