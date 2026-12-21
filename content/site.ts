@@ -528,6 +528,26 @@ export const caseStudies: CaseStudy[] = [
     tech: ["n8n", "Python", "PostgreSQL", "Slack", "Telegram", "Docker"],
   },
   {
+    id: "n8n-research-report",
+    eyebrow: "n8n series · Project 7 of 8",
+    title: "Multi-agent Research Report",
+    summary:
+      "An n8n workflow where four AI agents answer a research question together: a planner, a researcher, a critic, and a writer, all on a local model, returning a cited JSON report built from Wikipedia sources.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-research-report" },
+    ],
+    bullets: [
+      "The planner writes sub-questions and search queries, Wikipedia supplies the pages, and the researcher extracts findings with their source URLs.",
+      "If fewer than two pages come back, the workflow runs one broader search before research starts.",
+      "The critic either accepts the findings or sends them back for one revision, and the writer returns a fixed JSON report with sections, findings, limitations, and a confidence level.",
+      "Keeps a claim only when its source page was actually retrieved in that run, and rates confidence high only when the critic accepts and at least two findings are direct.",
+      "Answered live questions in about 2 to 2.5 minutes on a CPU-only qwen2.5:3b, every agent returning valid JSON; 12 unit and 12 HTTP tests pass.",
+      "Runs the same decisions step by step on the n8n canvas and in a one-call form, at $0 with no API key; Gemini's free tier is optional.",
+    ],
+    tech: ["n8n", "Python", "Ollama", "Wikipedia API", "Docker"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
