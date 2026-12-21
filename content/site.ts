@@ -470,6 +470,17 @@ flowchart TD
     summary:
       "A free, self-hosted AI agent that answers questions by calling tools through a hardened Model Context Protocol (MCP) server: read-only PostgreSQL queries, allow-listed public APIs, and a task list, all on a local Ollama model and wired into n8n.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  U(["Web chat or n8n webhook"]) --> A["agent-app :8090<br/>tool loop + intent guard"]
+  A -->|"chat + tool calls"| O["Ollama<br/>qwen2.5:3b"]
+  A -->|"MCP JSON-RPC, bearer key"| M["MCP server :8091<br/>5 tools + guardrails"]
+  M -->|"least-privilege SQL"| P[("PostgreSQL 16")]
+  M -->|"allow-listed HTTPS GET"| X["Public APIs"]
+`,
+      alt: "Diagram: a web chat or n8n webhook calls agent-app on port 8090, which runs the tool loop and intent guard. agent-app gets chat and tool calls from Ollama running qwen2.5:3b, and calls the MCP server on port 8091 over JSON-RPC with a bearer key. The MCP server exposes 5 guarded tools that use least-privilege SQL on PostgreSQL 16 and allow-listed HTTPS GETs to public APIs.",
+    },
     image: {
       src: "/projects/n8n-ai-agent-mcp-demo.gif",
       alt: "Demo of the AI agent's web chat: the question \u201cShow me the blocked tasks for the IoT Energy Monitor project\u201d is sent, the local model thinks, and the agent answers with the one blocked task it found through the list_tasks tool",
