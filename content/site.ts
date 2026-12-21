@@ -508,6 +508,26 @@ export const caseStudies: CaseStudy[] = [
     tech: ["n8n", "Python", "Ollama", "HubSpot", "Slack", "Docker"],
   },
   {
+    id: "n8n-ops-monitor",
+    eyebrow: "n8n series · Project 6 of 8",
+    title: "Error Handling and Monitoring",
+    summary:
+      "An n8n workflow that runs a job, retries only the failures worth retrying, logs every attempt to PostgreSQL, and pages Slack or Telegram once when a job finally dies. Warnings are stored and stay quiet.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-ops-monitor" },
+    ],
+    bullets: [
+      "Retries timeouts and rate limits up to three attempts with 100 ms and 250 ms backoff, and stops at once on validation errors and unknown error classes so nothing retries forever.",
+      "Writes every attempt as a PostgreSQL row, so failures and retries are queryable instead of buried in container logs.",
+      "Sends one alert per dead letter, not per retry, and appends each event to a Google Sheets outbox.",
+      "Makes event IDs idempotent: replaying the same event returns the stored result without a second sheet row or alert.",
+      "A second webhook takes errors from other systems, alerting on error and critical while only logging info and warnings.",
+      "Passed 10 unit tests, 16 HTTP tests, 7 live n8n webhook runs, and a 10-point security scan; a clean job finishes in about 31 ms.",
+    ],
+    tech: ["n8n", "Python", "PostgreSQL", "Slack", "Telegram", "Docker"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
