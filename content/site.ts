@@ -638,6 +638,18 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A local accounts-payable staging workflow: drop an invoice or receipt into a folder and n8n reads it with OCR and a local model, checks the numbers, and sorts it into an Excel workbook and an ERP import file for review.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    image: {
+      src: "/projects/n8n-invoice-extraction-demo.gif",
+      alt: "Replay of a verified run on five test files: an invoice and a receipt accepted at PHP 112.00, then an invoice whose totals disagree, a duplicate, and an unreadable image, each sent to Exceptions",
+      width: 896,
+      height: 504,
+    },
+    metrics: [
+      { value: "5/5", label: "Test files routed correctly" },
+      { value: "2 + 3", label: "Accepted, sent to review" },
+      { value: "20 s", label: "Inbox polling interval" },
+      { value: "$0", label: "Fully offline, no cloud upload" },
+    ],
     links: [
       { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-invoice-extraction" },
     ],
