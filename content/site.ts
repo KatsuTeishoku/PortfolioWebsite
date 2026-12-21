@@ -689,6 +689,28 @@ flowchart LR
     summary:
       "An n8n workflow where four AI agents answer a research question together: a planner, a researcher, a critic, and a writer, all on a local model, returning a cited JSON report built from Wikipedia sources.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart TD
+  subgraph plan ["Plan and gather"]
+    direction LR
+    Q(["Question via<br/>webhook or form"]) --> P["Planner<br/>sub-questions + queries"]
+    P --> G["Gather<br/>Wikipedia search"]
+    G --> E{"2+ pages?"}
+    E -->|no| B["One broader<br/>search"]
+  end
+  subgraph write ["Research, critique, write"]
+    direction LR
+    R["Researcher"] --> C{"Critic:<br/>revise?"}
+    C -->|"yes, once"| R2["Researcher<br/>again"]
+    R2 --> W["Writer"]
+    C -->|no| W
+    W --> J(["JSON report"])
+  end
+  plan --> write
+`,
+      alt: "Diagram: a question from a webhook or form goes to a Planner that writes sub-questions and search queries, then Gather searches Wikipedia. If fewer than 2 pages come back, one broader search runs first. A Researcher drafts findings and a Critic either accepts them or sends them back for one revision; the Writer then returns a JSON report.",
+    },
     image: {
       src: "/projects/n8n-research-report-demo.gif",
       alt: "Demo of the research form: the question \u201cWhat is PostgreSQL and what is it used for?\u201d is submitted and the multi-agent workflow returns a report with source, critic, and confidence status, a summary, findings, and limits",
