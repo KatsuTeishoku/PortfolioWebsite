@@ -510,6 +510,18 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A custom n8n node I wrote in TypeScript that chunks documents, ranks passages with BM25, builds a citation-required prompt, and checks that every [n] marker in an answer points at a real passage. No database or API key needed.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    image: {
+      src: "/projects/n8n-doc-grounding-demo.gif",
+      alt: "Slides from the Doc Grounding node demo: the six-node webhook workflow from Chunk to Check Citations, a live grounded answer in 204.9 ms citing the Paid Time Off section, the ranker's 8 of 8 keyword hits and 1 of 2 paraphrase hits, and the 31 unit tests and Windows scripts that ship with the repo",
+      width: 800,
+      height: 450,
+    },
+    metrics: [
+      { value: "31/31", label: "Unit tests passed" },
+      { value: "8/8", label: "Keyword questions ranked first" },
+      { value: "0.1 ms", label: "Chunk or retrieve, mean" },
+      { value: "205 ms", label: "Live grounded webhook answer" },
+    ],
     links: [
       { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-nodes-doc-grounding" },
     ],
