@@ -743,6 +743,16 @@ flowchart TD
     summary:
       "A local accounts-payable staging workflow: drop an invoice or receipt into a folder and n8n reads it with OCR and a local model, checks the numbers, and sorts it into an Excel workbook and an ERP import file for review.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  T(["Every 20 s or manual run"]) --> O["OCR and extract<br/>Tesseract + Ollama JSON, then checks"]
+  O --> C{"Needs review?"}
+  C -->|yes| E["Queue exception<br/>Exceptions sheet + CSV"]
+  C -->|no| A["Export to ERP<br/>Accepted sheet + CSV"]
+`,
+      alt: "Diagram: every 20 seconds, or on a manual run, n8n asks the worker for the next inbox file. The worker reads it with Tesseract, extracts schema-constrained JSON with Ollama, and runs checks. An IF node sends documents that need review to the Exceptions sheet and CSV, and the rest to the Accepted sheet and ERP import CSV.",
+    },
     image: {
       src: "/projects/n8n-invoice-extraction-demo.gif",
       alt: "Replay of a verified run on five test files: an invoice and a receipt accepted at PHP 112.00, then an invoice whose totals disagree, a duplicate, and an unreadable image, each sent to Exceptions",
