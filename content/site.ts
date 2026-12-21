@@ -478,6 +478,18 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A free, self-hosted chatbot that answers from your own documents. Every answer cites its sources as clickable badges, and questions the documents can't answer are refused instead of made up.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    image: {
+      src: "/projects/n8n-rag-chatbot-demo.gif",
+      alt: "Demo of the RAG chatbot: uploading a document, asking a question, getting an answer with clickable numbered citations, and a question outside the documents being refused",
+      width: 880,
+      height: 495,
+    },
+    metrics: [
+      { value: "100%", label: "Fact and citation accuracy" },
+      { value: "100%", label: "Out-of-scope questions refused" },
+      { value: "3.7 ms", label: "Vector search, mean" },
+      { value: "2.3 s", label: "Answer on CPU, mean" },
+    ],
     links: [
       { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-rag-chatbot" },
     ],
