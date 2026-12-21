@@ -574,6 +574,18 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "An n8n workflow that runs a job, retries only the failures worth retrying, logs every attempt to PostgreSQL, and pages Slack or Telegram once when a job finally dies. Warnings are stored and stay quiet.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    image: {
+      src: "/projects/n8n-ops-monitor-demo.gif",
+      alt: "Demo of the error-handling form: a job that succeeds, a job that recovers after retries, a dead-letter job that sends an alert, and an error reported by an outside system",
+      width: 880,
+      height: 495,
+    },
+    metrics: [
+      { value: "3 tries", label: "Then a dead letter and one alert" },
+      { value: "31 ms", label: "Clean job, start to finish" },
+      { value: "7/7", label: "Live n8n webhook runs passed" },
+      { value: "0", label: "Duplicate rows or alerts on replay" },
+    ],
     links: [
       { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-ops-monitor" },
     ],
