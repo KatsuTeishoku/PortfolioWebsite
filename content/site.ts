@@ -415,10 +415,10 @@ export const caseStudies: CaseStudy[] = [
       "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
     roles: [{ title: "Independent project", dates: "Dec 2026" }],
     image: {
-      src: "/projects/n8n-self-hosted-architecture.png",
-      alt: "Architecture slide for the self-hosted n8n stack: Caddy and n8n on an edge network, n8n, PostgreSQL 16, and a backup sidecar on an internal network with no host ports, and the request flow from browser or webhook through HTTPS port 8443 and Caddy to n8n and PostgreSQL",
-      width: 1440,
-      height: 810,
+      src: "/projects/n8n-self-hosted-demo.gif",
+      alt: "Replay of the self-hosted n8n stack's recorded test run: the architecture of Caddy, n8n, PostgreSQL 16, and a backup sidecar on two Docker networks; verify.sh ending in 44 passed, 0 failed; idle memory and HTTPS latency; a backup and a restore test with 200 of 200 tables restored; a tampered backup failing its checksum; and a deleted record coming back after a full restore",
+      width: 880,
+      height: 495,
     },
     metrics: [
       { value: "44/44", label: "Verification checks passed" },
