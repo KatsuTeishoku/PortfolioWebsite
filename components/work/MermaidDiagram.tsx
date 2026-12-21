@@ -13,11 +13,19 @@ export async function MermaidDiagram({
   });
   return (
     <figure className="mermaid-diagram w-full rounded-xl border border-hairline bg-background/40 p-4">
-      <figcaption className="mb-3 font-display text-xs font-medium tracking-[0.24em] text-muted uppercase">
+      <figcaption
+        id={`caption-${id}`}
+        className="mb-3 font-display text-xs font-medium tracking-[0.24em] text-muted uppercase"
+      >
         How it works
         <span className="sr-only">. {diagram.alt}</span>
       </figcaption>
-      <div className="overflow-x-auto">
+      <div
+        role="group"
+        aria-labelledby={`caption-${id}`}
+        tabIndex={0}
+        className="overflow-x-auto"
+      >
         <div
           aria-hidden
           className="min-w-[880px] [&_svg]:mx-auto"

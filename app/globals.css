@@ -258,7 +258,7 @@ html.light {
     cursor: not-allowed;
   }
 
-  & :is(a, button, input, textarea):focus-visible {
+  & :is(a, button, input, textarea, .mermaid-diagram [tabindex]):focus-visible {
     outline: 2px solid var(--bronze-ink);
     outline-offset: 3px;
     box-shadow: 0 0 0 3px white;
