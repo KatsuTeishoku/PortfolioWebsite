@@ -26,12 +26,16 @@ html.light {
   --hairline: #dfe3ea;
   --foreground: #191d24;
   --muted: #515c6e;
-  --accent: #885222;
-  --bronze-ink: #703f17;
-  --bronze-tint: #fbf2e7;
+  /* Reserve the lighter golds for decoration on white surfaces. */
+  --accent: #96651f;
+  --bronze-ink: #754815;
+  --bronze-tint: #fcf5e8;
+  --gold: #c59a55;
+  --champagne: #e6c68a;
+  --gold-border: #dfc398;
   --inset: #f5f7fa;
   --panel-shadow: 0 1px 2px #19263b08, 0 6px 18px -8px #19263b14;
-  --vanta-net: #ae7846;
+  --vanta-net: var(--champagne);
   --vanta-layer-opacity: 0.48;
   --vanta-scrim-opacity: 0.72;
   color-scheme: light;
@@ -142,6 +146,21 @@ html.light .vanta-canvas {
   color: transparent;
 }
 
+html.light .accent-gradient-text {
+  background-image: linear-gradient(
+    108deg,
+    var(--foreground) 22%,
+    #493a26 52%,
+    var(--accent) 84%
+  );
+}
+
+/* Extra contrast for small text over the moving network. */
+html.light #home > div > .text-accent,
+html.light .experience-timeline .text-accent {
+  color: #8b5e1b;
+}
+
 .content-card {
   background: color-mix(in srgb, var(--card) 40%, transparent);
 }
@@ -155,7 +174,7 @@ html.light .content-card {
 
 html.light .content-card:hover {
   background: var(--card-hover);
-  border-color: #d3bda6;
+  border-color: var(--gold-border);
   box-shadow: 0 2px 4px #19263b08, 0 12px 28px -12px #19263b21;
 }
 
