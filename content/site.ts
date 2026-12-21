@@ -428,6 +428,26 @@ export const caseStudies: CaseStudy[] = [
     tech: ["n8n", "Docker", "PostgreSQL", "Caddy", "Bash"],
   },
   {
+    id: "n8n-ai-agent-mcp",
+    eyebrow: "n8n series · Project 2 of 8",
+    title: "AI Agent with Tools over MCP",
+    summary:
+      "A free, self-hosted AI agent that answers questions by calling tools through a hardened Model Context Protocol (MCP) server: read-only PostgreSQL queries, allow-listed public APIs, and a task list, all on a local Ollama model and wired into n8n.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-ai-agent-mcp" },
+    ],
+    bullets: [
+      "Built a FastAPI agent with a web chat UI that runs a tool loop on a CPU-only local model (qwen2.5:3b on Ollama), with an optional free Gemini tier.",
+      "Wrote an MCP server with five tools: read-only SQL, HTTPS calls to public APIs, and creating, listing, and updating tasks.",
+      "Locked each tool down: single-statement read-only SQL with a 3 s timeout under least-privilege database roles, and an API host allow-list that blocks private and loopback addresses.",
+      "Rejected all 30 attack probes (16 SQL injection, 14 SSRF), and the agent itself can reach the database only through MCP.",
+      "Passed 90.7% of 54 benchmark runs with 97.6% tool-selection accuracy; direct database tool calls take about 4 ms, and the model is 97% of the answer time.",
+      "A 9-node n8n workflow routes each answer by the tools it used and passed 5 of 5 live webhook runs; a 55-check verification script passes in Bash and PowerShell.",
+    ],
+    tech: ["n8n", "Python", "FastAPI", "MCP", "Ollama", "PostgreSQL", "Docker"],
+  },
+  {
     id: "machine-status-perceptron",
     title: "Machine-status Perceptron",
     summary:
