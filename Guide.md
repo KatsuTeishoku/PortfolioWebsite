@@ -302,13 +302,13 @@ Renders three sections in order: Home → Work → About. Home is vertically cen
 ### `app/globals.css`
 
 - Tailwind 4: `@import "tailwindcss"` and `@theme inline` mapping CSS variables to utility classes (`bg-background`, `text-accent`, `font-display`, …).
-- Dark/light palettes on `html.dark` / `html.light`. Light mode uses grayer `--rail`, `--card`, and `--card-hover` so content cards stand out over the Vanta background. Light `--accent` is `#8f5e2e` so accent text and buttons pass WCAG AA contrast on the cream background (Vanta lines keep `#b07a45` via `--vanta-net`).
+- The palettes live under `html.dark` and `html.light` in `app/globals.css`. Light mode pairs a `#f8f9fb` background with white cards and sidebar, charcoal headings, slate secondary text and a `#885222` bronze accent. Fine borders and layered shadows separate cards from the page. The contact panel uses the same white surface in light mode.
 - Smooth scroll, skip-link, `section-enter` fade (hero), `.reveal` scroll fade-in (driven by `Reveal`; visible without JS via `@media (scripting: none)`), `prefers-reduced-motion`.
 - `body` keeps `--background` as fallback when Vanta is disabled (reduced motion).
 
 ### `VantaBackground`
 
-Full-viewport [Vanta.js NET](https://www.vantajs.com/?effect=net) effect from `components/VantaBackground.tsx`, mounted in `app/layout.tsx` behind all content. Vanta uses `backgroundAlpha: 0` (transparent canvas). Net line color is `--vanta-net` (accent gold in dark mode, accent bronze in light mode). Light mode uses higher `--vanta-layer-opacity` (0.78), lower `--vanta-scrim-opacity` (0.52), and `mix-blend-mode: multiply` on the canvas so bronze lines read clearly on the cream background. The effect remounts on theme toggle so line colors refresh. Opacity tokens live in `app/globals.css`.
+The full-viewport [Vanta.js NET](https://www.vantajs.com/?effect=net) animation in `components/VantaBackground.tsx` sits behind the content in `app/layout.tsx`. It uses a transparent canvas and remounts on theme changes. Light mode uses bronze lines, multiply blending, layer opacity 0.48 and scrim opacity 0.72. Adjust these variables in `app/globals.css`.
 
 ### `content/site.ts`
 

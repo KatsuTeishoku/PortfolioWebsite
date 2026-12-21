@@ -19,17 +19,21 @@ html.dark {
 }
 
 html.light {
-  --background: #f6f4ef;
-  --rail: #e3e1dc;
-  --card: #e8e6e1;
-  --card-hover: #dedcd6;
-  --hairline: #ccc9c2;
-  --foreground: #18181b;
-  --muted: #52525b;
-  --accent: #8f5e2e;
-  --vanta-net: #b07a45;
-  --vanta-layer-opacity: 0.78;
-  --vanta-scrim-opacity: 0.52;
+  --background: #f8f9fb;
+  --rail: #fff;
+  --card: #fff;
+  --card-hover: #fdfdfd;
+  --hairline: #dfe3ea;
+  --foreground: #191d24;
+  --muted: #515c6e;
+  --accent: #885222;
+  --bronze-ink: #703f17;
+  --bronze-tint: #fbf2e7;
+  --inset: #f5f7fa;
+  --panel-shadow: 0 1px 2px #19263b08, 0 6px 18px -8px #19263b14;
+  --vanta-net: #ae7846;
+  --vanta-layer-opacity: 0.48;
+  --vanta-scrim-opacity: 0.72;
   color-scheme: light;
 }
 
@@ -144,10 +148,43 @@ html.light .vanta-canvas {
 
 html.light .content-card {
   background: var(--card);
+  box-shadow: var(--panel-shadow);
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: 180ms;
 }
 
 html.light .content-card:hover {
   background: var(--card-hover);
+  border-color: #d3bda6;
+  box-shadow: 0 2px 4px #19263b08, 0 12px 28px -12px #19263b21;
+}
+
+/* Keep the two halves of an expanded card on a single surface. */
+html.light .split-card > .content-card {
+  box-shadow: none;
+}
+
+html.light .split-card {
+  border-radius: 1rem;
+  box-shadow: var(--panel-shadow);
+}
+
+html.light .split-card:hover {
+  translate: 0 -1px;
+}
+
+html.light #home :is(p.rounded-full, [aria-label="Highlights"] li) {
+  background: var(--card);
+  box-shadow: 0 1px 2px #19263b08;
+}
+
+html.light #home [aria-label="Impact"] .content-card {
+  font-variant-numeric: tabular-nums;
+}
+
+html.light .contact-panel {
+  background: var(--card);
+  box-shadow: var(--panel-shadow);
 }
 
 html.dark .content-card:hover {

@@ -184,7 +184,7 @@ export function AboutSection() {
       </div>
 
       <Reveal className="mx-auto mt-24 max-w-5xl 2xl:max-w-6xl">
-        <div className="relative overflow-hidden rounded-3xl border border-hairline bg-gradient-to-br from-accent/20 via-card/70 to-card/40 px-6 py-14 text-center sm:px-12">
+        <div className="contact-panel relative overflow-hidden rounded-3xl border border-hairline bg-gradient-to-br from-accent/20 via-card/70 to-card/40 px-6 py-14 text-center sm:px-12">
           <p className="font-display text-xs font-medium tracking-[0.28em] text-accent uppercase sm:text-sm">
             Contact
           </p>
