@@ -164,6 +164,8 @@ flowchart TD
 
 Default is **dark** if nothing is stored. `suppressHydrationWarning` on `<html>` avoids a React warning when the script changes the class before hydration.
 
+`ThemeToggle` fades the previous page over the new theme for 420 ms with the View Transitions API. Browsers without it use temporary `data-theme-fade` color transitions in `app/globals.css`. Reduced motion skips both paths.
+
 ### Local run vs production
 
 ```mermaid

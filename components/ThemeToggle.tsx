@@ -47,6 +47,29 @@ function MoonIcon() {
   );
 }
 
+let fadeTimer: number | undefined;
+
+function switchTheme(next: Theme) {
+  const apply = () => flushSync(() => applyTheme(next));
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    apply();
+  } else if (document.startViewTransition) {
+    document.startViewTransition(apply);
+  } else {
+    const root = document.documentElement;
+    root.dataset.themeFade = "";
+    apply();
+    window.clearTimeout(fadeTimer);
+    fadeTimer = window.setTimeout(() => delete root.dataset.themeFade, 450);
+  }
+
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch {
+    // The selected theme still applies when storage is unavailable.
+  }
+}
+
 export function ThemeToggle({ className = "" }: { className?: string }) {
   // The layout sets the root class before hydration. Both buttons share it.
   const snapshot = useSyncExternalStore(subscribeToTheme, currentTheme, () => null);
@@ -56,24 +79,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   return (
     <button
       type="button"
-      onClick={() => {
-        const switchTheme = () => {
-          flushSync(() => applyTheme(next));
-        };
-        // Cross-fade the whole page where the View Transitions API exists;
-        // otherwise (or with reduced motion) switch instantly.
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (document.startViewTransition && !reduceMotion) {
-          document.startViewTransition(switchTheme);
-        } else {
-          switchTheme();
-        }
-        try {
-          localStorage.setItem(THEME_KEY, next);
-        } catch {
-          // ignore
-        }
-      }}
+      onClick={() => switchTheme(next)}
       aria-label={
         next === "light" ? "Switch to light mode" : "Switch to dark mode"
       }

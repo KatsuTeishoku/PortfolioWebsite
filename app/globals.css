@@ -416,9 +416,38 @@ html.light .mermaid-diagram .cluster rect {
   }
 }
 
-/* Theme switch: a short cross-fade (see ThemeToggle). */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 280ms;
-  animation-timing-function: ease-out;
+/* Fade the old snapshot over a fully painted page, without a flash underneath. */
+@keyframes theme-fade {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    --theme-fade: 420ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: theme-fade var(--theme-fade) both;
+  }
+
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+
+  /* Keep individual hover transitions out of the new snapshot. */
+  html:active-view-transition :is(.content-card, a, button, .skill-chip) {
+    transition-duration: 0s;
+  }
+
+  /* Only apply these transitions while switching in older browsers. */
+  html[data-theme-fade],
+  html[data-theme-fade] :is(body, aside, header, nav, .content-card, a, button,
+    p, span, li, figure, .skill-chip, input, textarea, [role="dialog"]) {
+    transition-property: background-color, color, border-color, box-shadow, fill, stroke;
+    transition-duration: 420ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
 }
