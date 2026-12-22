@@ -98,7 +98,7 @@
       try {
         state = cloneState(JSON.parse(event.newValue));
         notify();
-      } catch (e) {
+      } catch {
         /* ignore */
       }
     }
