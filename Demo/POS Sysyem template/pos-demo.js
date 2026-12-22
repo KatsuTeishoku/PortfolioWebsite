@@ -117,7 +117,6 @@
   const plain = (c) => plainFmt.format(c / 100);
   const DAY = 86400000;
   const startOfDay = (ms) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
-  const dayKey = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const fmtDateTime = (ms) => new Date(ms).toLocaleString("en-PH", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
   const fmtDay = (ms, opts) => new Date(ms).toLocaleDateString("en-PH", opts || { month: "short", day: "numeric" });
   const pesosToCents = (v) => { const n = Number(String(v).replace(/[^0-9.]/g, "")); return Number.isFinite(n) ? Math.round(n * 100) : 0; };
