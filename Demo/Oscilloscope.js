@@ -2402,7 +2402,6 @@ function updateTriggerOverlay() {
   const normalized = voltsToY(triggerLevel, sourceConfig);
   const percentTop = ((1 - normalized) / 2) * 100;
   const mode = triggerControls.mode ? triggerControls.mode.value : "None";
-  const fraction = getTriggerPositionFraction();
   const markerFraction = getDisplayedMarkerFraction();
   const startLeftPercent = Math.max(0, Math.min(100, markerFraction * 100));
 
