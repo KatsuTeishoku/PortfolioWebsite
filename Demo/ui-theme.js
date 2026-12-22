@@ -35,7 +35,7 @@
   function persistTheme(theme) {
     try {
       localStorage.setItem(THEME_KEY, theme);
-    } catch (e) {
+    } catch {
       /* ignore */
     }
   }
