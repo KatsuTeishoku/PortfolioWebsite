@@ -266,7 +266,6 @@ function getAppliedRateHz() {
 }
 
 const HIGH_RATE_WINDOW_HZ = 80000;
-let lastKnownCaptureRateHz = 0;
 
 function prefersLiveTrailingWindow() {
   const applied = getAppliedRateHz();
@@ -299,7 +298,6 @@ function onCaptureRateChanged(prevRate, newRate) {
   resetDisplayZoomState();
   lastGoodWindowStartIndex = 0;
   forcedMarkerFraction = null;
-  lastKnownCaptureRateHz = newRate;
   if (isNoneTriggerMode()) {
     resetNoneTriggerViewAnchor();
   } else {
