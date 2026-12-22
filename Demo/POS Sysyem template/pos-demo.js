@@ -206,7 +206,7 @@
     return seed();
   }
   let state = load();
-  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch { /* ignore */ } }
 
   const user = () => USERS[state.role];
   const isManager = () => state.role === "MANAGER";
