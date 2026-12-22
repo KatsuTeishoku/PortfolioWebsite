@@ -1524,7 +1524,6 @@ const NONE_FIXED_TRIGGER_LEVEL_VOLTS = 0;
 let lastVisibleSampleCount = maxDisplaySampleCount;
 let lastWindowStartIndex = 0;
 let lastTriggerIndexInWindow = 0;
-let lastSubSampleOffset = 0;
 let lastGoodWindowStartIndex = 0;
 let forcedMarkerFraction = null;
 let lastIngestedFrameBytes = null;
@@ -2167,7 +2166,6 @@ function ingestWebSocketFrame(arrayBuffer) {
   lastVisibleSampleCount = effectiveRender;
   lastWindowStartIndex = startIndexFloat;
   lastTriggerIndexInWindow = triggerIndex - startIndexFloat;
-  lastSubSampleOffset = subSampleOffset;
   syncHorizontalOffsetFromAchievedPlacement(preTriggerSamples, triggerIndex, startIndexFloat, effectiveRender);
   if (triggered || mode === "None" || prefersLiveTrailingWindow()) {
     lastGoodWindowStartIndex = Math.min(Math.max(0, startIndexFloat), maxStartIndex);
