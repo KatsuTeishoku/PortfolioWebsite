@@ -2731,7 +2731,6 @@ function updateAxisLabels() {
         ? (visibleSamples - 1) / actualSpanSeconds
         : getAxisLabelSampleRate();
     const unitInfo = chooseTimeUnit(actualSpanSeconds || 1e-6);
-    const triggerFraction = getTriggerPositionFraction();
     const centerIndex = horizontalDivisions / 2;
     const plotWidth = Math.max(1, canvas.clientWidth || plotPointCount || visibleSamples);
     const estimatedLabelChars = Math.max(5, `${formatNumber(actualSpanSeconds / unitInfo.unitScale)} ${unitInfo.unit}`.length);
