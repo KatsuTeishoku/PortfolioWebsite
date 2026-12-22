@@ -445,10 +445,6 @@ function getTimebaseSampleRate() {
   return getDisplayRateHz();
 }
 
-function getDeviceSampleRate() {
-  return getAppliedRateHz() || getRequestedRateHz();
-}
-
 function getDisplayRenderCount(nominalRenderCount) {
   return nominalRenderCount;
 }
