@@ -2,6 +2,6 @@
 // Uses the same "theme" key as the portfolio site, so the demo matches the site's mode.
 try {
   if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark");
-} catch (e) {
+} catch {
   /* storage unavailable: stay dark */
 }
