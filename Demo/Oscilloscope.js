@@ -1276,7 +1276,7 @@ function resumeOscilloscopeAfterReconnect() {
   if (typeof window.LABSOFT_setAcquisition === "function") {
     try {
       window.LABSOFT_setAcquisition(getServerSetRateHz(), getAcquisitionSampleCount());
-    } catch (err) {
+    } catch {
       // WASM onopen also resumes streaming when the socket comes back.
     }
   }
