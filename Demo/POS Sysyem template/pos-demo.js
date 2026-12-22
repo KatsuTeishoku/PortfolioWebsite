@@ -933,7 +933,7 @@
   $("#theme-toggle").addEventListener("click", () => {
     const dark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", dark);
-    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch { /* ignore */ }
     syncThemeButton();
   });
   window.addEventListener("storage", (e) => {
