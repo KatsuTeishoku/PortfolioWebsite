@@ -28,7 +28,7 @@
     if (stored) {
       state = cloneState(JSON.parse(stored));
     }
-  } catch (e) {
+  } catch {
     /* ignore */
   }
 
