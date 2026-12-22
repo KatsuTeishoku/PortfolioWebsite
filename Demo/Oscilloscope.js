@@ -2737,7 +2737,6 @@ function updateAxisLabels() {
     const estimatedLabelWidth = Math.max(42, estimatedLabelChars * 7);
     const divisionSpacing = plotWidth / horizontalDivisions;
     const labelStep = Math.max(1, Math.ceil(estimatedLabelWidth / Math.max(1, divisionSpacing)));
-    const mode = triggerControls.mode ? triggerControls.mode.value : "None";
     const triggerSampleIndex = Number.isFinite(triggerState.lastTriggerIndex) ? triggerState.lastTriggerIndex : 0;
     const windowStart = Number.isFinite(lastWindowStartIndex) ? lastWindowStartIndex : 0;
     // On-screen fraction where the trigger (time 0) actually sits, so the "0"
