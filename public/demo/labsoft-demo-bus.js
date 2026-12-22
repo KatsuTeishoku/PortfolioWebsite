@@ -35,7 +35,7 @@
   let channel = null;
   try {
     channel = new BroadcastChannel(CHANNEL_NAME);
-  } catch (e) {
+  } catch {
     channel = null;
   }
 
