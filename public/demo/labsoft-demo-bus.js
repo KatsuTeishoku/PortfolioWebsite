@@ -54,7 +54,7 @@
   function persist() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
+    } catch {
       /* ignore */
     }
   }
