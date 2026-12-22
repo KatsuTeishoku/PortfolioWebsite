@@ -563,7 +563,7 @@ function applyStreamAcquisition() {
   if (typeof window.LABSOFT_setAcquisition === "function") {
     try {
       window.LABSOFT_setAcquisition(rate, count);
-    } catch (err) {
+    } catch {
       // Ignore transient send failures (e.g. socket not open yet).
     }
     if (isStreamStopped()) {
