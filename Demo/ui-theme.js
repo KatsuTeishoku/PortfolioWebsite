@@ -7,7 +7,7 @@
   function readTheme() {
     try {
       return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
-    } catch (e) {
+    } catch {
       return "dark";
     }
   }

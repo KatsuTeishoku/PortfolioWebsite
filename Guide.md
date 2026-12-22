@@ -6,6 +6,8 @@ This is **not** a multi-page site. There is one route (`/`). Navigation jumps be
 
 Keep this file in sync when source code, content, assets, scripts, or deploy setup change.
 
+For demo JavaScript changes, keep each working file in `Demo/` byte-for-byte identical to its served copy in `public/demo/`. The POS files map from `Demo/POS Sysyem template/` to `public/demo/pos/`. Run `npm run lint` on both copies. Test theme changes, generator-to-scope updates, scope stop/resume and a POS checkout in a fresh browser profile.
+
 ---
 
 ## Tech stack
