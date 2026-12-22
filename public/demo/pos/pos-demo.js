@@ -202,7 +202,7 @@
     try {
       const s = JSON.parse(localStorage.getItem(STORE_KEY));
       if (s && s.v === 1 && Date.now() - s.seededAt < RESEED_AFTER_DAYS * DAY) return s;
-    } catch (e) { /* corrupted or unavailable: start fresh */ }
+    } catch { /* corrupted or unavailable: start fresh */ }
     return seed();
   }
   let state = load();
