@@ -530,7 +530,6 @@ function updateServerSetGlobals() {
 // Push the current Samples / Sampling Rate to the device live (no page reload).
 // Relies on window.LABSOFT_setAcquisition exported by the WASM client; if that
 // isn't available yet it falls back to a page reload so the settings still apply.
-let lastStreamAppliedRate = 0;
 let lastStreamAppliedCount = 0;
 
 function markUserAcquisitionDirty() {
@@ -542,7 +541,6 @@ function applyStreamAcquisition() {
   const rate = getServerSetRateHz();
   const count = getAcquisitionSampleCount();
   const countChanged = lastStreamAppliedCount > 0 && count !== lastStreamAppliedCount;
-  lastStreamAppliedRate = rate;
   lastStreamAppliedCount = count;
 
   ensureFrameBufferCapacity(getMaxDisplaySampleCount() + 1);
@@ -953,7 +951,6 @@ function syncAcquisitionUiFromServerStatus() {
     acquisitionControls.samples.value = String(count);
   }
 
-  lastStreamAppliedRate = rate;
   lastStreamAppliedCount = count;
   syncTimePerDivFromRate();
   updateGrid();
