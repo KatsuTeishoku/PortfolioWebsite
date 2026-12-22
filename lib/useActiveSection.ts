@@ -55,9 +55,12 @@ export function useActiveSection(ids: readonly SectionId[] = sectionIds) {
   );
 
   useEffect(() => {
-    const hash = window.location.hash.slice(1);
-    if (isSectionId(hash, ids)) setActiveId(hash);
-    else syncFromScroll();
+    // Measure the initial section once the browser has laid out the page.
+    const frame = window.requestAnimationFrame(() => {
+      if (lockedId.current) return;
+      const hash = window.location.hash.slice(1);
+      setActiveId(isSectionId(hash, ids) ? hash : pickActiveSection(ids));
+    });
 
     const unlock = () => {
       lockedId.current = null;
@@ -70,6 +73,7 @@ export function useActiveSection(ids: readonly SectionId[] = sectionIds) {
     window.addEventListener("resize", syncFromScroll);
 
     return () => {
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", syncFromScroll);
       window.removeEventListener("scrollend", unlock);
       window.removeEventListener("resize", syncFromScroll);

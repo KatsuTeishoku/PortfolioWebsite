@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import {
   applyTheme,
-  readStoredTheme,
+  currentTheme,
+  subscribeToTheme,
   THEME_KEY,
   type Theme,
 } from "@/lib/theme";
@@ -47,18 +48,9 @@ function MoonIcon() {
 }
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const current = document.documentElement.classList.contains("light")
-      ? "light"
-      : readStoredTheme();
-    setTheme(current);
-    applyTheme(current);
-    setReady(true);
-  }, []);
-
+  // The layout sets the root class before hydration. Both buttons share it.
+  const snapshot = useSyncExternalStore(subscribeToTheme, currentTheme, () => null);
+  const theme = snapshot ?? "dark";
   const next: Theme = theme === "dark" ? "light" : "dark";
 
   return (
@@ -66,8 +58,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={() => {
         const switchTheme = () => {
-          flushSync(() => setTheme(next));
-          applyTheme(next);
+          flushSync(() => applyTheme(next));
         };
         // Cross-fade the whole page where the View Transitions API exists;
         // otherwise (or with reduced motion) switch instantly.
@@ -89,7 +80,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       title={next === "light" ? "Light mode" : "Dark mode"}
       className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-rail text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
     >
-      <span className={ready ? undefined : "opacity-0"}>
+      <span className={snapshot === null ? "opacity-0" : undefined}>
         {theme === "dark" ? <SunIcon /> : <MoonIcon />}
       </span>
     </button>

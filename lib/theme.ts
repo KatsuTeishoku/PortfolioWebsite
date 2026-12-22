@@ -1,8 +1,13 @@
 export const THEME_KEY = "theme";
 export type Theme = "dark" | "light";
 
-export function isTheme(value: string | null): value is Theme {
-  return value === "dark" || value === "light";
+export function currentTheme(): Theme {
+  return document.documentElement.classList.contains("light") ? "light" : "dark";
+}
+
+export function subscribeToTheme(onChange: () => void) {
+  window.addEventListener("themechange", onChange);
+  return () => window.removeEventListener("themechange", onChange);
 }
 
 export function applyTheme(theme: Theme) {
@@ -10,14 +15,5 @@ export function applyTheme(theme: Theme) {
   root.classList.remove("dark", "light");
   root.classList.add(theme);
   root.style.colorScheme = theme;
-}
-
-export function readStoredTheme(): Theme {
-  try {
-    const stored = localStorage.getItem(THEME_KEY);
-    if (isTheme(stored)) return stored;
-  } catch {
-    // ignore
-  }
-  return "dark";
+  window.dispatchEvent(new Event("themechange"));
 }

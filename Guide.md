@@ -154,6 +154,9 @@ flowchart TD
   LS --> Class[html.light or html.dark]
   Class --> CSS[app/globals.css variables]
   Toggle[ThemeToggle click] --> Apply[applyTheme]
+  Apply --> Class
+  Apply --> Notify[themechange event]
+  Notify --> Buttons[Desktop and mobile theme buttons]
   Apply --> Store[localStorage.setItem]
 ```
 
@@ -207,7 +210,7 @@ flowchart LR
 | `components/Sidebar.tsx` | Desktop left rail (photo, name, `site.role`, nav, résumé button, email, last updated) | Desktop chrome |
 | `components/MobileNav.tsx` | Top bar + overlay menu (nav, résumé button, email) | Mobile chrome |
 | `components/NavLinks.tsx` | Wordmark + section links; desktop rail links are left-aligned with equal horizontal padding | Nav look/behavior |
-| `components/ThemeToggle.tsx` | Sun/moon button | Theme UI |
+| `components/ThemeToggle.tsx` | Both sun/moon buttons use `useSyncExternalStore` to read the root theme class after hydration and on `themechange`. | Theme UI |
 | `components/ProfilePhoto.tsx` | Next.js `<Image>` sizes/crop; uses `preload` (Next 16 replacement for the deprecated `priority`) on the rail photo | Portrait crop (`object-[center_18%]`) |
 | `components/sections/SectionHeader.tsx` | Shared section title (accent eyebrow such as `02 · Work`, centered); `id` is the scroll target (`work`, `about`). `SubsectionHeading` accepts extra `className` (e.g. `text-center`) | Section headings |
 | `components/sections/HomeSection.tsx` | Hero: availability pill, greeting + gradient headline, role line, positioning, CTAs (View my work, View résumé, Get in touch), impact metric tiles, highlight chips | Hero layout |
@@ -220,10 +223,10 @@ flowchart LR
 | `components/work/SourceLink.tsx` | GitHub-icon button for a `links` entry (opens in a new tab); used by the featured card and plain project cards | Source button look |
 | `components/work/DetailsDisclosure.tsx` | Animated disclosure that owns its open state; `label` / `openLabel` props; closed panel is `inert` so hidden links are not tabbable | Open/close transition |
 | `components/work/ExperienceList.tsx` | Timeline: date + “Current” badge for roles ending in “present”, title, org (accent), detail | Experience UI |
-| `lib/theme.ts` | Theme helpers + `localStorage` key | Theme logic |
+| `lib/theme.ts` | Reads and applies the root theme class, notifies subscribers and defines the `localStorage` key. | Theme logic |
 | `lib/scrollToSection.ts` | Scrolls the target heading to the top of the main page (clears the 56px mobile header) | Scroll behavior |
 | `lib/cssColorToInt.ts` | Converts CSS `--background` / `--foreground` to Vanta hex ints | Theme-aware Vanta colors |
-| `lib/useActiveSection.ts` | Scroll spy + click lock (`navigateTo`) | Active nav highlighting |
+| `lib/useActiveSection.ts` | Reads the initial URL hash or scroll position on the first animation frame, then tracks scrolling and locks the selection during `navigateTo`. | Active nav highlighting |
 | `types/vanta.d.ts` | TypeScript types for `vanta/dist/vanta.net.min` | Vanta import typing |
 | `public/profile.jpg`, `public/profile-headshot.jpg` | Profile photo: 4:5 crop for About (`site.portrait.src`) and square face crop for the round avatars (`site.portrait.headshot`) | Replace both crops, keeping the filenames, **or** update `site.portrait` |
 | `public/demo/` | Live LABSoft demo pages (copy from `Demo/` after edits) | Served at `/demo/...` |
