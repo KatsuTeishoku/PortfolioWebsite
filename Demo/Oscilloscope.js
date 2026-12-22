@@ -1698,10 +1698,6 @@ function getNominalSampleSpan() {
   return Math.max(1, getVisibleSampleCount() - 1);
 }
 
-function getEffectiveSampleSpan() {
-  return Math.max(1, (lastVisibleSampleCount || getVisibleSampleCount()) - 1);
-}
-
 function fractionToOffsetSamples(markerFraction) {
   const nominalSpan = getNominalSampleSpan();
   const preTriggerSamples = Math.round(getTriggerPositionFraction() * nominalSpan);
