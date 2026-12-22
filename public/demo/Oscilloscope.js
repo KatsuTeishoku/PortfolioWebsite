@@ -1738,10 +1738,6 @@ function getDisplayedMarkerFraction() {
   return getTriggerPositionFraction();
 }
 
-function getDragVisibleSampleSpan() {
-  return getNominalSampleSpan();
-}
-
 function applyHorizontalOffsetFromMarkerFraction(target) {
   const offsetSamples = fractionToOffsetSamples(target);
   const sampleRate = getTriggerSampleRateHz();
