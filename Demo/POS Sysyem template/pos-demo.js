@@ -912,7 +912,7 @@
       <div class="row" style="justify-content:flex-end"><button type="button" class="btn btn-secondary" data-no>Cancel</button><button type="button" class="btn btn-danger" data-yes>Reset</button></div>`);
     m.querySelector("[data-no]").addEventListener("click", closeModal);
     m.querySelector("[data-yes]").addEventListener("click", () => {
-      try { localStorage.removeItem(STORE_KEY); } catch (err) { /* ignore */ }
+      try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
       state = seed();
       save();
       closeModal();
