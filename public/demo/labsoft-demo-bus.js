@@ -45,7 +45,7 @@
     listeners.forEach(function (fn) {
       try {
         fn(cloneState(state));
-      } catch (e) {
+      } catch {
         /* ignore */
       }
     });
