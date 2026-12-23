@@ -480,6 +480,60 @@ flowchart LR
     tech: ["n8n", "Python", "PostgreSQL", "Slack", "Telegram", "Docker"],
   },
   {
+    id: "n8n-research-report",
+    eyebrow: "n8n series · Project 7 of 8",
+    title: "Multi-agent Research Report",
+    summary:
+      "An n8n workflow where four AI agents answer a research question together: a planner, a researcher, a critic, and a writer, all on a local model, returning a cited JSON report built from Wikipedia sources.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart TD
+  subgraph plan ["Plan and gather"]
+    direction LR
+    Q(["Question via<br/>webhook or form"]) --> P["Planner<br/>sub-questions + queries"]
+    P --> G["Gather<br/>Wikipedia search"]
+    G --> E{"2+ pages?"}
+    E -->|no| B["One broader<br/>search"]
+  end
+  subgraph write ["Research, critique, write"]
+    direction LR
+    R["Researcher"] --> C{"Critic:<br/>revise?"}
+    C -->|"yes, once"| R2["Researcher<br/>again"]
+    R2 --> W["Writer"]
+    C -->|no| W
+    W --> J(["JSON report"])
+  end
+  plan --> write
+`,
+      alt: "Diagram: a question from a webhook or form goes to a Planner that writes sub-questions and search queries, then Gather searches Wikipedia. If fewer than 2 pages come back, one broader search runs first. A Researcher drafts findings and a Critic either accepts them or sends them back for one revision; the Writer then returns a JSON report.",
+    },
+    image: {
+      src: "/projects/n8n-research-report-demo.gif",
+      alt: "Demo of the research form: the question \u201cWhat is PostgreSQL and what is it used for?\u201d is submitted and the multi-agent workflow returns a report with source, critic, and confidence status, a summary, findings, and limits",
+      width: 880,
+      height: 495,
+    },
+    metrics: [
+      { value: "4 agents", label: "Planner, researcher, critic, writer" },
+      { value: "1 revision", label: "Allowed when the critic objects" },
+      { value: "2/2", label: "Live reports, valid JSON throughout" },
+      { value: "$0", label: "No API key needed" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-research-report" },
+    ],
+    bullets: [
+      "The planner writes sub-questions and search queries, Wikipedia supplies the pages, and the researcher extracts findings with their source URLs.",
+      "If fewer than two pages come back, the workflow runs one broader search before research starts.",
+      "The critic either accepts the findings or sends them back for one revision, and the writer returns a fixed JSON report with sections, findings, limitations, and a confidence level.",
+      "Keeps a claim only when its source page was actually retrieved in that run, and rates confidence high only when the critic accepts and at least two findings are direct.",
+      "Answered live questions in about 2 to 2.5 minutes on a CPU-only qwen2.5:3b, every agent returning valid JSON; 12 unit and 12 HTTP tests pass.",
+      "Runs the same decisions step by step on the n8n canvas and in a one-call form, at $0 with no API key; Gemini's free tier is optional.",
+    ],
+    tech: ["n8n", "Python", "Ollama", "Wikipedia API", "Docker"],
+  },
+  {
     id: "pos-system-template",
     eyebrow: "Product · Point-of-sale template",
     title: "POS System Template",
@@ -681,60 +735,6 @@ flowchart LR
       "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
     ],
     tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
-  },
-  {
-    id: "n8n-research-report",
-    eyebrow: "n8n series · Project 7 of 8",
-    title: "Multi-agent Research Report",
-    summary:
-      "An n8n workflow where four AI agents answer a research question together: a planner, a researcher, a critic, and a writer, all on a local model, returning a cited JSON report built from Wikipedia sources.",
-    roles: [{ title: "Independent project", dates: "Dec 2026" }],
-    diagram: {
-      code: `
-flowchart TD
-  subgraph plan ["Plan and gather"]
-    direction LR
-    Q(["Question via<br/>webhook or form"]) --> P["Planner<br/>sub-questions + queries"]
-    P --> G["Gather<br/>Wikipedia search"]
-    G --> E{"2+ pages?"}
-    E -->|no| B["One broader<br/>search"]
-  end
-  subgraph write ["Research, critique, write"]
-    direction LR
-    R["Researcher"] --> C{"Critic:<br/>revise?"}
-    C -->|"yes, once"| R2["Researcher<br/>again"]
-    R2 --> W["Writer"]
-    C -->|no| W
-    W --> J(["JSON report"])
-  end
-  plan --> write
-`,
-      alt: "Diagram: a question from a webhook or form goes to a Planner that writes sub-questions and search queries, then Gather searches Wikipedia. If fewer than 2 pages come back, one broader search runs first. A Researcher drafts findings and a Critic either accepts them or sends them back for one revision; the Writer then returns a JSON report.",
-    },
-    image: {
-      src: "/projects/n8n-research-report-demo.gif",
-      alt: "Demo of the research form: the question \u201cWhat is PostgreSQL and what is it used for?\u201d is submitted and the multi-agent workflow returns a report with source, critic, and confidence status, a summary, findings, and limits",
-      width: 880,
-      height: 495,
-    },
-    metrics: [
-      { value: "4 agents", label: "Planner, researcher, critic, writer" },
-      { value: "1 revision", label: "Allowed when the critic objects" },
-      { value: "2/2", label: "Live reports, valid JSON throughout" },
-      { value: "$0", label: "No API key needed" },
-    ],
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-research-report" },
-    ],
-    bullets: [
-      "The planner writes sub-questions and search queries, Wikipedia supplies the pages, and the researcher extracts findings with their source URLs.",
-      "If fewer than two pages come back, the workflow runs one broader search before research starts.",
-      "The critic either accepts the findings or sends them back for one revision, and the writer returns a fixed JSON report with sections, findings, limitations, and a confidence level.",
-      "Keeps a claim only when its source page was actually retrieved in that run, and rates confidence high only when the critic accepts and at least two findings are direct.",
-      "Answered live questions in about 2 to 2.5 minutes on a CPU-only qwen2.5:3b, every agent returning valid JSON; 12 unit and 12 HTTP tests pass.",
-      "Runs the same decisions step by step on the n8n canvas and in a one-call form, at $0 with no API key; Gemini's free tier is optional.",
-    ],
-    tech: ["n8n", "Python", "Ollama", "Wikipedia API", "Docker"],
   },
   {
     id: "n8n-invoice-extraction",
