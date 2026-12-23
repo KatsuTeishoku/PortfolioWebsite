@@ -435,6 +435,51 @@ flowchart LR
     tech: ["n8n", "Python", "Ollama", "HubSpot", "Slack", "Docker"],
   },
   {
+    id: "n8n-ops-monitor",
+    eyebrow: "n8n series · Project 6 of 8",
+    title: "Error Handling and Monitoring",
+    summary:
+      "An n8n workflow that runs a job, retries only the failures worth retrying, logs every attempt to PostgreSQL, and pages Slack or Telegram once when a job finally dies. Warnings are stored and stay quiet.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  J(["POST /webhook/ops-job"]) --> A["ops-app runs the job<br/>up to 3 attempts, each logged"]
+  E(["POST /webhook/ops-error"]) --> L["ops-app logs the error"]
+  A --> S{"Outcome"}
+  L --> S
+  S -->|"succeeded or info/warning"| N["Sheet row, no alert"]
+  S -->|"dead letter or error/critical"| D["Sheet row<br/>+ Slack/Telegram alert"]
+  S -->|invalid| X["HTTP 422"]
+`,
+      alt: "Diagram: jobs posted to the ops-job webhook run in ops-app with up to 3 logged attempts, and errors posted to the ops-error webhook are logged once. An n8n Switch then routes the outcome: successes and info or warning errors add a sheet row with no alert; dead letters and error or critical events add a sheet row and send a Slack or Telegram alert; invalid requests get HTTP 422.",
+    },
+    image: {
+      src: "/projects/n8n-ops-monitor-demo.gif",
+      alt: "Demo of the error-handling form: a job that succeeds, a job that recovers after retries, a dead-letter job that sends an alert, and an error reported by an outside system",
+      width: 880,
+      height: 495,
+    },
+    metrics: [
+      { value: "3 tries", label: "Then a dead letter and one alert" },
+      { value: "31 ms", label: "Clean job, start to finish" },
+      { value: "7/7", label: "Live n8n webhook runs passed" },
+      { value: "0", label: "Duplicate rows or alerts on replay" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-ops-monitor" },
+    ],
+    bullets: [
+      "Retries timeouts and rate limits up to three attempts with 100 ms and 250 ms backoff, and stops at once on validation errors and unknown error classes so nothing retries forever.",
+      "Writes every attempt as a PostgreSQL row, so failures and retries are queryable instead of buried in container logs.",
+      "Sends one alert per dead letter, not per retry, and appends each event to a Google Sheets outbox.",
+      "Makes event IDs idempotent: replaying the same event returns the stored result without a second sheet row or alert.",
+      "A second webhook takes errors from other systems, alerting on error and critical while only logging info and warnings.",
+      "Passed 10 unit tests, 16 HTTP tests, 7 live n8n webhook runs, and a 10-point security scan; a clean job finishes in about 31 ms.",
+    ],
+    tech: ["n8n", "Python", "PostgreSQL", "Slack", "Telegram", "Docker"],
+  },
+  {
     id: "pos-system-template",
     eyebrow: "Product · Point-of-sale template",
     title: "POS System Template",
@@ -636,51 +681,6 @@ flowchart LR
       "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
     ],
     tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
-  },
-  {
-    id: "n8n-ops-monitor",
-    eyebrow: "n8n series · Project 6 of 8",
-    title: "Error Handling and Monitoring",
-    summary:
-      "An n8n workflow that runs a job, retries only the failures worth retrying, logs every attempt to PostgreSQL, and pages Slack or Telegram once when a job finally dies. Warnings are stored and stay quiet.",
-    roles: [{ title: "Independent project", dates: "Dec 2026" }],
-    diagram: {
-      code: `
-flowchart LR
-  J(["POST /webhook/ops-job"]) --> A["ops-app runs the job<br/>up to 3 attempts, each logged"]
-  E(["POST /webhook/ops-error"]) --> L["ops-app logs the error"]
-  A --> S{"Outcome"}
-  L --> S
-  S -->|"succeeded or info/warning"| N["Sheet row, no alert"]
-  S -->|"dead letter or error/critical"| D["Sheet row<br/>+ Slack/Telegram alert"]
-  S -->|invalid| X["HTTP 422"]
-`,
-      alt: "Diagram: jobs posted to the ops-job webhook run in ops-app with up to 3 logged attempts, and errors posted to the ops-error webhook are logged once. An n8n Switch then routes the outcome: successes and info or warning errors add a sheet row with no alert; dead letters and error or critical events add a sheet row and send a Slack or Telegram alert; invalid requests get HTTP 422.",
-    },
-    image: {
-      src: "/projects/n8n-ops-monitor-demo.gif",
-      alt: "Demo of the error-handling form: a job that succeeds, a job that recovers after retries, a dead-letter job that sends an alert, and an error reported by an outside system",
-      width: 880,
-      height: 495,
-    },
-    metrics: [
-      { value: "3 tries", label: "Then a dead letter and one alert" },
-      { value: "31 ms", label: "Clean job, start to finish" },
-      { value: "7/7", label: "Live n8n webhook runs passed" },
-      { value: "0", label: "Duplicate rows or alerts on replay" },
-    ],
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-ops-monitor" },
-    ],
-    bullets: [
-      "Retries timeouts and rate limits up to three attempts with 100 ms and 250 ms backoff, and stops at once on validation errors and unknown error classes so nothing retries forever.",
-      "Writes every attempt as a PostgreSQL row, so failures and retries are queryable instead of buried in container logs.",
-      "Sends one alert per dead letter, not per retry, and appends each event to a Google Sheets outbox.",
-      "Makes event IDs idempotent: replaying the same event returns the stored result without a second sheet row or alert.",
-      "A second webhook takes errors from other systems, alerting on error and critical while only logging info and warnings.",
-      "Passed 10 unit tests, 16 HTTP tests, 7 live n8n webhook runs, and a 10-point security scan; a clean job finishes in about 31 ms.",
-    ],
-    tech: ["n8n", "Python", "PostgreSQL", "Slack", "Telegram", "Docker"],
   },
   {
     id: "n8n-research-report",
