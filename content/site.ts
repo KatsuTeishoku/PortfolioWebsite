@@ -212,6 +212,55 @@ export const featuredStudy: CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    id: "n8n-self-hosted",
+    eyebrow: "n8n series · Project 1 of 8",
+    title: "Self-hosted n8n Stack",
+    summary:
+      "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart TD
+  subgraph serve ["Request path"]
+    direction LR
+    U(["Browser or webhook"]) -->|"HTTPS :8443"| C["Caddy 2<br/>TLS + headers"]
+    C -->|proxy_net| N["n8n :5678"]
+    N -->|"db_net, internal"| P[("PostgreSQL 16")]
+  end
+  subgraph keep ["Backups"]
+    direction LR
+    B["Backup sidecar<br/>daily 02:30"] -->|"pg_dump + data archive"| K["./backups<br/>SHA-256 sums, newest 7 kept"]
+  end
+  serve -.-> keep
+`,
+      alt: "Diagram: a browser or webhook caller reaches Caddy over HTTPS on port 8443; Caddy proxies to n8n on port 5678, which stores data in PostgreSQL 16 on an internal-only network. A backup sidecar dumps PostgreSQL and archives n8n data daily at 02:30 into ./backups, with SHA-256 sums and the newest 7 sets kept.",
+    },
+    image: {
+      src: "/projects/n8n-self-hosted-demo.gif",
+      alt: "Replay of the self-hosted n8n stack's recorded test run: the architecture of Caddy, n8n, PostgreSQL 16, and a backup sidecar on two Docker networks; verify.sh ending in 44 passed, 0 failed; idle memory and HTTPS latency; a backup and a restore test with 200 of 200 tables restored; a tampered backup failing its checksum; and a deleted record coming back after a full restore",
+      width: 880,
+      height: 495,
+    },
+    metrics: [
+      { value: "44/44", label: "Verification checks passed" },
+      { value: "4", label: "Containers on 2 networks" },
+      { value: "2", label: "Host ports, both on Caddy" },
+      { value: "$0", label: "Monthly software cost" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-self-hosted" },
+    ],
+    bullets: [
+      "Runs n8n, PostgreSQL 16, Caddy 2, and a backup sidecar with Docker Compose; only Caddy is published, and the database sits on an internal-only network.",
+      "Caddy serves HTTPS with security headers and redirects HTTP, and switches to automatic Let's Encrypt certificates once a real domain is set.",
+      "Backs up the database and n8n's data daily at 02:30 Manila time, keeps the seven newest sets, and checks each one with SHA-256 sums.",
+      "Includes a non-destructive restore test that loads the latest dump into a temporary database and compares it, plus a guarded full restore.",
+      "A 44-check verification script covers health, network isolation, TLS, headers, the database, backups, and the restore test.",
+      "Generates random secrets into a git-ignored .env file and ships one-click start and stop scripts for Windows with Docker Desktop.",
+    ],
+    tech: ["n8n", "Docker", "PostgreSQL", "Caddy", "Bash"],
+  },
+  {
     id: "pos-system-template",
     eyebrow: "Product · Point-of-sale template",
     title: "POS System Template",
@@ -413,55 +462,6 @@ export const caseStudies: CaseStudy[] = [
       "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
     ],
     tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
-  },
-  {
-    id: "n8n-self-hosted",
-    eyebrow: "n8n series · Project 1 of 8",
-    title: "Self-hosted n8n Stack",
-    summary:
-      "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
-    roles: [{ title: "Independent project", dates: "Dec 2026" }],
-    diagram: {
-      code: `
-flowchart TD
-  subgraph serve ["Request path"]
-    direction LR
-    U(["Browser or webhook"]) -->|"HTTPS :8443"| C["Caddy 2<br/>TLS + headers"]
-    C -->|proxy_net| N["n8n :5678"]
-    N -->|"db_net, internal"| P[("PostgreSQL 16")]
-  end
-  subgraph keep ["Backups"]
-    direction LR
-    B["Backup sidecar<br/>daily 02:30"] -->|"pg_dump + data archive"| K["./backups<br/>SHA-256 sums, newest 7 kept"]
-  end
-  serve -.-> keep
-`,
-      alt: "Diagram: a browser or webhook caller reaches Caddy over HTTPS on port 8443; Caddy proxies to n8n on port 5678, which stores data in PostgreSQL 16 on an internal-only network. A backup sidecar dumps PostgreSQL and archives n8n data daily at 02:30 into ./backups, with SHA-256 sums and the newest 7 sets kept.",
-    },
-    image: {
-      src: "/projects/n8n-self-hosted-demo.gif",
-      alt: "Replay of the self-hosted n8n stack's recorded test run: the architecture of Caddy, n8n, PostgreSQL 16, and a backup sidecar on two Docker networks; verify.sh ending in 44 passed, 0 failed; idle memory and HTTPS latency; a backup and a restore test with 200 of 200 tables restored; a tampered backup failing its checksum; and a deleted record coming back after a full restore",
-      width: 880,
-      height: 495,
-    },
-    metrics: [
-      { value: "44/44", label: "Verification checks passed" },
-      { value: "4", label: "Containers on 2 networks" },
-      { value: "2", label: "Host ports, both on Caddy" },
-      { value: "$0", label: "Monthly software cost" },
-    ],
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-self-hosted" },
-    ],
-    bullets: [
-      "Runs n8n, PostgreSQL 16, Caddy 2, and a backup sidecar with Docker Compose; only Caddy is published, and the database sits on an internal-only network.",
-      "Caddy serves HTTPS with security headers and redirects HTTP, and switches to automatic Let's Encrypt certificates once a real domain is set.",
-      "Backs up the database and n8n's data daily at 02:30 Manila time, keeps the seven newest sets, and checks each one with SHA-256 sums.",
-      "Includes a non-destructive restore test that loads the latest dump into a temporary database and compares it, plus a guarded full restore.",
-      "A 44-check verification script covers health, network isolation, TLS, headers, the database, backups, and the restore test.",
-      "Generates random secrets into a git-ignored .env file and ships one-click start and stop scripts for Windows with Docker Desktop.",
-    ],
-    tech: ["n8n", "Docker", "PostgreSQL", "Caddy", "Bash"],
   },
   {
     id: "n8n-ai-agent-mcp",
