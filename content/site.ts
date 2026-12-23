@@ -261,6 +261,49 @@ flowchart TD
     tech: ["n8n", "Docker", "PostgreSQL", "Caddy", "Bash"],
   },
   {
+    id: "n8n-ai-agent-mcp",
+    eyebrow: "n8n series · Project 2 of 8",
+    title: "AI Agent with Tools over MCP",
+    summary:
+      "A free, self-hosted AI agent that answers questions by calling tools through a hardened Model Context Protocol (MCP) server: read-only PostgreSQL queries, allow-listed public APIs, and a task list, all on a local Ollama model and wired into n8n.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  U(["Web chat or n8n webhook"]) --> A["agent-app :8090<br/>tool loop + intent guard"]
+  A -->|"chat + tool calls"| O["Ollama<br/>qwen2.5:3b"]
+  A -->|"MCP JSON-RPC, bearer key"| M["MCP server :8091<br/>5 tools + guardrails"]
+  M -->|"least-privilege SQL"| P[("PostgreSQL 16")]
+  M -->|"allow-listed HTTPS GET"| X["Public APIs"]
+`,
+      alt: "Diagram: a web chat or n8n webhook calls agent-app on port 8090, which runs the tool loop and intent guard. agent-app gets chat and tool calls from Ollama running qwen2.5:3b, and calls the MCP server on port 8091 over JSON-RPC with a bearer key. The MCP server exposes 5 guarded tools that use least-privilege SQL on PostgreSQL 16 and allow-listed HTTPS GETs to public APIs.",
+    },
+    image: {
+      src: "/projects/n8n-ai-agent-mcp-demo.gif",
+      alt: "Demo of the AI agent's web chat: the question \u201cShow me the blocked tasks for the IoT Energy Monitor project\u201d is sent, the local model thinks, and the agent answers with the one blocked task it found through the list_tasks tool",
+      width: 960,
+      height: 540,
+    },
+    metrics: [
+      { value: "90.7%", label: "Benchmark runs passed" },
+      { value: "97.6%", label: "Right tool chosen" },
+      { value: "30/30", label: "SQL and SSRF attacks blocked" },
+      { value: "4.1 ms", label: "Database tool round trip" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-ai-agent-mcp" },
+    ],
+    bullets: [
+      "Built a FastAPI agent with a web chat UI that runs a tool loop on a CPU-only local model (qwen2.5:3b on Ollama), with an optional free Gemini tier.",
+      "Wrote an MCP server with five tools: read-only SQL, HTTPS calls to public APIs, and creating, listing, and updating tasks.",
+      "Locked each tool down: single-statement read-only SQL with a 3 s timeout under least-privilege database roles, and an API host allow-list that blocks private and loopback addresses.",
+      "Rejected all 30 attack probes (16 SQL injection, 14 SSRF), and the agent itself can reach the database only through MCP.",
+      "Passed 90.7% of 54 benchmark runs with 97.6% tool-selection accuracy; direct database tool calls take about 4 ms, and the model is 97% of the answer time.",
+      "A 9-node n8n workflow routes each answer by the tools it used and passed 5 of 5 live webhook runs; a 55-check verification script passes in Bash and PowerShell.",
+    ],
+    tech: ["n8n", "Python", "FastAPI", "MCP", "Ollama", "PostgreSQL", "Docker"],
+  },
+  {
     id: "pos-system-template",
     eyebrow: "Product · Point-of-sale template",
     title: "POS System Template",
@@ -462,49 +505,6 @@ flowchart TD
       "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
     ],
     tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
-  },
-  {
-    id: "n8n-ai-agent-mcp",
-    eyebrow: "n8n series · Project 2 of 8",
-    title: "AI Agent with Tools over MCP",
-    summary:
-      "A free, self-hosted AI agent that answers questions by calling tools through a hardened Model Context Protocol (MCP) server: read-only PostgreSQL queries, allow-listed public APIs, and a task list, all on a local Ollama model and wired into n8n.",
-    roles: [{ title: "Independent project", dates: "Dec 2026" }],
-    diagram: {
-      code: `
-flowchart LR
-  U(["Web chat or n8n webhook"]) --> A["agent-app :8090<br/>tool loop + intent guard"]
-  A -->|"chat + tool calls"| O["Ollama<br/>qwen2.5:3b"]
-  A -->|"MCP JSON-RPC, bearer key"| M["MCP server :8091<br/>5 tools + guardrails"]
-  M -->|"least-privilege SQL"| P[("PostgreSQL 16")]
-  M -->|"allow-listed HTTPS GET"| X["Public APIs"]
-`,
-      alt: "Diagram: a web chat or n8n webhook calls agent-app on port 8090, which runs the tool loop and intent guard. agent-app gets chat and tool calls from Ollama running qwen2.5:3b, and calls the MCP server on port 8091 over JSON-RPC with a bearer key. The MCP server exposes 5 guarded tools that use least-privilege SQL on PostgreSQL 16 and allow-listed HTTPS GETs to public APIs.",
-    },
-    image: {
-      src: "/projects/n8n-ai-agent-mcp-demo.gif",
-      alt: "Demo of the AI agent's web chat: the question \u201cShow me the blocked tasks for the IoT Energy Monitor project\u201d is sent, the local model thinks, and the agent answers with the one blocked task it found through the list_tasks tool",
-      width: 960,
-      height: 540,
-    },
-    metrics: [
-      { value: "90.7%", label: "Benchmark runs passed" },
-      { value: "97.6%", label: "Right tool chosen" },
-      { value: "30/30", label: "SQL and SSRF attacks blocked" },
-      { value: "4.1 ms", label: "Database tool round trip" },
-    ],
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-ai-agent-mcp" },
-    ],
-    bullets: [
-      "Built a FastAPI agent with a web chat UI that runs a tool loop on a CPU-only local model (qwen2.5:3b on Ollama), with an optional free Gemini tier.",
-      "Wrote an MCP server with five tools: read-only SQL, HTTPS calls to public APIs, and creating, listing, and updating tasks.",
-      "Locked each tool down: single-statement read-only SQL with a 3 s timeout under least-privilege database roles, and an API host allow-list that blocks private and loopback addresses.",
-      "Rejected all 30 attack probes (16 SQL injection, 14 SSRF), and the agent itself can reach the database only through MCP.",
-      "Passed 90.7% of 54 benchmark runs with 97.6% tool-selection accuracy; direct database tool calls take about 4 ms, and the model is 97% of the answer time.",
-      "A 9-node n8n workflow routes each answer by the tools it used and passed 5 of 5 live webhook runs; a 55-check verification script passes in Bash and PowerShell.",
-    ],
-    tech: ["n8n", "Python", "FastAPI", "MCP", "Ollama", "PostgreSQL", "Docker"],
   },
   {
     id: "n8n-rag-chatbot",
