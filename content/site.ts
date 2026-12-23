@@ -348,6 +348,49 @@ flowchart LR
     tech: ["n8n", "Python", "FastAPI", "Qdrant", "Ollama", "Docker"],
   },
   {
+    id: "n8n-nodes-doc-grounding",
+    eyebrow: "n8n series · Project 4 of 8",
+    title: "Doc Grounding Custom n8n Node",
+    summary:
+      "A custom n8n node I wrote in TypeScript that chunks documents, ranks passages with BM25, builds a citation-required prompt, and checks that every [n] marker in an answer points at a real passage. No database or API key needed.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  W(["Webhook"]) --> C["Chunk"]
+  C --> R["Retrieve<br/>BM25"]
+  R --> G["Ground"]
+  G --> K["Check<br/>Citations"]
+  K --> O(["Respond"])
+`,
+      alt: "Diagram: a webhook passes text and a question through the four operations of the custom Doc Grounding node: Chunk, section-aware; Retrieve, BM25 ranking; Ground, a numbered prompt; and Check Citations, which drops invalid markers. The workflow then responds with the answer and a grounded flag.",
+    },
+    image: {
+      src: "/projects/n8n-doc-grounding-demo.gif",
+      alt: "Slides from the Doc Grounding node demo: the six-node webhook workflow from Chunk to Check Citations, a live grounded answer in 204.9 ms citing the Paid Time Off section, the ranker's 8 of 8 keyword hits and 1 of 2 paraphrase hits, and the 31 unit tests and Windows scripts that ship with the repo",
+      width: 800,
+      height: 450,
+    },
+    metrics: [
+      { value: "31/31", label: "Unit tests passed" },
+      { value: "8/8", label: "Keyword questions ranked first" },
+      { value: "0.1 ms", label: "Chunk or retrieve, mean" },
+      { value: "205 ms", label: "Live grounded webhook answer" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-nodes-doc-grounding" },
+    ],
+    bullets: [
+      "One node with four operations: Chunk, Retrieve, Ground, and Check Citations, each with its own inputs and outputs on the n8n canvas.",
+      "Chunks by heading and copies overlap only within the same section, so a short section never absorbs its neighbour's text.",
+      "Check Citations strips markers that point past the retrieved passages and treats the exact refusal sentence as a refusal, not a grounded answer.",
+      "Passed 31 unit tests and found the right passage first on 8 of 8 keyword questions, with chunking and retrieval each taking about 0.1 ms.",
+      "Documented the honest miss: a question that said \u201cvacation\u201d failed against a policy that says \u201cPTO\u201d, which is why embeddings still matter for meaning.",
+      "Installs into the self-hosted n8n from Project 1 with PowerShell scripts, can be used as an AI Agent tool, and passed a 15-check live verification.",
+    ],
+    tech: ["n8n", "TypeScript", "Node.js", "BM25", "PowerShell"],
+  },
+  {
     id: "pos-system-template",
     eyebrow: "Product · Point-of-sale template",
     title: "POS System Template",
@@ -549,49 +592,6 @@ flowchart LR
       "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
     ],
     tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
-  },
-  {
-    id: "n8n-nodes-doc-grounding",
-    eyebrow: "n8n series · Project 4 of 8",
-    title: "Doc Grounding Custom n8n Node",
-    summary:
-      "A custom n8n node I wrote in TypeScript that chunks documents, ranks passages with BM25, builds a citation-required prompt, and checks that every [n] marker in an answer points at a real passage. No database or API key needed.",
-    roles: [{ title: "Independent project", dates: "Dec 2026" }],
-    diagram: {
-      code: `
-flowchart LR
-  W(["Webhook"]) --> C["Chunk"]
-  C --> R["Retrieve<br/>BM25"]
-  R --> G["Ground"]
-  G --> K["Check<br/>Citations"]
-  K --> O(["Respond"])
-`,
-      alt: "Diagram: a webhook passes text and a question through the four operations of the custom Doc Grounding node: Chunk, section-aware; Retrieve, BM25 ranking; Ground, a numbered prompt; and Check Citations, which drops invalid markers. The workflow then responds with the answer and a grounded flag.",
-    },
-    image: {
-      src: "/projects/n8n-doc-grounding-demo.gif",
-      alt: "Slides from the Doc Grounding node demo: the six-node webhook workflow from Chunk to Check Citations, a live grounded answer in 204.9 ms citing the Paid Time Off section, the ranker's 8 of 8 keyword hits and 1 of 2 paraphrase hits, and the 31 unit tests and Windows scripts that ship with the repo",
-      width: 800,
-      height: 450,
-    },
-    metrics: [
-      { value: "31/31", label: "Unit tests passed" },
-      { value: "8/8", label: "Keyword questions ranked first" },
-      { value: "0.1 ms", label: "Chunk or retrieve, mean" },
-      { value: "205 ms", label: "Live grounded webhook answer" },
-    ],
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-nodes-doc-grounding" },
-    ],
-    bullets: [
-      "One node with four operations: Chunk, Retrieve, Ground, and Check Citations, each with its own inputs and outputs on the n8n canvas.",
-      "Chunks by heading and copies overlap only within the same section, so a short section never absorbs its neighbour's text.",
-      "Check Citations strips markers that point past the retrieved passages and treats the exact refusal sentence as a refusal, not a grounded answer.",
-      "Passed 31 unit tests and found the right passage first on 8 of 8 keyword questions, with chunking and retrieval each taking about 0.1 ms.",
-      "Documented the honest miss: a question that said \u201cvacation\u201d failed against a policy that says \u201cPTO\u201d, which is why embeddings still matter for meaning.",
-      "Installs into the self-hosted n8n from Project 1 with PowerShell scripts, can be used as an AI Agent tool, and passed a 15-check live verification.",
-    ],
-    tech: ["n8n", "TypeScript", "Node.js", "BM25", "PowerShell"],
   },
   {
     id: "n8n-lead-qualifier",
