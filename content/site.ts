@@ -391,6 +391,50 @@ flowchart LR
     tech: ["n8n", "TypeScript", "Node.js", "BM25", "PowerShell"],
   },
   {
+    id: "n8n-lead-qualifier",
+    eyebrow: "n8n series · Project 5 of 8",
+    title: "AI Lead Qualifier and CRM Router",
+    summary:
+      "An n8n workflow that takes a new lead from a form, scores it with a published rubric and a local model, and routes it: hot and warm leads go to HubSpot and Slack, cold leads are filed quietly.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  F(["Form or webhook"]) --> Q["lead-app /api/qualify<br/>rubric, then Ollama"]
+  Q --> T{"Tier"}
+  T -->|"hot 75+"| H["HubSpot opportunity<br/>+ Slack alert"]
+  T -->|"warm 45–74"| M["HubSpot lead<br/>+ Slack note"]
+  T -->|"cold ≤ 44"| C["HubSpot subscriber<br/>no Slack"]
+  T -->|invalid| I["HTTP 422<br/>no CRM write"]
+`,
+      alt: "Diagram: a form or webhook sends a lead to lead-app, which scores it with a rubric and then Ollama. An n8n Switch routes by tier: hot leads, 75 and up, become HubSpot opportunities with a Slack alert; warm leads, 45 to 74, become HubSpot leads with a Slack note; cold leads, 44 and below, become subscribers with no Slack message; invalid input gets HTTP 422 and nothing is written to the CRM.",
+    },
+    image: {
+      src: "/projects/n8n-lead-qualifier-demo.gif",
+      alt: "Demo of the lead qualifier form: submitting leads that come back scored and routed as hot, warm, and cold, and a spam lead capped at 39",
+      width: 880,
+      height: 495,
+    },
+    metrics: [
+      { value: "25/25", label: "Rubric tests passed" },
+      { value: "113 ms", label: "Rubric routing, mean" },
+      { value: "639 ms", label: "Hot lead through n8n" },
+      { value: "\u00b115", label: "Points the model may move a score" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-lead-qualifier" },
+    ],
+    bullets: [
+      "Scores each lead out of 100 on authority, budget, timeline, need, and company, then splits them into hot (75+), warm (45\u201374), and cold.",
+      "Lets the local model (qwen2.5:3b) adjust a score only within 15 points of the rubric, so it can't turn a lead into a hot one on its own.",
+      "Caps spam such as backlink and casino offers at 39 and keeps disposable email domains from ever reaching hot.",
+      "Upserts contacts in HubSpot so a repeat submission updates the same contact, and posts hot and warm leads to Slack while cold leads stay silent.",
+      "Locked the rubric to 18 labelled leads (25 of 25 HTTP tests pass); routing averages 113 ms, and a hot lead clears n8n in 639 ms.",
+      "Runs at $0 on the Free HubSpot and Slack tiers, and stores the same payloads locally when no tokens are set, so it can be tested without accounts.",
+    ],
+    tech: ["n8n", "Python", "Ollama", "HubSpot", "Slack", "Docker"],
+  },
+  {
     id: "pos-system-template",
     eyebrow: "Product · Point-of-sale template",
     title: "POS System Template",
@@ -592,50 +636,6 @@ flowchart LR
       "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
     ],
     tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
-  },
-  {
-    id: "n8n-lead-qualifier",
-    eyebrow: "n8n series · Project 5 of 8",
-    title: "AI Lead Qualifier and CRM Router",
-    summary:
-      "An n8n workflow that takes a new lead from a form, scores it with a published rubric and a local model, and routes it: hot and warm leads go to HubSpot and Slack, cold leads are filed quietly.",
-    roles: [{ title: "Independent project", dates: "Dec 2026" }],
-    diagram: {
-      code: `
-flowchart LR
-  F(["Form or webhook"]) --> Q["lead-app /api/qualify<br/>rubric, then Ollama"]
-  Q --> T{"Tier"}
-  T -->|"hot 75+"| H["HubSpot opportunity<br/>+ Slack alert"]
-  T -->|"warm 45–74"| M["HubSpot lead<br/>+ Slack note"]
-  T -->|"cold ≤ 44"| C["HubSpot subscriber<br/>no Slack"]
-  T -->|invalid| I["HTTP 422<br/>no CRM write"]
-`,
-      alt: "Diagram: a form or webhook sends a lead to lead-app, which scores it with a rubric and then Ollama. An n8n Switch routes by tier: hot leads, 75 and up, become HubSpot opportunities with a Slack alert; warm leads, 45 to 74, become HubSpot leads with a Slack note; cold leads, 44 and below, become subscribers with no Slack message; invalid input gets HTTP 422 and nothing is written to the CRM.",
-    },
-    image: {
-      src: "/projects/n8n-lead-qualifier-demo.gif",
-      alt: "Demo of the lead qualifier form: submitting leads that come back scored and routed as hot, warm, and cold, and a spam lead capped at 39",
-      width: 880,
-      height: 495,
-    },
-    metrics: [
-      { value: "25/25", label: "Rubric tests passed" },
-      { value: "113 ms", label: "Rubric routing, mean" },
-      { value: "639 ms", label: "Hot lead through n8n" },
-      { value: "\u00b115", label: "Points the model may move a score" },
-    ],
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-lead-qualifier" },
-    ],
-    bullets: [
-      "Scores each lead out of 100 on authority, budget, timeline, need, and company, then splits them into hot (75+), warm (45\u201374), and cold.",
-      "Lets the local model (qwen2.5:3b) adjust a score only within 15 points of the rubric, so it can't turn a lead into a hot one on its own.",
-      "Caps spam such as backlink and casino offers at 39 and keeps disposable email domains from ever reaching hot.",
-      "Upserts contacts in HubSpot so a repeat submission updates the same contact, and posts hot and warm leads to Slack while cold leads stay silent.",
-      "Locked the rubric to 18 labelled leads (25 of 25 HTTP tests pass); routing averages 113 ms, and a hot lead clears n8n in 639 ms.",
-      "Runs at $0 on the Free HubSpot and Slack tiers, and stores the same payloads locally when no tokens are set, so it can be tested without accounts.",
-    ],
-    tech: ["n8n", "Python", "Ollama", "HubSpot", "Slack", "Docker"],
   },
   {
     id: "n8n-ops-monitor",
