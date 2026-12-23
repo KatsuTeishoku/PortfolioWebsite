@@ -304,6 +304,50 @@ flowchart LR
     tech: ["n8n", "Python", "FastAPI", "MCP", "Ollama", "PostgreSQL", "Docker"],
   },
   {
+    id: "n8n-rag-chatbot",
+    eyebrow: "n8n series · Project 3 of 8",
+    title: "RAG Knowledge-Base Chatbot",
+    summary:
+      "A free, self-hosted chatbot that answers from your own documents. Every answer cites its sources as clickable badges, and questions the documents can't answer are refused instead of made up.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  D(["Docs via /rag-ingest<br/>deduped, chunked"]) --> Q[("Qdrant<br/>embeddings + BM25")]
+  U(["Question via /rag-chat"]) --> Q
+  Q --> G{"Score ≥ 0.55?"}
+  G -->|yes| L["qwen2.5:3b answers<br/>from numbered context"]
+  L --> A(["Answer with<br/>checked citations"])
+  G -->|no| R(["Refusal,<br/>LLM not called"])
+`,
+      alt: "Diagram: documents sent to the rag-ingest webhook are deduplicated, chunked, and embedded into Qdrant. A question sent to the rag-chat webhook is embedded with nomic-embed-text and searched in Qdrant with a BM25 hybrid. If the best score is at least 0.55, qwen2.5:3b answers from numbered context and a citation check returns the answer with clickable citations; otherwise the bot refuses without calling the model.",
+    },
+    image: {
+      src: "/projects/n8n-rag-chatbot-demo.gif",
+      alt: "Demo of the RAG chatbot: uploading a document, asking a question, getting an answer with clickable numbered citations, and a question outside the documents being refused",
+      width: 880,
+      height: 495,
+    },
+    metrics: [
+      { value: "100%", label: "Fact and citation accuracy" },
+      { value: "100%", label: "Out-of-scope questions refused" },
+      { value: "3.7 ms", label: "Vector search, mean" },
+      { value: "2.3 s", label: "Answer on CPU, mean" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-rag-chatbot" },
+    ],
+    bullets: [
+      "Ingests Markdown, text, and PDF files with heading-aware chunking, and skips or updates re-uploads by their SHA-256 hash.",
+      "Stores embeddings (nomic-embed-text on Ollama) in Qdrant and retrieves by meaning or by a 70/30 hybrid with BM25 keyword scores.",
+      "Hybrid retrieval raised exact-identifier Hit@1 from 0.625 to 0.875.",
+      "Answers with qwen2.5:3b, then checks every citation in code; below the similarity threshold it refuses without calling the model at all.",
+      "Scored 100% on fact accuracy, citation validity, and out-of-scope refusal across 15 test questions, with a 3.7 ms vector search and a 2.3 s mean answer on CPU.",
+      "Two n8n workflows handle chat and ingestion over webhooks; the app is a read-only, non-root container with an upload allow-list and size limits.",
+    ],
+    tech: ["n8n", "Python", "FastAPI", "Qdrant", "Ollama", "Docker"],
+  },
+  {
     id: "pos-system-template",
     eyebrow: "Product · Point-of-sale template",
     title: "POS System Template",
@@ -505,50 +549,6 @@ flowchart LR
       "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
     ],
     tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
-  },
-  {
-    id: "n8n-rag-chatbot",
-    eyebrow: "n8n series · Project 3 of 8",
-    title: "RAG Knowledge-Base Chatbot",
-    summary:
-      "A free, self-hosted chatbot that answers from your own documents. Every answer cites its sources as clickable badges, and questions the documents can't answer are refused instead of made up.",
-    roles: [{ title: "Independent project", dates: "Dec 2026" }],
-    diagram: {
-      code: `
-flowchart LR
-  D(["Docs via /rag-ingest<br/>deduped, chunked"]) --> Q[("Qdrant<br/>embeddings + BM25")]
-  U(["Question via /rag-chat"]) --> Q
-  Q --> G{"Score ≥ 0.55?"}
-  G -->|yes| L["qwen2.5:3b answers<br/>from numbered context"]
-  L --> A(["Answer with<br/>checked citations"])
-  G -->|no| R(["Refusal,<br/>LLM not called"])
-`,
-      alt: "Diagram: documents sent to the rag-ingest webhook are deduplicated, chunked, and embedded into Qdrant. A question sent to the rag-chat webhook is embedded with nomic-embed-text and searched in Qdrant with a BM25 hybrid. If the best score is at least 0.55, qwen2.5:3b answers from numbered context and a citation check returns the answer with clickable citations; otherwise the bot refuses without calling the model.",
-    },
-    image: {
-      src: "/projects/n8n-rag-chatbot-demo.gif",
-      alt: "Demo of the RAG chatbot: uploading a document, asking a question, getting an answer with clickable numbered citations, and a question outside the documents being refused",
-      width: 880,
-      height: 495,
-    },
-    metrics: [
-      { value: "100%", label: "Fact and citation accuracy" },
-      { value: "100%", label: "Out-of-scope questions refused" },
-      { value: "3.7 ms", label: "Vector search, mean" },
-      { value: "2.3 s", label: "Answer on CPU, mean" },
-    ],
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-rag-chatbot" },
-    ],
-    bullets: [
-      "Ingests Markdown, text, and PDF files with heading-aware chunking, and skips or updates re-uploads by their SHA-256 hash.",
-      "Stores embeddings (nomic-embed-text on Ollama) in Qdrant and retrieves by meaning or by a 70/30 hybrid with BM25 keyword scores.",
-      "Hybrid retrieval raised exact-identifier Hit@1 from 0.625 to 0.875.",
-      "Answers with qwen2.5:3b, then checks every citation in code; below the similarity threshold it refuses without calling the model at all.",
-      "Scored 100% on fact accuracy, citation validity, and out-of-scope refusal across 15 test questions, with a 3.7 ms vector search and a 2.3 s mean answer on CPU.",
-      "Two n8n workflows handle chat and ingestion over webhooks; the app is a read-only, non-root container with an upload allow-list and size limits.",
-    ],
-    tech: ["n8n", "Python", "FastAPI", "Qdrant", "Ollama", "Docker"],
   },
   {
     id: "n8n-nodes-doc-grounding",
