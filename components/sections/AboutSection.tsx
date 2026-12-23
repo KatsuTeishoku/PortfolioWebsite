@@ -16,7 +16,6 @@ export function AboutSection() {
       <Reveal>
         <SectionHeader
           id="about"
-          index="03 · About"
           title="About me"
           description="Education, research, recognition, and the tools I use every day."
         />
@@ -185,7 +184,7 @@ export function AboutSection() {
 
       <Reveal className="mx-auto mt-24 max-w-5xl 2xl:max-w-6xl">
         <div className="contact-panel relative overflow-hidden rounded-3xl border border-hairline bg-gradient-to-br from-accent/20 via-card/70 to-card/40 px-6 py-14 text-center sm:px-12">
-          <p className="font-display text-xs font-medium tracking-[0.28em] text-accent uppercase sm:text-sm">
+          <p className="text-sm font-medium text-accent">
             Contact
           </p>
           <h3 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">

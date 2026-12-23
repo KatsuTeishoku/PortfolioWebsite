@@ -13,7 +13,7 @@ export const site = {
   title:
     "Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems",
   email: "jhayceeworkfiles@gmail.com",
-  lastUpdated: "December 21, 2026",
+  lastUpdated: "December 24, 2026",
   location: "Liloan, Cebu, Philippines",
   institution: "University of San Carlos",
   url: "https://portfolio-website-zeta-six-27.vercel.app",
@@ -213,7 +213,7 @@ export const featuredStudy: CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     id: "n8n-self-hosted",
-    eyebrow: "n8n series · Project 1 of 8",
+    eyebrow: "Project 1 of 8",
     title: "Self-hosted n8n Stack",
     summary:
       "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
@@ -262,7 +262,7 @@ flowchart TD
   },
   {
     id: "n8n-ai-agent-mcp",
-    eyebrow: "n8n series · Project 2 of 8",
+    eyebrow: "Project 2 of 8",
     title: "AI Agent with Tools over MCP",
     summary:
       "A free, self-hosted AI agent that answers questions by calling tools through a hardened Model Context Protocol (MCP) server: read-only PostgreSQL queries, allow-listed public APIs, and a task list, all on a local Ollama model and wired into n8n.",
@@ -305,7 +305,7 @@ flowchart LR
   },
   {
     id: "n8n-rag-chatbot",
-    eyebrow: "n8n series · Project 3 of 8",
+    eyebrow: "Project 3 of 8",
     title: "RAG Knowledge-Base Chatbot",
     summary:
       "A free, self-hosted chatbot that answers from your own documents. Every answer cites its sources as clickable badges, and questions the documents can't answer are refused instead of made up.",
@@ -349,7 +349,7 @@ flowchart LR
   },
   {
     id: "n8n-nodes-doc-grounding",
-    eyebrow: "n8n series · Project 4 of 8",
+    eyebrow: "Project 4 of 8",
     title: "Doc Grounding Custom n8n Node",
     summary:
       "A custom n8n node I wrote in TypeScript that chunks documents, ranks passages with BM25, builds a citation-required prompt, and checks that every [n] marker in an answer points at a real passage. No database or API key needed.",
@@ -392,7 +392,7 @@ flowchart LR
   },
   {
     id: "n8n-lead-qualifier",
-    eyebrow: "n8n series · Project 5 of 8",
+    eyebrow: "Project 5 of 8",
     title: "AI Lead Qualifier and CRM Router",
     summary:
       "An n8n workflow that takes a new lead from a form, scores it with a published rubric and a local model, and routes it: hot and warm leads go to HubSpot and Slack, cold leads are filed quietly.",
@@ -436,7 +436,7 @@ flowchart LR
   },
   {
     id: "n8n-ops-monitor",
-    eyebrow: "n8n series · Project 6 of 8",
+    eyebrow: "Project 6 of 8",
     title: "Error Handling and Monitoring",
     summary:
       "An n8n workflow that runs a job, retries only the failures worth retrying, logs every attempt to PostgreSQL, and pages Slack or Telegram once when a job finally dies. Warnings are stored and stay quiet.",
@@ -481,7 +481,7 @@ flowchart LR
   },
   {
     id: "n8n-research-report",
-    eyebrow: "n8n series · Project 7 of 8",
+    eyebrow: "Project 7 of 8",
     title: "Multi-agent Research Report",
     summary:
       "An n8n workflow where four AI agents answer a research question together: a planner, a researcher, a critic, and a writer, all on a local model, returning a cited JSON report built from Wikipedia sources.",
@@ -535,7 +535,7 @@ flowchart TD
   },
   {
     id: "n8n-invoice-extraction",
-    eyebrow: "n8n series · Project 8 of 8",
+    eyebrow: "Project 8 of 8",
     title: "Invoice and Receipt Extraction",
     summary:
       "A local accounts-payable staging workflow: drop an invoice or receipt into a folder and n8n reads it with OCR and a local model, checks the numbers, and sorts it into an Excel workbook and an ERP import file for review.",

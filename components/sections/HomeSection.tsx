@@ -40,7 +40,6 @@ export function HomeSection() {
         <div className="mt-9 flex flex-wrap lg:mt-7 items-center gap-3">
           <a href="#work" className={buttonPrimary}>
             View my work
-            <span aria-hidden>→</span>
           </a>
           <ResumeLink className={buttonSecondary} />
           <GitHubLink className={buttonSecondary} />

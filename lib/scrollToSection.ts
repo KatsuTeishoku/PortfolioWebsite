@@ -3,10 +3,10 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Desktop has no top bar; mobile header is h-14 (56px). */
+/** Space above a section title. Desktop has no top bar; mobile header is h-14 (56px). */
 export function sectionScrollOffset(): number {
   if (typeof window === "undefined") return 0;
-  return window.matchMedia("(min-width: 1024px)").matches ? 8 : 56;
+  return window.matchMedia("(min-width: 1024px)").matches ? 44 : 80;
 }
 
 export function scrollToSection(id: string): void {

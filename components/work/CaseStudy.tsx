@@ -2,10 +2,9 @@ import { SkillChip } from "@/components/SkillChip";
 import { buttonPrimary } from "@/lib/ui";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
 import { ExpandableCard } from "@/components/work/ExpandableCard";
-import { MermaidDiagram } from "@/components/work/MermaidDiagram";
 import { ModelMedia } from "@/components/work/ModelMedia";
 import { SourceLink } from "@/components/work/SourceLink";
-import type { CaseStudy as CaseStudyData } from "@/content/site";
+import type { CaseStudy as CaseStudyData, Metric } from "@/content/site";
 
 export function RoleList({ roles }: { roles: CaseStudyData["roles"] }) {
   return (
@@ -53,6 +52,24 @@ export function BulletList({ bullets }: { bullets: string[] }) {
   );
 }
 
+export function MetricList({ metrics }: { metrics: Metric[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-2.5" aria-label="Specifications">
+      {metrics.map((metric) => (
+        <li
+          key={metric.label}
+          className="rounded-xl border border-hairline bg-background/40 px-3.5 py-3"
+        >
+          <p className="font-display text-sm font-semibold tracking-tight whitespace-nowrap text-accent sm:text-lg">
+            {metric.value}
+          </p>
+          <p className="mt-0.5 text-xs leading-snug text-muted">{metric.label}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function CaseStudy({ study }: { study: CaseStudyData }) {
   if (study.image || study.model) return <MediaCaseStudy study={study} />;
 
@@ -61,17 +78,21 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
       summary={
         <>
           {study.eyebrow ? (
-            <p className="mb-2 font-display text-xs font-medium tracking-[0.24em] text-accent uppercase">
+            <p className="mb-2 text-sm font-medium text-accent">
               {study.eyebrow}
             </p>
           ) : null}
-          <h3 className="font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
+          <h4 className="font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
             {study.title}
-          </h3>
+          </h4>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
             {study.summary}
           </p>
-          <div className="mt-5 border-t border-hairline pt-4">
+        </>
+      }
+      body={
+        <>
+          <div className="border-t border-hairline pt-4">
             <RoleList roles={study.roles} />
           </div>
           <div className="mt-5">
@@ -103,7 +124,7 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
 function MediaCaseStudy({ study }: { study: CaseStudyData }) {
   const { image, model } = study;
   return (
-    <article className="content-card row-span-2 overflow-hidden rounded-2xl border border-hairline transition duration-300 hover:border-accent/60">
+    <article className="content-card overflow-hidden rounded-2xl border border-hairline transition duration-300 hover:border-accent/60">
       <div className="grid lg:grid-cols-[1fr_1.1fr]">
         <div className="flex items-center p-4 sm:p-6 lg:pr-0">
           {model ? (
@@ -126,36 +147,21 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
 
         <div className="flex flex-col p-6 sm:p-7">
           {study.eyebrow ? (
-            <p className="font-display text-xs font-medium tracking-[0.24em] text-accent uppercase">
+            <p className="text-sm font-medium text-accent">
               {study.eyebrow}
             </p>
           ) : null}
-          <h3 className="mt-2 font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
+          <h4 className="mt-2 font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
             {study.title}
-          </h3>
+          </h4>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
             {study.summary}
           </p>
 
           {study.metrics ? (
-            <ul
-              className="mt-5 grid grid-cols-2 gap-2.5"
-              aria-label="Specifications"
-            >
-              {study.metrics.map((metric) => (
-                <li
-                  key={metric.label}
-                  className="rounded-xl border border-hairline bg-background/40 px-3.5 py-3"
-                >
-                  <p className="font-display text-sm font-semibold tracking-tight whitespace-nowrap text-accent sm:text-lg">
-                    {metric.value}
-                  </p>
-                  <p className="mt-0.5 text-xs leading-snug text-muted">
-                    {metric.label}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-5">
+              <MetricList metrics={study.metrics} />
+            </div>
           ) : null}
 
           <div className="mt-5 border-t border-hairline pt-4">
@@ -186,12 +192,6 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
           ) : null}
         </div>
       </div>
-
-      {study.diagram ? (
-        <div className="px-4 pb-2 sm:px-6">
-          <MermaidDiagram id={study.id} diagram={study.diagram} />
-        </div>
-      ) : null}
 
       <div className="border-t border-hairline px-6 pb-6 sm:px-7 sm:pb-7">
         <div className="pt-5">

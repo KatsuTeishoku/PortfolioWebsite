@@ -189,10 +189,6 @@ html.light .split-card {
   box-shadow: var(--panel-shadow);
 }
 
-html.light .split-card:hover {
-  translate: 0 -1px;
-}
-
 html.light #home :is(p.rounded-full, [aria-label="Highlights"] li) {
   background: var(--card);
   box-shadow: 0 1px 2px #19263b08;
@@ -296,7 +292,7 @@ html.light {
     cursor: not-allowed;
   }
 
-  & :is(a, button, input, textarea, .mermaid-diagram [tabindex]):focus-visible {
+  & :is(a, button, input, textarea):focus-visible {
     outline: 2px solid var(--bronze-ink);
     outline-offset: 3px;
     box-shadow: 0 0 0 3px white;
@@ -400,6 +396,12 @@ html.dark .split-card:hover > .content-card {
 }
 
 /* Build-time Mermaid SVGs read these, so they follow the theme toggle without re-rendering. */
+/* The page behind an open diagram viewer should not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 .mermaid-diagram {
   --mermaid-background: var(--background);
   --mermaid-mainBkg: var(--card);

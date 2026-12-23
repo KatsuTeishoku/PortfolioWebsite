@@ -26,7 +26,7 @@ export function FeaturedProject({ study }: { study: CaseStudy }) {
 
         <div className="flex flex-col p-6 sm:p-8 lg:p-10">
           {study.eyebrow ? (
-            <p className="font-display text-xs font-medium tracking-[0.24em] text-accent uppercase">
+            <p className="text-sm font-medium text-accent">
               {study.eyebrow}
             </p>
           ) : null}

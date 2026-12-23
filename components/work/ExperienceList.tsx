@@ -14,18 +14,19 @@ export function ExperienceList() {
                 current ? "bg-accent ring-4 ring-accent/20" : "bg-muted"
               }`}
             />
-            <Reveal>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Reveal className="lg:grid lg:grid-cols-[11rem_1fr] lg:gap-6">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 self-start lg:flex-col lg:items-start lg:gap-y-2 lg:pt-0.5">
                 <p className="text-sm font-medium tracking-wide text-muted tabular-nums">
                   {item.dates}
                 </p>
                 {current ? (
-                  <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[0.7rem] font-semibold tracking-wide text-accent uppercase">
+                  <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
                     Current
                   </span>
                 ) : null}
               </div>
-              <p className="mt-1.5 font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+              <div className="mt-1.5 max-w-3xl lg:mt-0">
+              <p className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                 {item.title}
               </p>
               {item.org ? <p className="mt-0.5 text-base text-accent">{item.org}</p> : null}
@@ -38,6 +39,7 @@ export function ExperienceList() {
               ) : item.detail ? (
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.detail}</p>
               ) : null}
+              </div>
             </Reveal>
           </li>
         );
