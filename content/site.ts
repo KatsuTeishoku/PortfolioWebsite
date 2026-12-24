@@ -166,7 +166,7 @@ export const featuredStudy: CaseStudy = {
     {
       label: "Oscilloscope demo",
       href: "/demo/Oscilloscope.html",
-      preview: "/demo/Osciolloscope_Demo.gif",
+      preview: "/demo/Osciolloscope_Demo.gif?v=2",
     },
     {
       label: "Function generator demo",

@@ -1,11 +1,13 @@
 (function () {
   "use strict";
 
+  // A page may set LABSOFT_VIEWPORT_SCALE_CONFIG ({ boost, min, max }) before this script.
+  const cfg = window.LABSOFT_VIEWPORT_SCALE_CONFIG || {};
   const REF_W = 1920;
   const REF_H = 1080;
-  const BASE = 1.1;
-  const MIN = 0.72;
-  const MAX = 1.35;
+  const BASE = cfg.boost || 1.1;
+  const MIN = cfg.min || 0.72;
+  const MAX = cfg.max || 1.35;
 
   function readUiScale() {
     const w = window.innerWidth || REF_W;

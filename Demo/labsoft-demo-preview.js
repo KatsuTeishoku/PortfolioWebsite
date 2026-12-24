@@ -38,7 +38,7 @@
   }
 
   function acquisition() {
-    const count = Math.max(16, Math.min(2000, window.LABSOFT_SAMPLE_COUNT || 2000));
+    const count = Math.max(16, Math.min(16383, window.LABSOFT_SAMPLE_COUNT || 2000));
     const rate = window.LABSOFT_SAMPLE_RATE > 0 ? window.LABSOFT_SAMPLE_RATE : 0;
     return { count: count, rate: rate };
   }
@@ -55,7 +55,7 @@
 
   function ensurePacket(count) {
     const bytes = 16 + count * 4;
-    if (!packetBuffer || packetBuffer.byteLength < bytes) {
+    if (!packetBuffer || packetBuffer.byteLength !== bytes) {
       packetBuffer = new ArrayBuffer(bytes);
       packetView = new DataView(packetBuffer);
     }
@@ -120,14 +120,10 @@
   }
 
   window.LABSOFT_DEMO_PREVIEW = true;
+  // Oscilloscope.js calls this when the Samples or Sampling Rate it applies change.
+  window.LABSOFT_restartDemoStream = armStream;
   armStream();
 
-  ["sampling_rate", "number_of_samples"].forEach(function (id) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener("change", armStream);
-    }
-  });
   setInterval(function () {
     if (timer === null && framePeriodMs(acquisition().count, acquisition().rate) > 0) {
       armStream();

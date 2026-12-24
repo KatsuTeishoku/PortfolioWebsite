@@ -61,7 +61,14 @@
     applyTheme(readTheme());
     const button = document.getElementById("Theme_Toggle");
     if (button) {
+      let fadeTimer = null;
       button.addEventListener("click", function () {
+        const root = document.documentElement;
+        root.classList.add("theme_switching");
+        clearTimeout(fadeTimer);
+        fadeTimer = setTimeout(function () {
+          root.classList.remove("theme_switching");
+        }, 300);
         setTheme(readTheme() === "dark" ? "light" : "dark", true);
       });
     }
