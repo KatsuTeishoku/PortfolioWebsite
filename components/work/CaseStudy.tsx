@@ -2,7 +2,6 @@ import { SkillChip } from "@/components/SkillChip";
 import { buttonPrimary } from "@/lib/ui";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
 import { ExpandableCard } from "@/components/work/ExpandableCard";
-import { ModelMedia } from "@/components/work/ModelMedia";
 import { SourceLink } from "@/components/work/SourceLink";
 import type { CaseStudy as CaseStudyData, Metric } from "@/content/site";
 
@@ -71,7 +70,7 @@ export function MetricList({ metrics }: { metrics: Metric[] }) {
 }
 
 export function CaseStudy({ study }: { study: CaseStudyData }) {
-  if (study.image || study.model) return <MediaCaseStudy study={study} />;
+  if (study.image) return <MediaCaseStudy study={study} />;
 
   return (
     <ExpandableCard
@@ -122,14 +121,12 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
 }
 
 function MediaCaseStudy({ study }: { study: CaseStudyData }) {
-  const { image, model } = study;
+  const { image } = study;
   return (
     <article className="content-card overflow-hidden rounded-2xl border border-hairline transition duration-300 hover:border-accent/60">
       <div className="grid lg:grid-cols-[1fr_1.1fr]">
         <div className="flex items-center p-4 sm:p-6 lg:pr-0">
-          {model ? (
-            <ModelMedia model={model} />
-          ) : image ? (
+          {image ? (
             <figure className="w-full overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]">
               {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF */}
               <img
@@ -168,8 +165,6 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
             <RoleList roles={study.roles} />
           </div>
 
-          {study.bulletsInline ? <BulletList bullets={study.bullets} /> : null}
-
           {study.demos?.length || study.links?.length ? (
             <div className="mt-5 flex flex-wrap gap-3">
               {study.demos?.map((demo) => (
@@ -197,11 +192,9 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
         <div className="pt-5">
           <TechList tech={study.tech} />
         </div>
-        {study.bulletsInline ? null : (
-          <DetailsDisclosure label="How I built it">
-            <BulletList bullets={study.bullets} />
-          </DetailsDisclosure>
-        )}
+        <DetailsDisclosure label="How I built it">
+          <BulletList bullets={study.bullets} />
+        </DetailsDisclosure>
       </div>
     </article>
   );

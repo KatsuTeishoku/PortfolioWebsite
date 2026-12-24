@@ -24,7 +24,7 @@ export function HomeSection() {
           <span className="block text-[clamp(1.25rem,2.6vw,1.75rem)] text-muted">
             {home.greeting}
           </span>
-          <span className="accent-gradient-text mt-3 block max-w-4xl text-[clamp(2.25rem,min(5.4vw,7svh),4.5rem)] lg:mt-2 2xl:max-w-5xl leading-[1.05] pb-1">
+          <span className="accent-gradient-text mt-3 block max-w-5xl text-[clamp(2.25rem,min(5.4vw,7svh),4.5rem)] lg:mt-2 leading-[1.05] pb-1">
             {home.headline}
           </span>
         </h1>

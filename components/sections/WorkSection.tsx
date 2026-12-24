@@ -5,11 +5,16 @@ import { AutomationCard } from "@/components/work/AutomationCard";
 import { CaseStudy } from "@/components/work/CaseStudy";
 import { ExperienceList } from "@/components/work/ExperienceList";
 import { FeaturedProject } from "@/components/work/FeaturedProject";
-import { caseStudies, featuredStudy, type CaseStudy as CaseStudyData } from "@/content/site";
+import {
+  caseStudies,
+  featuredStudy,
+  labHardware,
+  type CaseStudy as CaseStudyData,
+} from "@/content/site";
 
 const automations = caseStudies.filter((study) => study.id.startsWith("n8n-"));
 const products = caseStudies.filter(
-  (study) => !automations.includes(study) && (study.image || study.model),
+  (study) => !automations.includes(study) && study.image,
 );
 const others = caseStudies.filter(
   (study) => !automations.includes(study) && !products.includes(study),
@@ -64,7 +69,7 @@ export function WorkSection() {
 
       <div className={`${column} mt-10`}>
         <Reveal>
-          <FeaturedProject study={featuredStudy} />
+          <FeaturedProject study={featuredStudy} hardware={labHardware} />
         </Reveal>
       </div>
 
@@ -77,9 +82,8 @@ export function WorkSection() {
       </div>
 
       <div className={`${column} mt-16`}>
-        <GroupHeader title="Products and hardware">
-          A point-of-sale system, a 3D-printed training eye, and the circuit boards inside Lab in A
-          Box.
+        <GroupHeader title="Products">
+          A point-of-sale system and a 3D-printed training eye.
         </GroupHeader>
         <ul className="mt-8 space-y-5">
           {products.map((study) => (

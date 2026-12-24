@@ -42,7 +42,7 @@ export type Metric = {
 export const home = {
   availability: "Open to engineering roles · Cebu or remote",
   greeting: "Hello, I'm Jhaycee.",
-  headline: "I build firmware, real\u2011time instruments, and automations that ship.",
+  headline: "I take firmware, instruments, and AI automations from prototype to product.",
   positioning:
     "Embedded C and DMA on the Raspberry Pi, WebSocket and WebGL pipelines in the browser, and workflow automation with n8n, Make, and Zapier. My master's research rebuilt a lab instrument's software and cut its CPU load from 98.6% to about 25% of one core.",
   metrics: [
@@ -101,12 +101,12 @@ export type CaseStudyImage = {
   height: number;
 };
 
-/** An interactive GLB 3D model shown in place of an image, e.g. a KiCad PCB export. */
-export type CaseStudyModel = {
+/** An interactive GLB 3D model, e.g. a KiCad PCB export. */
+export type BoardModel = {
   src: string;
   alt: string;
-  /** Optional still render of the board, shown first with a toggle to the 3D view. */
-  render?: { src: string; alt: string; width: number; height: number };
+  /** Still render of the board, shown in its column and beside the 3D view. */
+  render: { src: string; alt: string; width: number; height: number };
 };
 
 /** Mermaid source rendered to SVG at build time and shown under the card's image. */
@@ -122,10 +122,7 @@ export type CaseStudy = {
   summary: string;
   roles: CaseStudyRole[];
   image?: CaseStudyImage;
-  model?: CaseStudyModel;
   diagram?: CaseStudyDiagram;
-  /** Show the bullets beside the media, under the roles, instead of in a collapsed "How I built it" section. */
-  bulletsInline?: boolean;
   metrics?: Metric[];
   demos?: CaseStudyDemo[];
   links?: CaseStudyLink[];
@@ -208,6 +205,170 @@ export const featuredStudy: CaseStudy = {
   ],
   recognition:
     "1st Runner-Up, 7th Lear Innovation Olympics 2023 · Presented at RACCETCON 2026 (oral), USC URC 2026, and NEECECON 2025",
+};
+
+/** One Lab in A Box board. Its column shows `tagline` and the first metric; the rest is in its viewer. */
+export type LabBoard = {
+  id: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  model: BoardModel;
+  metrics: Metric[];
+  bullets: string[];
+  tech: string[];
+};
+
+export type LabHardware = {
+  eyebrow: string;
+  title: string;
+  summary: string;
+  roles: CaseStudyRole[];
+  boards: LabBoard[];
+};
+
+/** Shown inside the featured Lab in A Box card, in this order. */
+export const labHardware: LabHardware = {
+  eyebrow: "Hardware · Undergraduate thesis, 2023",
+  title: "The boards inside",
+  summary:
+    "Reworked and tested by my thesis team. The oscilloscope board now runs LABSoft v2.",
+  roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
+  boards: [
+    {
+      id: "lab-oscilloscope-board",
+      title: "Oscilloscope",
+      tagline: "Captures signals on two analog channels and plots them live in LABSoft.",
+      summary:
+        "The two-channel oscilloscope board of Lab in A Box, a Raspberry Pi electronics trainer, which our thesis team redesigned, tested, and fabricated.",
+      model: {
+        src: "/models/lab-osc-board.glb",
+        render: {
+          src: "/models/lab-osc-board-top.webp",
+          alt: "Top-down KiCad render of the Lab in A Box oscilloscope board, showing its op-amps, ADCs, trimmers, input terminals, and Raspberry Pi headers",
+          width: 900,
+          height: 1342,
+        },
+        alt: "Interactive 3D model of the Lab in A Box oscilloscope board, exported from KiCad, with its op-amps, trimmers, terminal blocks, and Raspberry Pi headers",
+      },
+      metrics: [
+        { value: "100 kHz", label: "Bandwidth at +6 dB gain" },
+        { value: "2 channels", label: "Analog inputs" },
+        { value: "200 kS/s", label: "Sampling rate" },
+        { value: "4 ranges", label: "Input scaling, ×2 to ×0.125" },
+      ],
+      bullets: [
+        "Tested the first version on breadboard prototypes and found it reached only about 10 kHz of its planned 150 kHz bandwidth.",
+        "Added 15 pF and 5 pF lead-lag compensation capacitors that brought the bandwidth up to 100 kHz at +6 dB gain.",
+        "Fixed a downward signal drift by giving floating divider resistors a path to ground, which also let the input accept signals above 20 Vpp.",
+        "Stopped the ADC from overheating and burning out by adding a 22 Ω resistor that stabilises its input.",
+        "Kept a multiplexer that switches each channel between four input ranges, from ×2 down to ×0.125.",
+        "Laid out, fabricated, and assembled the PCB, then confirmed its frequency response and phase delay from 1 Hz to 100 kHz in MATLAB.",
+        "The board was later revised with dual ADS7883 ADCs and trimmer capacitors, and it now runs LABSoft v2 from my master's thesis.",
+      ],
+      tech: ["KiCad", "PCB design", "Analog circuits", "Op-amps", "Raspberry Pi Zero", "MATLAB"],
+    },
+    {
+      id: "lab-function-generator-board",
+      title: "Function Generator",
+      tagline: "Generates sine, square, triangle, and DC signals for the oscilloscope to measure.",
+      summary:
+        "The function generator board of Lab in A Box, built around an AD9833 waveform chip, which our thesis team redesigned, tested, and fabricated.",
+      model: {
+        src: "/models/lab-fg-board.glb",
+        render: {
+          src: "/models/lab-fg-board-top.webp",
+          alt: "Top-down KiCad render of the Lab in A Box function generator board, showing its op-amp, offset and amplitude potentiometer sockets, output terminal, and Raspberry Pi headers",
+          width: 900,
+          height: 981,
+        },
+        alt: "Interactive 3D model of the Lab in A Box function generator board, exported from KiCad, with its op-amp, potentiometer sockets, and Raspberry Pi headers",
+      },
+      metrics: [
+        { value: "0.1 Hz – 1 MHz", label: "Frequency range" },
+        { value: "4 signals", label: "Sine, square, triangle, and DC" },
+        { value: "10 Vpp", label: "Maximum output swing" },
+        { value: "±5 V", label: "Output range with offset" },
+      ],
+      bullets: [
+        "Replaced the first version's two digital potentiometers, which could not hold a stable offset calibration, with 10 kΩ analog potentiometers for offset and amplitude.",
+        "Added an offset compensator so the AD9833's output, which normally sits above zero, can swing below ground.",
+        "Built the gain stage as an LF412 inverting amplifier with a potentiometer for coarse amplitude control.",
+        "Followed it with a fixed-gain inverting stage and a third potentiometer that sets the final output offset.",
+        "Raised the AD9833's fixed 0.65 Vpp output to as much as 10 Vpp, between −5 V and +5 V.",
+        "Laid out, fabricated, and assembled the PCB, then measured its frequency response across the module's range.",
+        "Connected the board to LABSoft so students can pick a waveform and set its frequency from 0.1 Hz to 1 MHz.",
+      ],
+      tech: ["KiCad", "PCB design", "Analog circuits", "Op-amps", "AD9833", "Raspberry Pi Zero"],
+    },
+    {
+      id: "lab-digital-circuit-checker-board",
+      title: "Automated Digital Circuit Checker",
+      tagline: "Runs a student's logic circuit and grades its outputs.",
+      summary:
+        "The digital circuit checker board of Lab in A Box, which drives a student's logic circuit through every input and grades its outputs against the instructor's truth table.",
+      model: {
+        src: "/models/lab-dcc-board.glb",
+        render: {
+          src: "/models/lab-dcc-board-top.webp",
+          alt: "Top-down KiCad render of the Lab in A Box automated digital circuit checker board, showing its 8-position DIP switch, tristate buffers, GPIO expander, terminal blocks, output LEDs, and Raspberry Pi headers",
+          width: 900,
+          height: 1453,
+        },
+        alt: "Interactive 3D model of the Lab in A Box automated digital circuit checker board, exported from KiCad, with its 8-position DIP switch, tristate buffers, GPIO expander, terminal blocks, and output LEDs",
+      },
+      metrics: [
+        { value: "8 inputs", label: "Set by DIP switch or by LABSoft" },
+        { value: "8 LEDs", label: "Show the circuit's outputs" },
+        { value: "2 modes", label: "Manual and automated input" },
+        { value: "MCP23S17", label: "GPIO expander over SPI" },
+      ],
+      bullets: [
+        "Picked up the checker board from the first version of Lab in A Box, where it had been designed and fabricated but never implemented or tested.",
+        "Uses an MCP23S17 GPIO expander to drive the student's circuit and read back its outputs.",
+        "Places two 74LS244 tristate buffers between the board and the student's circuit so it stays isolated while LABSoft runs a check.",
+        "Fixed the board's ground so it comes from the copper fill instead of the mounting pads.",
+        "Corrected the mismatched GPIO pin assignments and the mixed-up input and output ports between the board and LABSoft.",
+        "Added the missing pull-down resistors on the LED outputs.",
+        "Tested it on a 74LS08 AND gate and an XOR-style circuit, using both the DIP switch and automated input from LABSoft, and the scores came out accurate.",
+        "Lets instructors enter the correct truth table in LABSoft while students load their circuit, run the check, and see their score.",
+      ],
+      tech: ["KiCad", "PCB design", "Digital logic", "74LS244", "MCP23S17", "Raspberry Pi Zero"],
+    },
+    {
+      id: "lab-power-supply-board",
+      title: "Power Supply",
+      tagline: "Powers all the Lab in A Box hardware and supplies students' electronics lab work.",
+      summary:
+        "The power supply board of Lab in A Box, which turns a 5 V power bank into the clean, regulated rails that every other module runs on.",
+      model: {
+        src: "/models/lab-power-supply-board.glb",
+        render: {
+          src: "/models/lab-power-supply-board-top.webp",
+          alt: "Top-down KiCad render of the Lab in A Box power supply board, showing its DC-DC converter header, four voltage regulators, filter capacitors, power switch, and output terminal block",
+          width: 900,
+          height: 1713,
+        },
+        alt: "Interactive 3D model of the Lab in A Box power supply board, exported from KiCad, with its DC-DC converter header, four voltage regulators, filter capacitors, power switch, and output terminals",
+      },
+      metrics: [
+        { value: "4 rails", label: "+3.3 V, +5 V, +12 V, and −12 V" },
+        { value: "5 V in", label: "Runs from a power bank" },
+        { value: "±15 V", label: "From the DC-DC converter" },
+        { value: "No mains", label: "Removes 60 Hz noise" },
+      ],
+      bullets: [
+        "Replaced the first version's mains-powered transformer design, which picked up 60 Hz noise from the wall outlet.",
+        "Added the +3.3 V rail the first version was missing, which the multiplexer and ADC chips need.",
+        "Powers the whole kit from a 5 V power bank through a DC-DC converter that steps it up to ±15 V.",
+        "Regulates that down to +12 V, −12 V, +5 V, and +3.3 V with 7812, 7912, 7805, and LD1117 regulators.",
+        "Uses Schottky diodes, regulators, and capacitors to keep each rail within its limits and protect the rest of the system.",
+        "Laid out, fabricated, and assembled the PCB, adding a power switch and terminal blocks for the other modules.",
+        "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
+      ],
+      tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
+    },
+  ],
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -636,147 +797,6 @@ flowchart LR
       "Wrote the illustrated assembly and user guide: exploded view, nine animated steps, test prints, calibration, retinoscopy tables, and troubleshooting.",
     ],
     tech: ["OpenSCAD", "Bambu Studio", "3D printing", "Optics", "Technical writing"],
-  },
-  {
-    id: "lab-oscilloscope-board",
-    eyebrow: "Hardware · Undergraduate thesis",
-    title: "Lab in A Box Oscilloscope Board",
-    summary:
-      "The two-channel oscilloscope board of Lab in A Box, a Raspberry Pi electronics trainer, which our thesis team redesigned, tested, and fabricated.",
-    roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
-    bulletsInline: true,
-    model: {
-      src: "/models/lab-osc-board.glb",
-      render: {
-        src: "/models/lab-osc-board-top.webp",
-        alt: "Top-down KiCad render of the Lab in A Box oscilloscope board, showing its op-amps, ADCs, trimmers, input terminals, and Raspberry Pi headers",
-        width: 900,
-        height: 1342,
-      },
-      alt: "Interactive 3D model of the Lab in A Box oscilloscope board, exported from KiCad, with its op-amps, trimmers, terminal blocks, and Raspberry Pi headers",
-    },
-    metrics: [
-      { value: "2 channels", label: "Analog inputs" },
-      { value: "100 kHz", label: "Bandwidth at +6 dB gain" },
-      { value: "200 kS/s", label: "Sampling rate" },
-      { value: "4 ranges", label: "Input scaling, ×2 to ×0.125" },
-    ],
-    bullets: [
-      "Tested the first version on breadboard prototypes and found it reached only about 10 kHz of its planned 150 kHz bandwidth.",
-      "Added 15 pF and 5 pF lead-lag compensation capacitors that brought the bandwidth up to 100 kHz at +6 dB gain.",
-      "Fixed a downward signal drift by giving floating divider resistors a path to ground, which also let the input accept signals above 20 Vpp.",
-      "Stopped the ADC from overheating and burning out by adding a 22 Ω resistor that stabilises its input.",
-      "Kept a multiplexer that switches each channel between four input ranges, from ×2 down to ×0.125.",
-      "Laid out, fabricated, and assembled the PCB, then confirmed its frequency response and phase delay from 1 Hz to 100 kHz in MATLAB.",
-      "The board was later revised with dual ADS7883 ADCs and trimmer capacitors, and it now runs LABSoft v2 from my master's thesis.",
-    ],
-    tech: ["KiCad", "PCB design", "Analog circuits", "Op-amps", "Raspberry Pi Zero", "MATLAB"],
-  },
-  {
-    id: "lab-function-generator-board",
-    eyebrow: "Hardware · Undergraduate thesis",
-    title: "Lab in A Box Function Generator Board",
-    summary:
-      "The function generator board of Lab in A Box, built around an AD9833 waveform chip, which our thesis team redesigned, tested, and fabricated.",
-    roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
-    bulletsInline: true,
-    model: {
-      src: "/models/lab-fg-board.glb",
-      render: {
-        src: "/models/lab-fg-board-top.webp",
-        alt: "Top-down KiCad render of the Lab in A Box function generator board, showing its op-amp, offset and amplitude potentiometer sockets, output terminal, and Raspberry Pi headers",
-        width: 900,
-        height: 981,
-      },
-      alt: "Interactive 3D model of the Lab in A Box function generator board, exported from KiCad, with its op-amp, potentiometer sockets, and Raspberry Pi headers",
-    },
-    metrics: [
-      { value: "3 waveforms", label: "Sine, triangle, and square" },
-      { value: "0.1 Hz – 1 MHz", label: "Frequency range" },
-      { value: "10 Vpp", label: "Maximum output swing" },
-      { value: "±5 V", label: "Output range with offset" },
-    ],
-    bullets: [
-      "Replaced the first version's two digital potentiometers, which could not hold a stable offset calibration, with 10 kΩ analog potentiometers for offset and amplitude.",
-      "Added an offset compensator so the AD9833's output, which normally sits above zero, can swing below ground.",
-      "Built the gain stage as an LF412 inverting amplifier with a potentiometer for coarse amplitude control.",
-      "Followed it with a fixed-gain inverting stage and a third potentiometer that sets the final output offset.",
-      "Raised the AD9833's fixed 0.65 Vpp output to as much as 10 Vpp, between −5 V and +5 V.",
-      "Laid out, fabricated, and assembled the PCB, then measured its frequency response across the module's range.",
-      "Connected the board to LABSoft so students can pick a waveform and set its frequency from 0.1 Hz to 1 MHz.",
-    ],
-    tech: ["KiCad", "PCB design", "Analog circuits", "Op-amps", "AD9833", "Raspberry Pi Zero"],
-  },
-  {
-    id: "lab-digital-circuit-checker-board",
-    eyebrow: "Hardware · Undergraduate thesis",
-    title: "Lab in A Box Automated Digital Circuit Checker Board",
-    summary:
-      "The digital circuit checker board of Lab in A Box, which drives a student's logic circuit through every input and grades its outputs against the instructor's truth table.",
-    roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
-    bulletsInline: true,
-    model: {
-      src: "/models/lab-dcc-board.glb",
-      render: {
-        src: "/models/lab-dcc-board-top.webp",
-        alt: "Top-down KiCad render of the Lab in A Box automated digital circuit checker board, showing its 8-position DIP switch, tristate buffers, GPIO expander, terminal blocks, output LEDs, and Raspberry Pi headers",
-        width: 900,
-        height: 1453,
-      },
-      alt: "Interactive 3D model of the Lab in A Box automated digital circuit checker board, exported from KiCad, with its 8-position DIP switch, tristate buffers, GPIO expander, terminal blocks, and output LEDs",
-    },
-    metrics: [
-      { value: "8 inputs", label: "Set by DIP switch or by LABSoft" },
-      { value: "8 LEDs", label: "Show the circuit's outputs" },
-      { value: "2 modes", label: "Manual and automated input" },
-      { value: "MCP23S17", label: "GPIO expander over SPI" },
-    ],
-    bullets: [
-      "Picked up the checker board from the first version of Lab in A Box, where it had been designed and fabricated but never implemented or tested.",
-      "Uses an MCP23S17 GPIO expander to drive the student's circuit and read back its outputs.",
-      "Places two 74LS244 tristate buffers between the board and the student's circuit so it stays isolated while LABSoft runs a check.",
-      "Fixed the board's ground so it comes from the copper fill instead of the mounting pads.",
-      "Corrected the mismatched GPIO pin assignments and the mixed-up input and output ports between the board and LABSoft.",
-      "Added the missing pull-down resistors on the LED outputs.",
-      "Tested it on a 74LS08 AND gate and an XOR-style circuit, using both the DIP switch and automated input from LABSoft, and the scores came out accurate.",
-      "Lets instructors enter the correct truth table in LABSoft while students load their circuit, run the check, and see their score.",
-    ],
-    tech: ["KiCad", "PCB design", "Digital logic", "74LS244", "MCP23S17", "Raspberry Pi Zero"],
-  },
-  {
-    id: "lab-power-supply-board",
-    eyebrow: "Hardware · Undergraduate thesis",
-    title: "Lab in A Box Power Supply Board",
-    summary:
-      "The power supply board of Lab in A Box, which turns a 5 V power bank into the clean, regulated rails that every other module runs on.",
-    roles: [{ title: "Undergraduate Thesis Researcher (Acain et al.)", dates: "2023" }],
-    bulletsInline: true,
-    model: {
-      src: "/models/lab-power-supply-board.glb",
-      render: {
-        src: "/models/lab-power-supply-board-top.webp",
-        alt: "Top-down KiCad render of the Lab in A Box power supply board, showing its DC-DC converter header, four voltage regulators, filter capacitors, power switch, and output terminal block",
-        width: 900,
-        height: 1713,
-      },
-      alt: "Interactive 3D model of the Lab in A Box power supply board, exported from KiCad, with its DC-DC converter header, four voltage regulators, filter capacitors, power switch, and output terminals",
-    },
-    metrics: [
-      { value: "4 rails", label: "+3.3 V, +5 V, +12 V, and −12 V" },
-      { value: "5 V in", label: "Runs from a power bank" },
-      { value: "±15 V", label: "From the DC-DC converter" },
-      { value: "No mains", label: "Removes 60 Hz noise" },
-    ],
-    bullets: [
-      "Replaced the first version's mains-powered transformer design, which picked up 60 Hz noise from the wall outlet.",
-      "Added the +3.3 V rail the first version was missing, which the multiplexer and ADC chips need.",
-      "Powers the whole kit from a 5 V power bank through a DC-DC converter that steps it up to ±15 V.",
-      "Regulates that down to +12 V, −12 V, +5 V, and +3.3 V with 7812, 7912, 7805, and LD1117 regulators.",
-      "Uses Schottky diodes, regulators, and capacitors to keep each rail within its limits and protect the rest of the system.",
-      "Laid out, fabricated, and assembled the PCB, adding a power switch and terminal blocks for the other modules.",
-      "Produced much cleaner signals in LABSoft than the old design, which we confirmed by logging each rail's voltage over time.",
-    ],
-    tech: ["KiCad", "PCB design", "Power electronics", "DC-DC conversion", "Linear regulators"],
   },
   {
     id: "machine-status-perceptron",

@@ -1,11 +1,18 @@
 import Image from "next/image";
+import { BoardRow } from "@/components/work/BoardRow";
 import { BulletList, RoleList, TechList } from "@/components/work/CaseStudy";
 import { DetailsDisclosure } from "@/components/work/DetailsDisclosure";
 import { SourceLink } from "@/components/work/SourceLink";
-import type { CaseStudy } from "@/content/site";
+import type { CaseStudy, LabHardware } from "@/content/site";
 import { focusRing } from "@/lib/ui";
 
-export function FeaturedProject({ study }: { study: CaseStudy }) {
+export function FeaturedProject({
+  study,
+  hardware,
+}: {
+  study: CaseStudy;
+  hardware: LabHardware;
+}) {
   return (
     <article className="content-card overflow-hidden rounded-3xl border border-hairline">
       <div className="grid xl:grid-cols-[1.05fr_1fr]">
@@ -117,6 +124,10 @@ export function FeaturedProject({ study }: { study: CaseStudy }) {
             </p>
           ) : null}
         </DetailsDisclosure>
+      </div>
+
+      <div className="border-t border-hairline p-6 sm:p-8 lg:p-10">
+        <BoardRow hardware={hardware} />
       </div>
     </article>
   );
