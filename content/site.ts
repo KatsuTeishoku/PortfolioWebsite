@@ -374,7 +374,7 @@ export const labHardware: LabHardware = {
 export const caseStudies: CaseStudy[] = [
   {
     id: "n8n-self-hosted",
-    eyebrow: "Project 1 of 8",
+    eyebrow: "Project 1 of 10",
     title: "Self-hosted n8n Stack",
     summary:
       "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
@@ -423,7 +423,7 @@ flowchart TD
   },
   {
     id: "n8n-ai-agent-mcp",
-    eyebrow: "Project 2 of 8",
+    eyebrow: "Project 2 of 10",
     title: "AI Agent with Tools over MCP",
     summary:
       "A free, self-hosted AI agent that answers questions by calling tools through a hardened Model Context Protocol (MCP) server: read-only PostgreSQL queries, allow-listed public APIs, and a task list, all on a local Ollama model and wired into n8n.",
@@ -466,7 +466,7 @@ flowchart LR
   },
   {
     id: "n8n-rag-chatbot",
-    eyebrow: "Project 3 of 8",
+    eyebrow: "Project 3 of 10",
     title: "RAG Knowledge-Base Chatbot",
     summary:
       "A free, self-hosted chatbot that answers from your own documents. Every answer cites its sources as clickable badges, and questions the documents can't answer are refused instead of made up.",
@@ -510,7 +510,7 @@ flowchart LR
   },
   {
     id: "n8n-nodes-doc-grounding",
-    eyebrow: "Project 4 of 8",
+    eyebrow: "Project 4 of 10",
     title: "Doc Grounding Custom n8n Node",
     summary:
       "A custom n8n node I wrote in TypeScript that chunks documents, ranks passages with BM25, builds a citation-required prompt, and checks that every [n] marker in an answer points at a real passage. No database or API key needed.",
@@ -553,7 +553,7 @@ flowchart LR
   },
   {
     id: "n8n-lead-qualifier",
-    eyebrow: "Project 5 of 8",
+    eyebrow: "Project 5 of 10",
     title: "AI Lead Qualifier and CRM Router",
     summary:
       "An n8n workflow that takes a new lead from a form, scores it with a published rubric and a local model, and routes it: hot and warm leads go to HubSpot and Slack, cold leads are filed quietly.",
@@ -597,7 +597,7 @@ flowchart LR
   },
   {
     id: "n8n-ops-monitor",
-    eyebrow: "Project 6 of 8",
+    eyebrow: "Project 6 of 10",
     title: "Error Handling and Monitoring",
     summary:
       "An n8n workflow that runs a job, retries only the failures worth retrying, logs every attempt to PostgreSQL, and pages Slack or Telegram once when a job finally dies. Warnings are stored and stay quiet.",
@@ -642,7 +642,7 @@ flowchart LR
   },
   {
     id: "n8n-research-report",
-    eyebrow: "Project 7 of 8",
+    eyebrow: "Project 7 of 10",
     title: "Multi-agent Research Report",
     summary:
       "An n8n workflow where four AI agents answer a research question together: a planner, a researcher, a critic, and a writer, all on a local model, returning a cited JSON report built from Wikipedia sources.",
@@ -696,7 +696,7 @@ flowchart TD
   },
   {
     id: "n8n-invoice-extraction",
-    eyebrow: "Project 8 of 8",
+    eyebrow: "Project 8 of 10",
     title: "Invoice and Receipt Extraction",
     summary:
       "A local accounts-payable staging workflow: drop an invoice or receipt into a folder and n8n reads it with OCR and a local model, checks the numbers, and sorts it into an Excel workbook and an ERP import file for review.",
@@ -735,6 +735,98 @@ flowchart LR
       "Runs fully offline at $0, with no cloud upload or paid API.",
     ],
     tech: ["n8n", "Python", "Tesseract", "Ollama", "SQLite", "Docker"],
+  },
+  {
+    id: "n8n-log-analyzer",
+    eyebrow: "Project 9 of 10",
+    title: "Log Analyzer and Incident Summaries",
+    summary:
+      "Six n8n workflows that read logs from several systems, strip out personal data and secrets, group repeated errors into one incident, and send a short root-cause summary to GitHub Issues, Slack, and Telegram.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  W(["Log webhook"]) --> P["Parse, redact,<br/>fingerprint"]
+  F(["Log files<br/>every 60 s"]) --> P
+  P --> G[("PostgreSQL<br/>error groups")]
+  G --> S["Write incident<br/>summary"]
+  S --> O["Outbox<br/>failed sends retried every 15 s"]
+  O --> C["GitHub Issues,<br/>Slack, Telegram"]
+  G --> D["Grafana dashboard"]
+`,
+      alt: "Diagram: logs arrive through the log-ingest webhook or from log files scanned every 60 seconds. n8n parses each line, redacts personal data and secrets, and gives it a fingerprint, then PostgreSQL groups matching errors. New and escalated groups are summarized and placed in an outbox that delivers to GitHub Issues, Slack, and Telegram, with failed sends retried every 15 seconds. A Grafana dashboard reads from PostgreSQL.",
+    },
+    image: {
+      src: "/projects/n8n-log-analyzer-demo.gif",
+      alt: "Demo of the log analyzer: benchmark results with 240 of 240 lines captured, the six-workflow diagram, a local test inbox of incidents with root causes and suggested fixes, and the Grafana dashboard of log volume, error groups, and deliveries",
+      width: 960,
+      height: 540,
+    },
+    metrics: [
+      { value: "150 → 6", label: "Raw errors grouped into incidents" },
+      { value: "240/240", label: "Mixed-format log lines captured" },
+      { value: "470/s", label: "Log lines ingested" },
+      { value: "0", label: "Leaks across 45 redacted events" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-log-analyzer" },
+    ],
+    bullets: [
+      "Reads Nginx, Caddy, JSON app, and syslog lines plus multi-line stack traces, and still stores a line it can't recognize.",
+      "Removes emails, tokens, API keys, passwords, and card-like numbers before anything is saved or summarized.",
+      "Ignores changing details such as IDs, timestamps, and IP addresses when matching errors, so repeats join the same group instead of raising a new alert.",
+      "Marks a group as critical once it reaches five occurrences, and opens a new incident if the error returns after a 15-minute quiet window.",
+      "Remembers where it stopped in each log file, so a second scan of the same files read 0 duplicate lines.",
+      "Recovered from a simulated Slack and Telegram outage with no duplicate messages, because each channel is retried on its own.",
+      "Tested with a local stand-in for GitHub, Slack, Telegram, and the summarizer; the Ollama, Gemini, and live-channel paths are built but not yet tested.",
+    ],
+    tech: ["n8n", "JavaScript", "PostgreSQL", "Grafana", "Docker", "PowerShell"],
+  },
+  {
+    id: "n8n-cicd-notifier",
+    eyebrow: "Project 10 of 10",
+    title: "CI/CD Pipeline Notifier",
+    summary:
+      "Six n8n workflows that listen for GitHub Actions and GitLab CI builds, post each result to Slack, and keep one issue per broken pipeline: opened on the first failure, updated on repeats, and closed when the build passes again.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  H(["GitHub Actions<br/>webhook"]) --> V{"Signature or<br/>token valid?"}
+  L(["GitLab CI<br/>webhook"]) --> V
+  V -->|no| X["HTTP 401"]
+  V -->|yes| D[("PostgreSQL<br/>replays ignored")]
+  D --> O["Outbox<br/>failed sends retried every 15 s"]
+  O --> S["Slack message"]
+  O --> I["Issue: open, comment,<br/>or close on recovery"]
+`,
+      alt: "Diagram: GitHub Actions and GitLab CI webhooks are checked for a valid signature or token. Invalid requests get HTTP 401. Valid ones are saved in PostgreSQL, where replays are ignored, and queued in an outbox that retries failed sends every 15 seconds. The outbox sends a Slack message and opens, comments on, or closes the matching issue.",
+    },
+    image: {
+      src: "/projects/n8n-cicd-notifier-demo.gif",
+      alt: "Demo of the CI/CD notifier: 15 of 15 verification checks passing, a local test inbox with Slack build alerts beside failure issues that opened and closed on their own, and the Grafana dashboard of pipeline runs and pass rate",
+      width: 960,
+      height: 540,
+    },
+    metrics: [
+      { value: "11 → 1", label: "Repeat failures kept in one issue" },
+      { value: "120/120", label: "Build events captured under load" },
+      { value: "138 ms", label: "Median webhook response" },
+      { value: "0", label: "Duplicate sends after an outage" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-cicd-notifier" },
+    ],
+    bullets: [
+      "Checks GitHub's HMAC-SHA256 signature and GitLab's secret token on every webhook, and answers tampered or unsigned requests with HTTP 401.",
+      "Recognizes a webhook it has already handled, so five replays added no extra rows and no extra messages.",
+      "Tracks failures by repository, branch, and workflow, so 11 failures in a row became one issue with comments that closed itself on the next passing build.",
+      "Load testing first exposed duplicate Slack messages when several runs picked up the same queued item; I fixed it with row locking in PostgreSQL, and the rerun sent exactly 120 messages for 120 builds.",
+      "Recovered from a simulated Slack and GitHub outage in about 14 seconds with nothing lost or sent twice.",
+      "Sends a daily summary at 8:00 AM and shows pass rate, open issues, and delivery status on a 12-panel Grafana dashboard.",
+      "Tested with signed sample events and a local stand-in for Slack and the issue trackers; the live-service mode is built but not yet tested.",
+    ],
+    tech: ["n8n", "JavaScript", "PostgreSQL", "Grafana", "GitHub Actions", "GitLab CI", "Docker"],
   },
   {
     id: "pos-system-template",
