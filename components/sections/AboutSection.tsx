@@ -30,7 +30,7 @@ export function AboutSection() {
             <p className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {site.name}
             </p>
-            <p className="mt-2 font-display text-base font-medium text-accent sm:text-lg">
+            <p className="mt-2 font-display text-base font-medium text-label sm:text-lg">
               {site.role}
             </p>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
@@ -184,7 +184,7 @@ export function AboutSection() {
 
       <Reveal className="mx-auto mt-24 max-w-5xl 2xl:max-w-6xl">
         <div className="contact-panel relative overflow-hidden rounded-3xl border border-hairline bg-gradient-to-br from-accent/20 via-card/70 to-card/40 px-6 py-14 text-center sm:px-12">
-          <p className="text-sm font-medium text-accent">
+          <p className="text-sm font-medium text-label">
             Contact
           </p>
           <h3 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">

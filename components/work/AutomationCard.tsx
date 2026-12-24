@@ -26,7 +26,7 @@ export function AutomationCard({ study }: { study: CaseStudy }) {
               />
             </div>
           ) : null}
-          <p className="text-sm font-medium text-accent">{study.eyebrow}</p>
+          <p className="text-sm font-medium text-label">{study.eyebrow}</p>
           <h4 className="mt-1.5 font-display text-xl leading-snug font-semibold tracking-tight text-foreground">
             {study.title}
           </h4>

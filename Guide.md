@@ -240,7 +240,7 @@ flowchart LR
 | `components/work/AutomationCard.tsx` | n8n project card: demo GIF, title, summary, clickable block diagram, metrics, tech chips, source link, and “How I built it” | n8n card UI |
 | `components/work/DiagramViewer.tsx` | Diagram preview that opens full size over the page in `ViewerDialog`. Phones get a **Zoom in** button | Diagram preview and viewer |
 | `components/work/ViewerDialog.tsx` | Full-screen native `<dialog>` shared by the diagram and board viewers. Close with the button at the top left, Escape, or a click outside the content | Viewer shell |
-| `components/work/ExperienceList.tsx` | Timeline: date (left column on desktop) + “Current” badge for roles ending in “present”, title, org (accent), detail | Experience UI |
+| `components/work/ExperienceList.tsx` | Timeline: date (left column on desktop) + “Current” badge for roles ending in “present”, title, org (`text-label`), detail | Experience UI |
 | `lib/theme.ts` | Reads and applies the root theme class, notifies subscribers and defines the `localStorage` key. | Theme logic |
 | `lib/scrollToSection.ts` | Scrolls the target heading to the top of the main page (clears the 56px mobile header) | Scroll behavior |
 | `lib/cssColorToInt.ts` | Converts CSS `--background` / `--foreground` to Vanta hex ints | Theme-aware Vanta colors |
@@ -320,13 +320,13 @@ Renders three sections in order: Home → Work → About. Home is vertically cen
 - Tailwind 4: `@import "tailwindcss"` and `@theme inline` mapping CSS variables to utility classes (`bg-background`, `text-accent`, `font-display`, …).
 - Shared button classes in `lib/ui.ts` expose `action-primary`, `action-secondary` and `action-ghost`. Light primary actions deepen on hover and press. The active navigation item uses `aria-current` with a champagne tint and a darker gold indicator. Keyboard focus rings use deep bronze.
 - Light mode adds champagne marks to the home metrics, tinted project metrics, bronze skill icons and outlined status badges. Mermaid uses white nodes, darker gold outlines, deep bronze arrows and champagne edge labels. Keep Mermaid’s measured font and adjust the SVG colors in `app/globals.css`.
-- The palettes live under `html.dark` and `html.light` in `app/globals.css`. Light mode pairs a `#f8f9fb` background with white surfaces and slate secondary text. The headline blends charcoal into `#96651f` bronze. The role and timeline use a deeper shade over the animated background. Reserve decorative gold, champagne and pale borders for nonessential details.
+- The palettes live under `html.dark` and `html.light` in `app/globals.css`. Dark mode steps from a `#09090b` page to a `#111114` sidebar and `#17171a` cards, with metric tiles and boards as darker wells inside the cards. `--accent` is for links, buttons, key numbers and the **Current** badge; `--label` (`text-label`) is the quieter tone for eyebrows, roles, organizations and bullets. In light mode `--label` equals `--accent`. Light mode pairs a `#f8f9fb` background with white surfaces and slate secondary text. The headline blends charcoal into `#96651f` bronze. The role and timeline use a deeper shade over the animated background. Reserve decorative gold, champagne and pale borders for nonessential details.
 - Smooth scroll, skip-link, `section-enter` fade (hero), `.reveal` scroll fade-in (driven by `Reveal`; visible without JS via `@media (scripting: none)`), `prefers-reduced-motion`.
 - `body` keeps `--background` as fallback when Vanta is disabled (reduced motion).
 
 ### `VantaBackground`
 
-The full-viewport [Vanta.js NET](https://www.vantajs.com/?effect=net) animation in `components/VantaBackground.tsx` sits behind the content in `app/layout.tsx`. It uses a transparent canvas and remounts on theme changes. Light mode uses champagne lines, multiply blending, layer opacity 0.48 and scrim opacity 0.72. Adjust these variables in `app/globals.css`.
+The full-viewport [Vanta.js NET](https://www.vantajs.com/?effect=net) animation in `components/VantaBackground.tsx` sits behind the content in `app/layout.tsx`. It uses a transparent canvas and remounts on theme changes. Dark mode uses layer opacity 0.3 and scrim opacity 0.84. Light mode uses champagne lines, multiply blending, layer opacity 0.48 and scrim opacity 0.72. Adjust these variables in `app/globals.css`.
 
 ### `content/site.ts`
 
@@ -675,7 +675,7 @@ Follow the prompts. Git-connected deploys are easier for ongoing updates.
 | Change bio / facts / education / awards / skills | `content/site.ts` → `about` |
 | Rename a nav tab | `content/site.ts` → `nav` (keep `id` in sync with the section); desktop alignment in `components/NavLinks.tsx` |
 | Replace portrait | `public/profile.jpg`, `public/profile-headshot.jpg`, or `site.portrait` |
-| Colors | `app/globals.css` (`--accent`, `--background`, …) |
+| Colors | `app/globals.css` (`--accent`, `--label`, `--card`, `--background`, …) |
 | Tab title | `app/layout.tsx` → `metadata` |
 | Favicon | `app/icon.svg` |
 | Change Vanta NET settings | `components/VantaBackground.tsx` → `VANTA_NET` |

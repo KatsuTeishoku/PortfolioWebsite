@@ -42,7 +42,7 @@ export function BulletList({ bullets }: { bullets: string[] }) {
         <li key={bullet} className="flex gap-3">
           <span
             aria-hidden
-            className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"
+            className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-label"
           />
           <span>{bullet}</span>
         </li>
@@ -77,7 +77,7 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
       summary={
         <>
           {study.eyebrow ? (
-            <p className="mb-2 text-sm font-medium text-accent">
+            <p className="mb-2 text-sm font-medium text-label">
               {study.eyebrow}
             </p>
           ) : null}
@@ -144,7 +144,7 @@ function MediaCaseStudy({ study }: { study: CaseStudyData }) {
 
         <div className="flex flex-col p-6 sm:p-7">
           {study.eyebrow ? (
-            <p className="text-sm font-medium text-accent">
+            <p className="text-sm font-medium text-label">
               {study.eyebrow}
             </p>
           ) : null}

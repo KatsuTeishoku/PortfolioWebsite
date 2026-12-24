@@ -33,7 +33,7 @@ export function FeaturedProject({
 
         <div className="flex flex-col p-6 sm:p-8 lg:p-10">
           {study.eyebrow ? (
-            <p className="text-sm font-medium text-accent">
+            <p className="text-sm font-medium text-label">
               {study.eyebrow}
             </p>
           ) : null}
@@ -119,7 +119,7 @@ export function FeaturedProject({
           <BulletList bullets={study.bullets} />
           {study.recognition ? (
             <p className="mt-5 rounded-xl border border-hairline bg-background/40 px-4 py-3 text-sm leading-relaxed text-muted">
-              <span className="font-semibold text-accent">Recognition · </span>
+              <span className="font-semibold text-label">Recognition · </span>
               {study.recognition}
             </p>
           ) : null}

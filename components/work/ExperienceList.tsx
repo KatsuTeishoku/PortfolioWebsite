@@ -29,9 +29,9 @@ export function ExperienceList() {
               <p className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                 {item.title}
               </p>
-              {item.org ? <p className="mt-0.5 text-base text-accent">{item.org}</p> : null}
+              {item.org ? <p className="mt-0.5 text-base text-label">{item.org}</p> : null}
               {Array.isArray(item.detail) ? (
-                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-relaxed text-muted marker:text-accent">
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-relaxed text-muted marker:text-label">
                   {item.detail.map((line) => (
                     <li key={line}>{line}</li>
                   ))}

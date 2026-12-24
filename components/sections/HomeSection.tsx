@@ -29,7 +29,7 @@ export function HomeSection() {
           </span>
         </h1>
 
-        <p className="mt-6 font-display text-base lg:mt-5 font-medium tracking-wide text-accent sm:text-lg">
+        <p className="mt-6 font-display text-base lg:mt-5 font-medium tracking-wide text-label sm:text-lg">
           {site.role} · MS Computer Engineering Candidate
         </p>
 

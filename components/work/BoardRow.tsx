@@ -6,7 +6,7 @@ import type { LabHardware } from "@/content/site";
 export function BoardRow({ hardware }: { hardware: LabHardware }) {
   return (
     <>
-      <p className="text-sm font-medium text-accent">{hardware.eyebrow}</p>
+      <p className="text-sm font-medium text-label">{hardware.eyebrow}</p>
       <h4 className="mt-2 font-display text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-2xl">
         {hardware.title}
       </h4>
