@@ -13,7 +13,7 @@ export const site = {
   title:
     "Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems",
   email: "jhayceeworkfiles@gmail.com",
-  lastUpdated: "December 24, 2026",
+  lastUpdated: "December 25, 2026",
   location: "Liloan, Cebu, Philippines",
   institution: "University of San Carlos",
   url: "https://portfolio-website-zeta-six-27.vercel.app",
@@ -374,7 +374,7 @@ export const labHardware: LabHardware = {
 export const caseStudies: CaseStudy[] = [
   {
     id: "n8n-self-hosted",
-    eyebrow: "Project 1 of 10",
+    eyebrow: "Project 1 of 12",
     title: "Self-hosted n8n Stack",
     summary:
       "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
@@ -423,7 +423,7 @@ flowchart TD
   },
   {
     id: "n8n-ai-agent-mcp",
-    eyebrow: "Project 2 of 10",
+    eyebrow: "Project 2 of 12",
     title: "AI Agent with Tools over MCP",
     summary:
       "A free, self-hosted AI agent that answers questions by calling tools through a hardened Model Context Protocol (MCP) server: read-only PostgreSQL queries, allow-listed public APIs, and a task list, all on a local Ollama model and wired into n8n.",
@@ -466,7 +466,7 @@ flowchart LR
   },
   {
     id: "n8n-rag-chatbot",
-    eyebrow: "Project 3 of 10",
+    eyebrow: "Project 3 of 12",
     title: "RAG Knowledge-Base Chatbot",
     summary:
       "A free, self-hosted chatbot that answers from your own documents. Every answer cites its sources as clickable badges, and questions the documents can't answer are refused instead of made up.",
@@ -510,7 +510,7 @@ flowchart LR
   },
   {
     id: "n8n-nodes-doc-grounding",
-    eyebrow: "Project 4 of 10",
+    eyebrow: "Project 4 of 12",
     title: "Doc Grounding Custom n8n Node",
     summary:
       "A custom n8n node I wrote in TypeScript that chunks documents, ranks passages with BM25, builds a citation-required prompt, and checks that every [n] marker in an answer points at a real passage. No database or API key needed.",
@@ -553,7 +553,7 @@ flowchart LR
   },
   {
     id: "n8n-lead-qualifier",
-    eyebrow: "Project 5 of 10",
+    eyebrow: "Project 5 of 12",
     title: "AI Lead Qualifier and CRM Router",
     summary:
       "An n8n workflow that takes a new lead from a form, scores it with a published rubric and a local model, and routes it: hot and warm leads go to HubSpot and Slack, cold leads are filed quietly.",
@@ -597,7 +597,7 @@ flowchart LR
   },
   {
     id: "n8n-ops-monitor",
-    eyebrow: "Project 6 of 10",
+    eyebrow: "Project 6 of 12",
     title: "Error Handling and Monitoring",
     summary:
       "An n8n workflow that runs a job, retries only the failures worth retrying, logs every attempt to PostgreSQL, and pages Slack or Telegram once when a job finally dies. Warnings are stored and stay quiet.",
@@ -642,7 +642,7 @@ flowchart LR
   },
   {
     id: "n8n-research-report",
-    eyebrow: "Project 7 of 10",
+    eyebrow: "Project 7 of 12",
     title: "Multi-agent Research Report",
     summary:
       "An n8n workflow where four AI agents answer a research question together: a planner, a researcher, a critic, and a writer, all on a local model, returning a cited JSON report built from Wikipedia sources.",
@@ -696,7 +696,7 @@ flowchart TD
   },
   {
     id: "n8n-invoice-extraction",
-    eyebrow: "Project 8 of 10",
+    eyebrow: "Project 8 of 12",
     title: "Invoice and Receipt Extraction",
     summary:
       "A local accounts-payable staging workflow: drop an invoice or receipt into a folder and n8n reads it with OCR and a local model, checks the numbers, and sorts it into an Excel workbook and an ERP import file for review.",
@@ -738,7 +738,7 @@ flowchart LR
   },
   {
     id: "n8n-log-analyzer",
-    eyebrow: "Project 9 of 10",
+    eyebrow: "Project 9 of 12",
     title: "Log Analyzer and Incident Summaries",
     summary:
       "Six n8n workflows that read logs from several systems, strip out personal data and secrets, group repeated errors into one incident, and send a short root-cause summary to GitHub Issues, Slack, and Telegram.",
@@ -784,7 +784,7 @@ flowchart LR
   },
   {
     id: "n8n-cicd-notifier",
-    eyebrow: "Project 10 of 10",
+    eyebrow: "Project 10 of 12",
     title: "CI/CD Pipeline Notifier",
     summary:
       "Six n8n workflows that listen for GitHub Actions and GitLab CI builds, post each result to Slack, and keep one issue per broken pipeline: opened on the first failure, updated on repeats, and closed when the build passes again.",
@@ -827,6 +827,102 @@ flowchart LR
       "Tested with signed sample events and a local stand-in for Slack and the issue trackers; the live-service mode is built but not yet tested.",
     ],
     tech: ["n8n", "JavaScript", "PostgreSQL", "Grafana", "GitHub Actions", "GitLab CI", "Docker"],
+  },
+  {
+    id: "n8n-pr-review-summaries",
+    eyebrow: "Project 11 of 12",
+    title: "AI Pull Request Review Summaries",
+    summary:
+      "Six n8n workflows that read new GitHub pull requests and GitLab merge requests, remove secrets before any AI sees the code, flag risky changes, and post one review comment with a summary, risk level, and recommendation.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  H(["GitHub PR<br/>webhook"]) --> V{"Signature or<br/>token valid?"}
+  L(["GitLab MR<br/>webhook"]) --> V
+  V -->|no| X["HTTP 401"]
+  V -->|yes| Q[("PostgreSQL<br/>repeats ignored")]
+  Q --> R["Redact secrets,<br/>scan for risks"]
+  R --> A["AI review<br/>JSON checked"]
+  A --> O["Outbox<br/>retried every 15 s"]
+  O --> C["Review comment"]
+`,
+      alt: "Diagram: GitHub pull request and GitLab merge request webhooks are checked for a valid signature or token. Invalid requests get HTTP 401. Valid ones are queued in PostgreSQL, where repeats are ignored. The diff is redacted and scanned for risks, then sent for an AI review whose JSON is checked. The result goes to an outbox, retried every 15 seconds, which posts the review comment.",
+    },
+    image: {
+      src: "/projects/n8n-pr-review-summaries-demo.gif",
+      alt: "Demo of the review workflow on made-up repositories: a local test inbox of review comments with risk levels and flags, the six-workflow diagram, the Grafana dashboard of reviews and risk levels, and a simulated outage being switched on",
+      width: 960,
+      height: 540,
+    },
+    metrics: [
+      { value: "8/8", label: "Labelled test changes rated correctly" },
+      { value: "120/120", label: "Requests reviewed under load" },
+      { value: "48", label: "Secrets and personal details redacted" },
+      { value: "0", label: "Duplicate comments posted" },
+    ],
+    links: [
+      {
+        label: "Source on GitHub",
+        href: "https://github.com/KatsuTeishoku/n8n-pr-review-summaries",
+      },
+    ],
+    bullets: [
+      "Replaces recognizable keys, tokens, emails, and IP addresses in the code changes before they are sent for review.",
+      "Checks for six kinds of risk with fixed rules, including hardcoded secrets, login and permission changes, destructive SQL, and large changes without tests.",
+      "Combines those rules with the AI's notes into a score out of 100, and still posts a rule-based summary if the AI reply isn't valid JSON.",
+      "Reviews each commit once, so a repeated webhook or a second event for the same commit doesn't add another comment.",
+      "Held four comments during a simulated outage and posted each of them once, about 12 seconds after service returned.",
+      "Sends a daily risk summary at 8:00 AM and tracks reviews, risk levels, and redactions on a 12-panel Grafana dashboard.",
+      "Tested with sample code changes, a local stand-in for GitHub and GitLab, and a scripted reviewer in place of a real AI model; the live-service mode is built but not yet tested.",
+    ],
+    tech: ["n8n", "JavaScript", "PostgreSQL", "Grafana", "GitHub", "GitLab", "Docker"],
+  },
+  {
+    id: "n8n-ssh-server-monitor",
+    eyebrow: "Project 12 of 12",
+    title: "Server Health Monitor over SSH",
+    summary:
+      "Three n8n workflows that check Linux servers over SSH every minute without installing an agent, alert only when a problem lasts, and collect read-only diagnostics to help find the cause.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  T(["Every minute"]) --> S["Check 3 servers<br/>over SSH"]
+  S --> E["CPU, RAM, disk,<br/>service, connection"]
+  E --> D[("PostgreSQL<br/>history")]
+  D --> F{"2 failed checks<br/>in a row?"}
+  F -->|yes| A["Signed alert,<br/>then recovery notice"]
+  F -->|no| N["No alert"]
+  D --> G["Grafana dashboard"]
+`,
+      alt: "Diagram: every minute n8n checks three servers over SSH for CPU, RAM, disk, service, and connection problems, and saves each result in PostgreSQL. Two failed checks in a row send a signed alert, followed by a recovery notice once the server is healthy; a single failed check sends nothing. A Grafana dashboard reads the saved history.",
+    },
+    image: {
+      src: "/projects/n8n-ssh-server-monitor-demo.gif",
+      alt: "Demo of the server monitor on three test containers: a control page with server status, signed alerts, and diagnostics, then the Grafana dashboard of CPU, memory, disk, and SSH response time, then the health-check workflow in n8n",
+      width: 860,
+      height: 484,
+    },
+    metrics: [
+      { value: "135/135", label: "SSH checks completed" },
+      { value: "5/5", label: "Fault types detected" },
+      { value: "0", label: "False alarms from a brief spike" },
+      { value: "369 ms", label: "Median SSH check" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-ssh-server-monitor" },
+    ],
+    bullets: [
+      "Connects with Ed25519 keys only, as a non-root user, and the servers refuse password logins.",
+      "Detects high CPU, high memory, a full disk, a stopped service, and a server that can't be reached.",
+      "Waits for two failed checks in a row before alerting, so a brief spike stays quiet and a lasting fault sent one alert and one recovery notice.",
+      "Signs every alert with HMAC-SHA256 so the receiver can reject a forged one.",
+      "Collects top processes, memory, disk, and uptime from a server on request, and lets an operator acknowledge or resolve the incident.",
+      "Watches itself every five minutes for missed checks or an unreachable alert receiver, and clears history older than 30 days.",
+      "Tested on three Linux containers with faults triggered on purpose and a local alert receiver, not on production servers.",
+    ],
+    tech: ["n8n", "JavaScript", "PostgreSQL", "Grafana", "OpenSSH", "FastAPI", "Docker"],
   },
   {
     id: "pos-system-template",

@@ -75,7 +75,7 @@ export function WorkSection() {
 
       <div className={`${column} mt-20`}>
         <GroupHeader title="n8n automation series">
-          Ten independent projects from December 2026, starting with the self-hosted server the
+          Twelve independent projects from December 2026, starting with the self-hosted server the
           rest run on.
         </GroupHeader>
         <CardGrid studies={automations} Card={AutomationCard} />
