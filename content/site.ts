@@ -13,7 +13,7 @@ export const site = {
   title:
     "Master of Science in Computer Engineering Candidate - Major in Digital Hardware Systems",
   email: "jhayceeworkfiles@gmail.com",
-  lastUpdated: "December 25, 2026",
+  lastUpdated: "December 27, 2026",
   location: "Liloan, Cebu, Philippines",
   institution: "University of San Carlos",
   url: "https://portfolio-website-zeta-six-27.vercel.app",
@@ -374,7 +374,7 @@ export const labHardware: LabHardware = {
 export const caseStudies: CaseStudy[] = [
   {
     id: "n8n-self-hosted",
-    eyebrow: "Project 1 of 12",
+    eyebrow: "Project 1 of 14",
     title: "Self-hosted n8n Stack",
     summary:
       "The free, self-hosted n8n server the rest of my automation series runs on: n8n with PostgreSQL behind a Caddy reverse proxy, plus a backup container that dumps and archives everything on a schedule.",
@@ -423,7 +423,7 @@ flowchart TD
   },
   {
     id: "n8n-ai-agent-mcp",
-    eyebrow: "Project 2 of 12",
+    eyebrow: "Project 2 of 14",
     title: "AI Agent with Tools over MCP",
     summary:
       "A free, self-hosted AI agent that answers questions by calling tools through a hardened Model Context Protocol (MCP) server: read-only PostgreSQL queries, allow-listed public APIs, and a task list, all on a local Ollama model and wired into n8n.",
@@ -466,7 +466,7 @@ flowchart LR
   },
   {
     id: "n8n-rag-chatbot",
-    eyebrow: "Project 3 of 12",
+    eyebrow: "Project 3 of 14",
     title: "RAG Knowledge-Base Chatbot",
     summary:
       "A free, self-hosted chatbot that answers from your own documents. Every answer cites its sources as clickable badges, and questions the documents can't answer are refused instead of made up.",
@@ -510,7 +510,7 @@ flowchart LR
   },
   {
     id: "n8n-nodes-doc-grounding",
-    eyebrow: "Project 4 of 12",
+    eyebrow: "Project 4 of 14",
     title: "Doc Grounding Custom n8n Node",
     summary:
       "A custom n8n node I wrote in TypeScript that chunks documents, ranks passages with BM25, builds a citation-required prompt, and checks that every [n] marker in an answer points at a real passage. No database or API key needed.",
@@ -553,7 +553,7 @@ flowchart LR
   },
   {
     id: "n8n-lead-qualifier",
-    eyebrow: "Project 5 of 12",
+    eyebrow: "Project 5 of 14",
     title: "AI Lead Qualifier and CRM Router",
     summary:
       "An n8n workflow that takes a new lead from a form, scores it with a published rubric and a local model, and routes it: hot and warm leads go to HubSpot and Slack, cold leads are filed quietly.",
@@ -597,7 +597,7 @@ flowchart LR
   },
   {
     id: "n8n-ops-monitor",
-    eyebrow: "Project 6 of 12",
+    eyebrow: "Project 6 of 14",
     title: "Error Handling and Monitoring",
     summary:
       "An n8n workflow that runs a job, retries only the failures worth retrying, logs every attempt to PostgreSQL, and pages Slack or Telegram once when a job finally dies. Warnings are stored and stay quiet.",
@@ -642,7 +642,7 @@ flowchart LR
   },
   {
     id: "n8n-research-report",
-    eyebrow: "Project 7 of 12",
+    eyebrow: "Project 7 of 14",
     title: "Multi-agent Research Report",
     summary:
       "An n8n workflow where four AI agents answer a research question together: a planner, a researcher, a critic, and a writer, all on a local model, returning a cited JSON report built from Wikipedia sources.",
@@ -696,7 +696,7 @@ flowchart TD
   },
   {
     id: "n8n-invoice-extraction",
-    eyebrow: "Project 8 of 12",
+    eyebrow: "Project 8 of 14",
     title: "Invoice and Receipt Extraction",
     summary:
       "A local accounts-payable staging workflow: drop an invoice or receipt into a folder and n8n reads it with OCR and a local model, checks the numbers, and sorts it into an Excel workbook and an ERP import file for review.",
@@ -738,7 +738,7 @@ flowchart LR
   },
   {
     id: "n8n-log-analyzer",
-    eyebrow: "Project 9 of 12",
+    eyebrow: "Project 9 of 14",
     title: "Log Analyzer and Incident Summaries",
     summary:
       "Six n8n workflows that read logs from several systems, strip out personal data and secrets, group repeated errors into one incident, and send a short root-cause summary to GitHub Issues, Slack, and Telegram.",
@@ -784,7 +784,7 @@ flowchart LR
   },
   {
     id: "n8n-cicd-notifier",
-    eyebrow: "Project 10 of 12",
+    eyebrow: "Project 10 of 14",
     title: "CI/CD Pipeline Notifier",
     summary:
       "Six n8n workflows that listen for GitHub Actions and GitLab CI builds, post each result to Slack, and keep one issue per broken pipeline: opened on the first failure, updated on repeats, and closed when the build passes again.",
@@ -830,7 +830,7 @@ flowchart LR
   },
   {
     id: "n8n-pr-review-summaries",
-    eyebrow: "Project 11 of 12",
+    eyebrow: "Project 11 of 14",
     title: "AI Pull Request Review Summaries",
     summary:
       "Six n8n workflows that read new GitHub pull requests and GitLab merge requests, remove secrets before any AI sees the code, flag risky changes, and post one review comment with a summary, risk level, and recommendation.",
@@ -880,7 +880,7 @@ flowchart LR
   },
   {
     id: "n8n-ssh-server-monitor",
-    eyebrow: "Project 12 of 12",
+    eyebrow: "Project 12 of 14",
     title: "Server Health Monitor over SSH",
     summary:
       "Three n8n workflows that check Linux servers over SSH every minute without installing an agent, alert only when a problem lasts, and collect read-only diagnostics to help find the cause.",
@@ -923,6 +923,100 @@ flowchart LR
       "Tested on three Linux containers with faults triggered on purpose and a local alert receiver, not on production servers.",
     ],
     tech: ["n8n", "JavaScript", "PostgreSQL", "Grafana", "OpenSSH", "FastAPI", "Docker"],
+  },
+  {
+    id: "n8n-docker-k8s-monitor",
+    eyebrow: "Project 13 of 14",
+    title: "Docker and Kubernetes Status Monitor",
+    summary:
+      "Three n8n workflows that check Docker containers and Kubernetes pods every minute, restart the ones that fail, and stop and raise an alert when a restart isn't fixing the problem.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  T(["Every minute"]) --> K["Check Docker and<br/>Kubernetes"]
+  K --> D[("PostgreSQL<br/>history")]
+  D --> F{"Workload<br/>failing?"}
+  F -->|no| N["No action"]
+  F -->|yes| L{"3 restarts in<br/>10 minutes?"}
+  L -->|no| R["Restart it,<br/>signed alert"]
+  L -->|yes| Q["Stop restarting,<br/>critical alert"]
+  D --> G["Grafana dashboard"]
+`,
+      alt: "Diagram: every minute n8n checks Docker and Kubernetes and saves the results in PostgreSQL. A healthy workload needs no action. A failing one is restarted with a signed alert, unless it has already been restarted three times in 10 minutes, in which case restarts stop and a critical alert is sent. A Grafana dashboard reads the saved history.",
+    },
+    image: {
+      src: "/projects/n8n-docker-k8s-monitor-demo.gif",
+      alt: "Demo of the status monitor: a control page listing three Docker containers and three simulated Kubernetes pods with restart and alert logs, then the Grafana dashboard, then the monitoring workflow in n8n",
+      width: 960,
+      height: 540,
+    },
+    metrics: [
+      { value: "270/270", label: "Health checks completed" },
+      { value: "6/6", label: "Fault types detected" },
+      { value: "5.6 s", label: "Crashed container back to healthy" },
+      { value: "3 max", label: "Restarts in 10 minutes, then it stops" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-docker-k8s-monitor" },
+    ],
+    bullets: [
+      "Detects stopped and unhealthy containers, plus pods that keep crashing, run out of memory, can't pull their image, or stay pending.",
+      "Restarted a real crashed Docker container and had it healthy again in about 5.6 seconds.",
+      "Stops after three restarts in 10 minutes and sets the workload aside until an operator clears it, so a broken service isn't restarted forever.",
+      "Reaches Docker through a restricted proxy that blocked requests for images, volumes, system details, and running commands in testing.",
+      "Signs every alert with HMAC-SHA256 and requires a token for manual restarts.",
+      "Watches its own connections every five minutes and shows workload status, restarts, and alerts in Grafana.",
+      "Tested on real Docker containers, but with a simulated Kubernetes API and a local alert receiver; it hasn't been run on a live cluster yet.",
+    ],
+    tech: ["n8n", "JavaScript", "Docker", "Kubernetes API", "PostgreSQL", "Grafana", "FastAPI"],
+  },
+  {
+    id: "n8n-db-backup-restore",
+    eyebrow: "Project 14 of 14",
+    title: "Database Backups and Restore Test",
+    summary:
+      "Three n8n workflows that back up a PostgreSQL database every night, then restore the backup into a separate database and compare every table to prove it can be recovered.",
+    roles: [{ title: "Independent project", dates: "Dec 2026" }],
+    diagram: {
+      code: `
+flowchart LR
+  T(["Daily, 2:00 AM"]) --> B["Back up,<br/>save checksum"]
+  B --> P["Remove old<br/>backups"]
+  P --> V[("Backup<br/>storage")]
+  R(["Daily, 3:00 AM"]) --> C{"Checksum<br/>matches?"}
+  V --> C
+  C -->|no| X["Critical alert,<br/>no restore"]
+  C -->|yes| S["Restore to a<br/>separate database"]
+  S --> M["Compare every table,<br/>send result"]
+`,
+      alt: "Diagram: at 2:00 AM each day n8n backs up the database, saves a checksum, removes old backups, and keeps the rest in storage. At 3:00 AM it checks a stored backup against its checksum. A mismatch sends a critical alert and nothing is restored. A match is restored to a separate database, where every table is compared and the result is sent.",
+    },
+    image: {
+      src: "/projects/n8n-db-backup-restore-demo.gif",
+      alt: "Demo of the backup system on sample data: a control page running a backup and a restore test, with one damaged backup marked as failed, then the Grafana dashboard of backup and restore times, then the backup workflow in n8n",
+      width: 960,
+      height: 540,
+    },
+    metrics: [
+      { value: "20/20", label: "Backups completed" },
+      { value: "10/10", label: "Restores matched the original" },
+      { value: "166 ms", label: "Median restore and check" },
+      { value: "30.5×", label: "Smaller than the original database" },
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/KatsuTeishoku/n8n-db-backup-restore" },
+    ],
+    bullets: [
+      "Restores each tested backup into a separate database, compares all four tables and 13,000 rows with the original, and then deletes the copy.",
+      "Caught a deliberately damaged backup by its SHA-256 checksum before any restore started, and sent a critical alert.",
+      "Keeps seven daily, four weekly, and three monthly backups, and never deletes the last one left.",
+      "Matched the expected result exactly in a 30-backup retention test, keeping 14 and removing 16.",
+      "Checks every 15 minutes for overdue backups, overdue restore tests, storage use, and database or alert failures.",
+      "Requires a token on every webhook and signs each alert with HMAC-SHA256.",
+      "Tested on a 12 MB sample database with local storage and a local alert receiver; a production setup would also need encrypted off-site copies.",
+    ],
+    tech: ["n8n", "JavaScript", "PostgreSQL", "Python", "FastAPI", "Grafana", "Docker"],
   },
   {
     id: "pos-system-template",
